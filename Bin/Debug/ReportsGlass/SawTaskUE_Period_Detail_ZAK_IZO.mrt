@@ -1,10 +1,10 @@
 {
   "ReportVersion": "2024.1.2.0",
-  "ReportGuid": "e78b8043979f45439976c92c9ebac7c2",
+  "ReportGuid": "52cd3b3e5ab14173b7a602d6b8251c1b",
   "ReportName": "Report",
   "ReportAlias": "Report",
   "ReportCreated": "/Date(1554650597000+0300)/",
-  "ReportChanged": "/Date(1785845213004+0300)/",
+  "ReportChanged": "/Date(1786624146772+0300)/",
   "EngineVersion": "EngineV2",
   "Script": "using System;\r\nusing System.Drawing;\r\nusing System.Windows.Forms;\r\nusing System.Data;\r\nusing Stimulsoft.Controls;\r\nusing Stimulsoft.Base.Drawing;\r\nusing Stimulsoft.Report;\r\nusing Stimulsoft.Report.Dialogs;\r\nusing Stimulsoft.Report.Components;\r\nusing Microsoft.Win32;               // Для работы с реестром \r\n\r\nnamespace Reports\r\n{\r\n    public class Report : Stimulsoft.Report.StiReport\r\n    {\r\n        public Report()        {\r\n            this.InitializeComponent();\r\n        }\r\n\r\n        #region StiReport Designer generated code - do not modify\r\n\t\t#endregion StiReport Designer generated code - do not modify\r\n    }\r\n}\r\n",
   "ReferencedAssemblies": {
@@ -235,7 +235,7 @@
         "Ident": "StiOleDbDatabase",
         "Name": "PrimeSoft",
         "Alias": "PrimeSoft",
-        "ConnectionStringEncrypted": "4FTL7ctde6RgQeHcThSxbtlY2UxPb3PI4hNZ8Gpc4SfDcNkoT0uTTctPxcTqcK2z38SLwk1Nq5lqRO1MZ3ThE43Q4S1VSvP17Aic7HfssZfccN8JRmijCexM/dzkfORj71bRSEZ+E4HLCOiQ5YRiM8JaYctFA/KZc3u5bGTY4//VxM2hSGy6gWxvnPRiXOBn5FTZyEh8u6R/WujY6VzjKpA6uc9iWdmZYgg5pf5J4eff0rPr1VHbkOkInNxiiHcT4xbf68VqMfHiac0c6RxhEt9aU4NhXTGJ42H1KOpMsbvERsspTVvTgWtJdUTp2CV63mzZiWFRo81FWG2E5RglZ8XyzQLdBTFVaWmhXOpsoi/ZVLVLxVA="
+        "ConnectionStringEncrypted": "4FTRYMVUk4jLXLXJaknkbtka2ctGDqPRaXhZbOWcIkbDVMEoSG2j8GtP7fDhcOCzwtp3C8YDe81iEWVUykniM9/EgS3nUUukbGz9zE1ssZfDUmkJzWjqhWtL/czjCCVj3CDRoedLE7xoSdGQYkRir9laswtGA/OZcxUlwGfYImPVatWhxk3r+Wl/0eTqBKBG2GxpSMZcC81vWv3wZHBiJ5DyuaFiBXMZy0OceGEldyrxbNGM1RjD9eIbycxh2LG7xTj3g09Lo81pSSX0aBjka41q9wlnTNnt8xPVyWQ9tGPCcPevyUxRgeEa5fRjgKI/gHi7z0tP0pnMW83c5IQnZ9xgUwJda6nI4VGh9E7YtRPRWt3tTQXZmUVN/ezp"
       }
     }
   },
@@ -393,25 +393,6 @@
             },
             "2": {
               "Ident": "StiText",
-              "Name": "Text16",
-              "Guid": "da2cdfca910d4468abc6daafac39984b",
-              "ClientRectangle": "13.4,0,2,1.2",
-              "Interaction": {
-                "Ident": "StiInteraction"
-              },
-              "Text": {
-                "Value": "УЗМ"
-              },
-              "HorAlignment": "Center",
-              "VertAlignment": "Center",
-              "Font": ";10;Bold;",
-              "Border": "All;;;;;;;solid:Black",
-              "Brush": "solid:LightCyan",
-              "TextBrush": "solid:Black",
-              "Type": "Expression"
-            },
-            "3": {
-              "Ident": "StiText",
               "Name": "Text22",
               "Guid": "c6621705a20f4b3ea9cd2152985c673e",
               "ClientRectangle": "4.6,0,2.4,1.2",
@@ -429,7 +410,7 @@
               "TextBrush": "solid:Black",
               "Type": "Expression"
             },
-            "4": {
+            "3": {
               "Ident": "StiText",
               "Name": "Text2",
               "Guid": "8f9d5c88333d4a41a7c3076ba92f1f9e",
@@ -451,7 +432,7 @@
               },
               "Type": "Expression"
             },
-            "5": {
+            "4": {
               "Ident": "StiText",
               "Name": "Text4",
               "Guid": "ba02d9f45b3e4a90ac9bd45190d8a213",
@@ -470,7 +451,7 @@
               "TextBrush": "solid:Black",
               "Type": "Expression"
             },
-            "6": {
+            "5": {
               "Ident": "StiText",
               "Name": "Text11",
               "Guid": "3793526b6e104614860bb42ca1f2b261",
@@ -492,11 +473,11 @@
               },
               "Type": "Expression"
             },
-            "7": {
+            "6": {
               "Ident": "StiText",
               "Name": "Text17",
               "Guid": "92bdc578a94245d391673136eee3b14d",
-              "ClientRectangle": "15.4,0,2,1.2",
+              "ClientRectangle": "13.4,0,2,1.2",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -511,11 +492,11 @@
               "TextBrush": "solid:Black",
               "Type": "Expression"
             },
-            "8": {
+            "7": {
               "Ident": "StiText",
               "Name": "Text27",
               "Guid": "7ed725d67d0f44f992bb5b12c572037a",
-              "ClientRectangle": "17.4,0,1.6,1.2",
+              "ClientRectangle": "15.4,0,1.6,1.2",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -533,7 +514,7 @@
               },
               "Type": "Expression"
             },
-            "9": {
+            "8": {
               "Ident": "StiText",
               "Name": "Text51",
               "Guid": "782ff6efd1c142b3965e7ebf5569495f",
@@ -772,37 +753,6 @@
             },
             "4": {
               "Ident": "StiText",
-              "Name": "Text24",
-              "Guid": "8724450361844d51afc488faa7de67ce",
-              "ClientRectangle": "13.4,0,2,0.5",
-              "Interaction": {
-                "Ident": "StiInteraction"
-              },
-              "Text": {
-                "Value": "{f_SawTaskUE_Period_Detail.SumAreaUZM}"
-              },
-              "HorAlignment": "Right",
-              "VertAlignment": "Center",
-              "Border": "All;;;;;;;solid:Black",
-              "Brush": "solid:",
-              "TextBrush": "solid:Black",
-              "Margins": {
-                "Left": 0.0,
-                "Right": 2.0,
-                "Top": 0.0,
-                "Bottom": 0.0
-              },
-              "TextFormat": {
-                "Ident": "StiNumberFormatService",
-                "NegativePattern": 1,
-                "DecimalSeparator": ",",
-                "DecimalDigits": 2,
-                "GroupSeparator": " "
-              },
-              "Type": "Expression"
-            },
-            "5": {
-              "Ident": "StiText",
               "Name": "Text3",
               "Guid": "a77767782ad54a9a8a059dba747eea74",
               "ClientRectangle": "4.6,0,2.4,0.5",
@@ -825,7 +775,7 @@
               },
               "Type": "Expression"
             },
-            "6": {
+            "5": {
               "Ident": "StiText",
               "Name": "Text6",
               "Guid": "816425bc211548508c03f4406ad4d70e",
@@ -849,11 +799,11 @@
               },
               "Type": "DataColumn"
             },
-            "7": {
+            "6": {
               "Ident": "StiText",
               "Name": "Text25",
               "Guid": "7b7acb587260425dbbcd97a9e82a69b3",
-              "ClientRectangle": "15.4,0,2,0.5",
+              "ClientRectangle": "13.4,0,2,0.5",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -873,11 +823,11 @@
               },
               "Type": "DataColumn"
             },
-            "8": {
+            "7": {
               "Ident": "StiText",
               "Name": "Text28",
               "Guid": "fd0caebe32be41ee87a6959202c07093",
-              "ClientRectangle": "17.4,0,1.6,0.5",
+              "ClientRectangle": "15.4,0,1.6,0.5",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -902,7 +852,7 @@
               },
               "Type": "Expression"
             },
-            "9": {
+            "8": {
               "Ident": "StiText",
               "Name": "Text57",
               "Guid": "e40f147fea544a01af3f810b332799c0",
@@ -1085,14 +1035,11 @@
             },
             "5": {
               "Ident": "StiText",
-              "Name": "Text79",
-              "Guid": "7af09a37a1a341edb1ddc6f481510b89",
+              "Name": "Text80",
+              "Guid": "f5604ab067a14b41b9ef0676cd8af354",
               "ClientRectangle": "13.4,0,2,0.5",
               "Interaction": {
                 "Ident": "StiInteraction"
-              },
-              "Text": {
-                "Value": "{Sum(f_SawTaskUE_Period_Detail.SumAreaUZM)}"
               },
               "HorAlignment": "Right",
               "VertAlignment": "Center",
@@ -1117,9 +1064,9 @@
             },
             "6": {
               "Ident": "StiText",
-              "Name": "Text80",
-              "Guid": "f5604ab067a14b41b9ef0676cd8af354",
-              "ClientRectangle": "15.4,0,2,0.5",
+              "Name": "Text81",
+              "Guid": "be584048e90049ab96a48686984db40d",
+              "ClientRectangle": "15.4,0,1.6,0.5",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1145,35 +1092,6 @@
               "Type": "Expression"
             },
             "7": {
-              "Ident": "StiText",
-              "Name": "Text81",
-              "Guid": "be584048e90049ab96a48686984db40d",
-              "ClientRectangle": "17.4,0,1.6,0.5",
-              "Interaction": {
-                "Ident": "StiInteraction"
-              },
-              "HorAlignment": "Right",
-              "VertAlignment": "Center",
-              "Font": ";;Bold;",
-              "Border": "All;;;;;;;solid:Black",
-              "Brush": "solid:Gainsboro",
-              "TextBrush": "solid:Black",
-              "Margins": {
-                "Left": 0.0,
-                "Right": 2.0,
-                "Top": 0.0,
-                "Bottom": 0.0
-              },
-              "TextFormat": {
-                "Ident": "StiNumberFormatService",
-                "NegativePattern": 1,
-                "DecimalSeparator": ",",
-                "DecimalDigits": 2,
-                "GroupSeparator": " "
-              },
-              "Type": "Expression"
-            },
-            "8": {
               "Ident": "StiText",
               "Name": "Text82",
               "Guid": "995106f758e4494b859d9b53c5725c04",
@@ -1387,17 +1305,15 @@
             },
             "6": {
               "Ident": "StiText",
-              "Name": "Text8",
-              "Guid": "9ec542cf0adf4d98825e5c3025e682fc",
+              "Name": "Text26",
+              "Guid": "deb5aace6286404b9ace33cf52c2becf",
               "ClientRectangle": "13.4,0,2,0.5",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
-              "Text": {
-                "Value": "{Sum(f_SawTaskUE_Period_Detail.SumAreaUZM)}"
-              },
               "HorAlignment": "Right",
               "VertAlignment": "Center",
+              "Font": ";;Bold;",
               "Border": "All;;;;;;;solid:Black",
               "Brush": "solid:LightGreen",
               "TextBrush": "solid:Black",
@@ -1418,9 +1334,9 @@
             },
             "7": {
               "Ident": "StiText",
-              "Name": "Text26",
-              "Guid": "deb5aace6286404b9ace33cf52c2becf",
-              "ClientRectangle": "15.4,0,2,0.5",
+              "Name": "Text29",
+              "Guid": "69d8eb282d724068b34d86ec38b09e9f",
+              "ClientRectangle": "15.4,0,1.6,0.5",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1446,35 +1362,6 @@
               "Type": "Expression"
             },
             "8": {
-              "Ident": "StiText",
-              "Name": "Text29",
-              "Guid": "69d8eb282d724068b34d86ec38b09e9f",
-              "ClientRectangle": "17.4,0,1.6,0.5",
-              "Interaction": {
-                "Ident": "StiInteraction"
-              },
-              "HorAlignment": "Right",
-              "VertAlignment": "Center",
-              "Font": ";;Bold;",
-              "Border": "All;;;;;;;solid:Black",
-              "Brush": "solid:LightGreen",
-              "TextBrush": "solid:Black",
-              "Margins": {
-                "Left": 0.0,
-                "Right": 2.0,
-                "Top": 0.0,
-                "Bottom": 0.0
-              },
-              "TextFormat": {
-                "Ident": "StiNumberFormatService",
-                "NegativePattern": 1,
-                "DecimalSeparator": ",",
-                "DecimalDigits": 2,
-                "GroupSeparator": " "
-              },
-              "Type": "Expression"
-            },
-            "9": {
               "Ident": "StiText",
               "Name": "Text58",
               "Guid": "d1440d37ec43448f8225a2e4b8d1138b",
@@ -1520,7 +1407,7 @@
               "Ident": "StiText",
               "Name": "Text36",
               "Guid": "fe47884499ec4526a8ae13665da7eaad",
-              "ClientRectangle": "0,0,17.4,0.9",
+              "ClientRectangle": "0,0,15.4,0.9",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1596,25 +1483,6 @@
             },
             "2": {
               "Ident": "StiText",
-              "Name": "Text40",
-              "Guid": "b2dfa38b437845b6afbcd8c45d1b3894",
-              "ClientRectangle": "13.4,0,2,1.2",
-              "Interaction": {
-                "Ident": "StiInteraction"
-              },
-              "Text": {
-                "Value": "УЗМ"
-              },
-              "HorAlignment": "Center",
-              "VertAlignment": "Center",
-              "Font": ";10;Bold;",
-              "Border": "All;;;;;;;solid:Black",
-              "Brush": "solid:LightCyan",
-              "TextBrush": "solid:Black",
-              "Type": "Expression"
-            },
-            "3": {
-              "Ident": "StiText",
               "Name": "Text45",
               "Guid": "33e3e928d7c24d97acc9ebf1855d97b5",
               "ClientRectangle": "3.2,0,6.9,1.2",
@@ -1635,7 +1503,7 @@
               },
               "Type": "Expression"
             },
-            "4": {
+            "3": {
               "Ident": "StiText",
               "Name": "Text47",
               "Guid": "6869bba6f97e48d69168776f8e1567ce",
@@ -1657,11 +1525,11 @@
               },
               "Type": "Expression"
             },
-            "5": {
+            "4": {
               "Ident": "StiText",
               "Name": "Text46",
               "Guid": "b379662c811a45b59794a05df1eaecd6",
-              "ClientRectangle": "15.4,0,2,1.2",
+              "ClientRectangle": "13.4,0,2,1.2",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1676,7 +1544,7 @@
               "TextBrush": "solid:Black",
               "Type": "Expression"
             },
-            "6": {
+            "5": {
               "Ident": "StiText",
               "Name": "Text59",
               "Guid": "4472819110da442494e8f96459578aba",
@@ -1773,7 +1641,7 @@
               "Ident": "StiText",
               "Name": "Text70",
               "Guid": "4b99754ff31a48aba9914d0e63eee674",
-              "ClientRectangle": "3.2,0,14.2,0.5",
+              "ClientRectangle": "3.2,0,12.2,0.5",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1917,40 +1785,9 @@
             },
             "4": {
               "Ident": "StiText",
-              "Name": "Text35",
-              "Guid": "2906d6f1df3e4da48a2724b4e07ee7f1",
-              "ClientRectangle": "13.4,0,2,0.5",
-              "Interaction": {
-                "Ident": "StiInteraction"
-              },
-              "Text": {
-                "Value": "{f_SawTaskUE_Period_Operator.SumAreaUZM}"
-              },
-              "HorAlignment": "Right",
-              "VertAlignment": "Center",
-              "Border": "All;;;;;;;solid:Black",
-              "Brush": "solid:",
-              "TextBrush": "solid:Black",
-              "Margins": {
-                "Left": 0.0,
-                "Right": 2.0,
-                "Top": 0.0,
-                "Bottom": 0.0
-              },
-              "TextFormat": {
-                "Ident": "StiNumberFormatService",
-                "NegativePattern": 1,
-                "DecimalSeparator": ",",
-                "DecimalDigits": 2,
-                "GroupSeparator": " "
-              },
-              "Type": "DataColumn"
-            },
-            "5": {
-              "Ident": "StiText",
               "Name": "Text48",
               "Guid": "742faa3b2062449584d7dfe43527c9bc",
-              "ClientRectangle": "15.4,0,2,0.5",
+              "ClientRectangle": "13.4,0,2,0.5",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1977,7 +1814,7 @@
               },
               "Type": "DataColumn"
             },
-            "6": {
+            "5": {
               "Ident": "StiText",
               "Name": "Text60",
               "Guid": "0f601c997a9349f8a2cd1369cda18e0d",
@@ -2128,38 +1965,9 @@
             },
             "4": {
               "Ident": "StiText",
-              "Name": "Text67",
-              "Guid": "63b27fe720d8428aba795991ab056306",
-              "ClientRectangle": "13.4,0,2,0.5",
-              "Interaction": {
-                "Ident": "StiInteraction"
-              },
-              "HorAlignment": "Right",
-              "VertAlignment": "Center",
-              "Font": ";;Bold;",
-              "Border": "All;;;;;;;solid:Black",
-              "Brush": "solid:Gainsboro",
-              "TextBrush": "solid:Black",
-              "Margins": {
-                "Left": 0.0,
-                "Right": 2.0,
-                "Top": 0.0,
-                "Bottom": 0.0
-              },
-              "TextFormat": {
-                "Ident": "StiNumberFormatService",
-                "NegativePattern": 1,
-                "DecimalSeparator": ",",
-                "DecimalDigits": 2,
-                "GroupSeparator": " "
-              },
-              "Type": "Expression"
-            },
-            "5": {
-              "Ident": "StiText",
               "Name": "Text68",
               "Guid": "285680d72ef24a568ea109f06abcde6f",
-              "ClientRectangle": "15.4,0,2,0.5",
+              "ClientRectangle": "13.4,0,2,0.5",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -2187,7 +1995,7 @@
               },
               "Type": "Expression"
             },
-            "6": {
+            "5": {
               "Ident": "StiText",
               "Name": "Text69",
               "Guid": "8d639b60732745189752e790031f8c6d",
@@ -2321,37 +2129,9 @@
             },
             "3": {
               "Ident": "StiText",
-              "Name": "Text43",
-              "Guid": "743880abe070417e898ea0cfe88d58f2",
-              "ClientRectangle": "13.4,0,2,0.5",
-              "Interaction": {
-                "Ident": "StiInteraction"
-              },
-              "HorAlignment": "Right",
-              "VertAlignment": "Center",
-              "Border": "All;;;;;;;solid:Black",
-              "Brush": "solid:LightGreen",
-              "TextBrush": "solid:Black",
-              "Margins": {
-                "Left": 0.0,
-                "Right": 2.0,
-                "Top": 0.0,
-                "Bottom": 0.0
-              },
-              "TextFormat": {
-                "Ident": "StiNumberFormatService",
-                "NegativePattern": 1,
-                "DecimalSeparator": ",",
-                "DecimalDigits": 2,
-                "GroupSeparator": " "
-              },
-              "Type": "Expression"
-            },
-            "4": {
-              "Ident": "StiText",
               "Name": "Text49",
               "Guid": "b61847e69457457ea34d1c572d3190b9",
-              "ClientRectangle": "15.4,0,2,0.5",
+              "ClientRectangle": "13.4,0,2,0.5",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -2395,7 +2175,7 @@
               "Ident": "StiText",
               "Name": "Text44",
               "Guid": "c55dd7891fdd4aa3b9134aa68882b962",
-              "ClientRectangle": "0,0,17.4,0.9",
+              "ClientRectangle": "0,0,15.4,0.9",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -2538,37 +2318,6 @@
             },
             "3": {
               "Ident": "StiText",
-              "Name": "Text55",
-              "Guid": "f199e0ddeba84f31a6caf867bd68f8b5",
-              "ClientRectangle": "13.4,0,2,0.5",
-              "Interaction": {
-                "Ident": "StiInteraction"
-              },
-              "Text": {
-                "Value": "{Sum(f_SawTaskUE_Period_Operator.SumAreaUZM)}"
-              },
-              "HorAlignment": "Right",
-              "VertAlignment": "Center",
-              "Border": "All;;;;;;;solid:Black",
-              "Brush": "solid:",
-              "TextBrush": "solid:Black",
-              "Margins": {
-                "Left": 0.0,
-                "Right": 2.0,
-                "Top": 0.0,
-                "Bottom": 0.0
-              },
-              "TextFormat": {
-                "Ident": "StiNumberFormatService",
-                "NegativePattern": 1,
-                "DecimalSeparator": ",",
-                "DecimalDigits": 2,
-                "GroupSeparator": " "
-              },
-              "Type": "Expression"
-            },
-            "4": {
-              "Ident": "StiText",
               "Name": "Text56",
               "Guid": "32c245375fd74c0297a75cd262b84213",
               "ClientRectangle": "3.2,0,6.9,0.5",
@@ -2590,11 +2339,11 @@
               },
               "Type": "Expression"
             },
-            "5": {
+            "4": {
               "Ident": "StiText",
               "Name": "Text50",
               "Guid": "16eaaec764b24a1e948383d40dc234d4",
-              "ClientRectangle": "15.4,0,2,0.5",
+              "ClientRectangle": "13.4,0,2,0.5",
               "Interaction": {
                 "Ident": "StiInteraction"
               },

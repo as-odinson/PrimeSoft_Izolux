@@ -1,511 +1,520 @@
-﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<StiSerializer version="1.02" type="Net" application="StiReport">
-  <Dictionary Ref="1" type="Dictionary" isKey="true">
-    <BusinessObjects isList="true" count="0" />
-    <Databases isList="true" count="1">
-      <PrimeSoft Ref="2" type="Stimulsoft.Report.Dictionary.StiOleDbDatabase" isKey="true">
-        <Alias>PrimeSoft</Alias>
-        <ConnectionStringEncrypted>4NbN68UW0+3iR72caAn2m8I634hhA0L1RWfNgGBM4D/0evfPZ3FRmelr5fDuCeAT0XLNYFdKQ/lrXKTU+3jjm8NUd2hPWXntQ2z98XHAJRffxMGjSE4ByMNbTb3DBOAqxVrVAlVd+5lvYdmlTXHnZ8MaZePGa9MJywg=</ConnectionStringEncrypted>
-        <Name>PrimeSoft</Name>
-      </PrimeSoft>
-    </Databases>
-    <DataSources isList="true" count="1">
-      <argon Ref="3" type="Stimulsoft.Report.Dictionary.StiOleDbSource" isKey="true">
-        <Alias>argon</Alias>
-        <Columns isList="true" count="6">
-          <value>idTask,System.Int32</value>
-          <value>Date,System.DateTime</value>
-          <value>AccountNum,System.String</value>
-          <value>Name,System.String</value>
-          <value>AdjustedCount,System.Int32</value>
-          <value>AssemblyLineName,System.String</value>
-        </Columns>
-        <CommandTimeout>30</CommandTimeout>
-        <ConnectOnStart>False</ConnectOnStart>
-        <Dictionary isRef="1" />
-        <Name>argon</Name>
-        <NameInSource>PrimeSoft</NameInSource>
-        <Parameters isList="true" count="0" />
-        <SqlCommand>set dateformat dmy;
-
-;with PD as
-(
-select
-	T.ID as idTask,
-	T.Date,
-	T.DateComplite,
-	T.AccountNum,
-	C.Name,
-	P.ID as idProject,
-	sum(P.nCount *
-	case
-                when P.bIsArgon1 = 1 and P.bIsArgon2 = 1 then 2
-                when P.bIsArgon1 = 1 or P.bIsArgon2 = 1 then 1
-                else 0
-            end) as AdjustedCount
-    from Task T
-    left join Project P on P.idTask = T.ID
-    left join Client C on C.ID = T.idClient
-    where P.bIsArgon1 = 1 or P.bIsArgon2 = 1
-    group by
-        T.ID, T.Date, T.DateComplite,
-        T.AccountNum, C.Name, P.ID
-),
-ProjectAssembly as
-(
-select distinct
-	GD.idProject,
-	STM.idAssemblyLine
-	from SawTaskMain STM
-    inner join GlassDetails GD on GD.idSawTaskMain = STM.ID
-)
-select
-	PD.idTask,
-	PD.Date,
-	PD.AccountNum,
-	PD.Name,
-	sum(PD.AdjustedCount) as AdjustedCount,
-	AL.Name as AssemblyLineName
-	from PD
-	inner join ProjectAssembly PA on PA.idProject = PD.idProject
-left join AssemblyLine AL on AL.ID = PA.idAssemblyLine
-where PD.DateComplite &gt;= {sDateBeg}
-  and PD.DateComplite &lt;= {sDateEnd}
-group by
-    PD.idTask,
-    PD.Date,
-    PD.AccountNum,
-    PD.Name,
-    AL.Name;</SqlCommand>
-      </argon>
-    </DataSources>
-    <Relations isList="true" count="0" />
-    <Report isRef="0" />
-    <Variables isList="true" count="2">
-      <value>,sDateBeg,sDateBeg,System.String,_x0027_01.01.2010_x0027_,False,False</value>
-      <value>,sDateEnd,sDateEnd,System.String,_x0027_01.01.2010_x0027_,False,False</value>
-    </Variables>
-  </Dictionary>
-  <EngineVersion>EngineV2</EngineVersion>
-  <GlobalizationStrings isList="true" count="0" />
-  <MetaTags isList="true" count="0" />
-  <NumberOfPass>DoublePass</NumberOfPass>
-  <Pages isList="true" count="2">
-    <Page1 Ref="4" type="Page" isKey="true">
-      <Border>None;Black;2;Solid;False;4;Black</Border>
-      <Brush>Transparent</Brush>
-      <Components isList="true" count="5">
-        <Text2 Ref="5" type="Text" isKey="true">
-          <Border>None;[216:216:216];1;Solid;False;4;Black</Border>
-          <Brush>Transparent</Brush>
-          <ClientRectangle>24.1,27.7,4.1,0.5</ClientRectangle>
-          <Conditions isList="true" count="0" />
-          <Font>Arial,9.75</Font>
-          <Guid>8e3cf1735708498ead134de2d8acedb4</Guid>
-          <HorAlignment>Right</HorAlignment>
-          <Margins>0,0,0,0</Margins>
-          <Name>Text2</Name>
-          <Page isRef="4" />
-          <Parent isRef="4" />
-          <Text>Страница {PageNumberThrough} из {TotalPageCount}</Text>
-          <TextBrush>Black</TextBrush>
-          <Type>Expression</Type>
-        </Text2>
-        <ReportTitleBand1 Ref="6" type="ReportTitleBand" isKey="true">
-          <Brush>Transparent</Brush>
-          <ClientRectangle>0,0.4,19,1</ClientRectangle>
-          <Components isList="true" count="1">
-            <Text1 Ref="7" type="Text" isKey="true">
-              <Brush>Transparent</Brush>
-              <ClientRectangle>0,0,19,1</ClientRectangle>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,16</Font>
-              <Guid>44827586ae534d028610542fca6a4218</Guid>
-              <Margins>0,0,0,0</Margins>
-              <Name>Text1</Name>
-              <Page isRef="4" />
-              <Parent isRef="6" />
-              <Text>Количество камер с аргоном в ПЗ с {sDateBeg} по {sDateEnd}</Text>
-              <TextBrush>Black</TextBrush>
-              <Type>Expression</Type>
-            </Text1>
-          </Components>
-          <Conditions isList="true" count="0" />
-          <Guid>a47166df9c2b45548de69f0360ad1526</Guid>
-          <Name>ReportTitleBand1</Name>
-          <Page isRef="4" />
-          <Parent isRef="4" />
-        </ReportTitleBand1>
-        <GroupHeaderBand2 Ref="8" type="GroupHeaderBand" isKey="true">
-          <Brush>Transparent</Brush>
-          <ClientRectangle>0,2.2,19,0.8</ClientRectangle>
-          <Components isList="true" count="5">
-            <Text9 Ref="9" type="Text" isKey="true">
-              <Border>All;Black;1;Solid;False;4;Black</Border>
-              <Brush>Transparent</Brush>
-              <ClientRectangle>0,0.1,1.3,0.7</ClientRectangle>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,12,Bold</Font>
-              <Guid>62ee9fc8ea704ad092578408ec5a0490</Guid>
-              <Margins>0,0,0,0</Margins>
-              <Name>Text9</Name>
-              <Page isRef="4" />
-              <Parent isRef="8" />
-              <Text>№ ПП</Text>
-              <TextBrush>Black</TextBrush>
-              <Type>Expression</Type>
-            </Text9>
-            <Text10 Ref="10" type="Text" isKey="true">
-              <Border>All;Black;1;Solid;False;4;Black</Border>
-              <Brush>Transparent</Brush>
-              <ClientRectangle>1.3,0.1,2.4,0.7</ClientRectangle>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,12,Bold</Font>
-              <Guid>18377016b8b24b4eb3a39c02617fe873</Guid>
-              <Margins>0,0,0,0</Margins>
-              <Name>Text10</Name>
-              <Page isRef="4" />
-              <Parent isRef="8" />
-              <Text>Имя ПЗ</Text>
-              <TextBrush>Black</TextBrush>
-              <Type>Expression</Type>
-            </Text10>
-            <Text11 Ref="11" type="Text" isKey="true">
-              <Border>All;Black;1;Solid;False;4;Black</Border>
-              <Brush>Transparent</Brush>
-              <ClientRectangle>3.7,0.1,4,0.7</ClientRectangle>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,12,Bold</Font>
-              <Guid>6b96e56b1dd746599df67590d6250ccb</Guid>
-              <Margins>0,0,0,0</Margins>
-              <Name>Text11</Name>
-              <Page isRef="4" />
-              <Parent isRef="8" />
-              <Text>№ Линии</Text>
-              <TextBrush>Black</TextBrush>
-              <Type>Expression</Type>
-            </Text11>
-            <Text12 Ref="12" type="Text" isKey="true">
-              <Border>All;Black;1;Solid;False;4;Black</Border>
-              <Brush>Transparent</Brush>
-              <ClientRectangle>7.7,0.1,7.3,0.7</ClientRectangle>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,12,Bold</Font>
-              <Guid>9e75d141865647b39d1394148308a640</Guid>
-              <Margins>0,0,0,0</Margins>
-              <Name>Text12</Name>
-              <Page isRef="4" />
-              <Parent isRef="8" />
-              <Text>Контрагент</Text>
-              <TextBrush>Black</TextBrush>
-              <Type>Expression</Type>
-            </Text12>
-            <Text13 Ref="13" type="Text" isKey="true">
-              <Border>All;Black;1;Solid;False;4;Black</Border>
-              <Brush>Transparent</Brush>
-              <ClientRectangle>15,0.1,4,0.7</ClientRectangle>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,12,Bold</Font>
-              <Guid>9936eadfa38b4a4fa680a45daa589502</Guid>
-              <Margins>0,0,0,0</Margins>
-              <Name>Text13</Name>
-              <Page isRef="4" />
-              <Parent isRef="8" />
-              <Text>Кол-во камер с Ar</Text>
-              <TextBrush>Black</TextBrush>
-              <Type>Expression</Type>
-            </Text13>
-          </Components>
-          <Conditions isList="true" count="0" />
-          <Guid>319a4a0ed739432793c690ae18923c72</Guid>
-          <Name>GroupHeaderBand2</Name>
-          <Page isRef="4" />
-          <Parent isRef="4" />
-        </GroupHeaderBand2>
-        <DataBand1 Ref="14" type="DataBand" isKey="true">
-          <Brush>Transparent</Brush>
-          <BusinessObjectGuid isNull="true" />
-          <ClientRectangle>0,3.8,19,0.7</ClientRectangle>
-          <Components isList="true" count="5">
-            <Text7 Ref="15" type="Text" isKey="true">
-              <Border>All;Black;1;Solid;False;4;Black</Border>
-              <Brush>Transparent</Brush>
-              <ClientRectangle>0,0,1.3,0.7</ClientRectangle>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,12</Font>
-              <Guid>0ff126944a9c46658a711fa3896cea16</Guid>
-              <HorAlignment>Center</HorAlignment>
-              <Margins>0,0,0,0</Margins>
-              <Name>Text7</Name>
-              <Page isRef="4" />
-              <Parent isRef="14" />
-              <Text>{Line}</Text>
-              <TextBrush>Black</TextBrush>
-              <Type>Expression</Type>
-              <VertAlignment>Center</VertAlignment>
-            </Text7>
-            <Text8 Ref="16" type="Text" isKey="true">
-              <Border>All;Black;1;Solid;False;4;Black</Border>
-              <Brush>Transparent</Brush>
-              <ClientRectangle>1.3,0,2.4,0.7</ClientRectangle>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,12</Font>
-              <Guid>933a286a730d4d89928a9e0af7e3381f</Guid>
-              <HorAlignment>Center</HorAlignment>
-              <Margins>0,0,0,0</Margins>
-              <Name>Text8</Name>
-              <Page isRef="4" />
-              <Parent isRef="14" />
-              <Text>{argon.AccountNum}</Text>
-              <TextBrush>Black</TextBrush>
-              <Type>Expression</Type>
-              <VertAlignment>Center</VertAlignment>
-            </Text8>
-            <Text4 Ref="17" type="Text" isKey="true">
-              <Border>All;Black;1;Solid;False;4;Black</Border>
-              <Brush>Transparent</Brush>
-              <ClientRectangle>3.7,0,4,0.7</ClientRectangle>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,12</Font>
-              <Guid>595f2d9998ec41dba338716dad4b0820</Guid>
-              <HorAlignment>Center</HorAlignment>
-              <Margins>0,0,0,0</Margins>
-              <Name>Text4</Name>
-              <Page isRef="4" />
-              <Parent isRef="14" />
-              <Text>{argon.AssemblyLineName}</Text>
-              <TextBrush>Black</TextBrush>
-              <Type>DataColumn</Type>
-              <VertAlignment>Center</VertAlignment>
-            </Text4>
-            <Text5 Ref="18" type="Text" isKey="true">
-              <Border>All;Black;1;Solid;False;4;Black</Border>
-              <Brush>Transparent</Brush>
-              <ClientRectangle>7.7,0,7.3,0.7</ClientRectangle>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,12</Font>
-              <Guid>94bfcdcd905845f295e2a5a35da90759</Guid>
-              <HorAlignment>Center</HorAlignment>
-              <Margins>0,0,0,0</Margins>
-              <Name>Text5</Name>
-              <Page isRef="4" />
-              <Parent isRef="14" />
-              <Text>{argon.Name}</Text>
-              <TextBrush>Black</TextBrush>
-              <Type>Expression</Type>
-              <VertAlignment>Center</VertAlignment>
-            </Text5>
-            <Text6 Ref="19" type="Text" isKey="true">
-              <Border>All;Black;1;Solid;False;4;Black</Border>
-              <Brush>Transparent</Brush>
-              <ClientRectangle>15,0,4,0.7</ClientRectangle>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,12</Font>
-              <Guid>6dc4e19a26c24d6bb4f8c0766e28b878</Guid>
-              <HorAlignment>Center</HorAlignment>
-              <Margins>0,0,0,0</Margins>
-              <Name>Text6</Name>
-              <Page isRef="4" />
-              <Parent isRef="14" />
-              <Text>{argon.AdjustedCount}</Text>
-              <TextBrush>Black</TextBrush>
-              <Type>Expression</Type>
-              <VertAlignment>Center</VertAlignment>
-            </Text6>
-          </Components>
-          <Conditions isList="true" count="0" />
-          <DataRelationName isNull="true" />
-          <DataSourceName>argon</DataSourceName>
-          <Filters isList="true" count="0" />
-          <Guid>74c923a07a82424eb1e3385a748ed970</Guid>
-          <Name>DataBand1</Name>
-          <Page isRef="4" />
-          <Parent isRef="4" />
-          <Sort isList="true" count="2">
-            <value>ASC</value>
-            <value>Date</value>
-          </Sort>
-        </DataBand1>
-        <GroupFooterBand2 Ref="20" type="GroupFooterBand" isKey="true">
-          <Brush>Transparent</Brush>
-          <ClientRectangle>0,5.3,19,0</ClientRectangle>
-          <Components isList="true" count="0" />
-          <Conditions isList="true" count="0" />
-          <Guid>bb1b31a7377f45de93552aa14f0a14ff</Guid>
-          <Name>GroupFooterBand2</Name>
-          <Page isRef="4" />
-          <Parent isRef="4" />
-        </GroupFooterBand2>
-      </Components>
-      <Conditions isList="true" count="0" />
-      <Guid>5ade07d8be6648cfbf47d49d51cc4e02</Guid>
-      <Margins>1,1,1,1</Margins>
-      <Name>Page1</Name>
-      <PageHeight>29.7</PageHeight>
-      <PageWidth>21</PageWidth>
-      <Report isRef="0" />
-      <Watermark Ref="21" type="Stimulsoft.Report.Components.StiWatermark" isKey="true">
-        <Font>Arial,100</Font>
-        <TextBrush>[50:0:0:0]</TextBrush>
-      </Watermark>
-    </Page1>
-    <Form1 Ref="22" type="Stimulsoft.Report.Dialogs.StiForm" isKey="true">
-      <BackColor>Control</BackColor>
-      <Components isList="true" count="6">
-        <LabelControl1 Ref="23" type="Stimulsoft.Report.Dialogs.StiLabelControl" isKey="true">
-          <BackColor>Control</BackColor>
-          <ClientRectangle>12,38,20,20</ClientRectangle>
-          <Components isList="true" count="0" />
-          <Font>Microsoft Sans Serif,8</Font>
-          <ForeColor>Black</ForeColor>
-          <Guid>8937db0b98064eee9db6051067dac530</Guid>
-          <Location>12, 38</Location>
-          <Name>LabelControl1</Name>
-          <Page isRef="22" />
-          <Parent isRef="22" />
-          <Size>20, 20</Size>
-          <Text>С</Text>
-          <TextAlign>MiddleRight</TextAlign>
-        </LabelControl1>
-        <LabelControl2 Ref="24" type="Stimulsoft.Report.Dialogs.StiLabelControl" isKey="true">
-          <BackColor>Control</BackColor>
-          <ClientRectangle>130,38,28,20</ClientRectangle>
-          <Components isList="true" count="0" />
-          <Font>Microsoft Sans Serif,8</Font>
-          <ForeColor>Black</ForeColor>
-          <Guid>e14579d4c4384576bac61179ddb046b4</Guid>
-          <Location>130, 38</Location>
-          <Name>LabelControl2</Name>
-          <Page isRef="22" />
-          <Parent isRef="22" />
-          <Size>28, 20</Size>
-          <Text>По</Text>
-          <TextAlign>MiddleRight</TextAlign>
-        </LabelControl2>
-        <DateTimePickerControl1 Ref="25" type="Stimulsoft.Report.Dialogs.StiDateTimePickerControl" isKey="true">
-          <BackColor>Window</BackColor>
-          <ClientRectangle>40,38,80,20</ClientRectangle>
-          <Components isList="true" count="0" />
-          <Font>Microsoft Sans Serif,8</Font>
-          <ForeColor>Black</ForeColor>
-          <Format>Short</Format>
-          <Guid>64b300c19fbe4f22bc79d9f7e195282b</Guid>
-          <Location>40, 38</Location>
-          <MaxDate>1/1/9998 12:00:00 AM</MaxDate>
-          <MinDate>1/1/2010 12:00:00 AM</MinDate>
-          <Name>DateTimePickerControl1</Name>
-          <Page isRef="22" />
-          <Parent isRef="22" />
-          <RightToLeft>Inherit</RightToLeft>
-          <Size>80, 20</Size>
-          <Value>9/22/2011 12:00:00 AM</Value>
-        </DateTimePickerControl1>
-        <DateTimePickerControl2 Ref="26" type="Stimulsoft.Report.Dialogs.StiDateTimePickerControl" isKey="true">
-          <BackColor>Window</BackColor>
-          <ClientRectangle>160,38,88,20</ClientRectangle>
-          <Components isList="true" count="0" />
-          <Font>Microsoft Sans Serif,8</Font>
-          <ForeColor>Black</ForeColor>
-          <Format>Short</Format>
-          <Guid>b080d0333dd54eb591e8fcf5615879a8</Guid>
-          <Location>160, 38</Location>
-          <MaxDate>1/1/9998 12:00:00 AM</MaxDate>
-          <MinDate>1/1/2010 12:00:00 AM</MinDate>
-          <Name>DateTimePickerControl2</Name>
-          <Page isRef="22" />
-          <Parent isRef="22" />
-          <Size>88, 20</Size>
-          <Value>9/16/2010 12:00:00 AM</Value>
-        </DateTimePickerControl2>
-        <ButtonControl1 Ref="27" type="Stimulsoft.Report.Dialogs.StiButtonControl" isKey="true">
-          <ClickEvent>sDateBeg = "'" + DateTimePickerControl1.Value.ToString("dd.MM.yyyy") + "'";
-sDateEnd = "'" + DateTimePickerControl2.Value.ToString("dd.MM.yyyy") + "'";
-
-
-argon.ConnectOnStart = true;
-argon.Disconnect();
-argon.Connect();</ClickEvent>
-          <ClientRectangle>12,72,112,30</ClientRectangle>
-          <Components isList="true" count="0" />
-          <Default>True</Default>
-          <DialogResult>OK</DialogResult>
-          <Font>Microsoft Sans Serif,8</Font>
-          <ForeColor>Black</ForeColor>
-          <Guid>883449e5875b4e5fb08378a57440f062</Guid>
-          <Location>12, 72</Location>
-          <Name>ButtonControl1</Name>
-          <Page isRef="22" />
-          <Parent isRef="22" />
-          <Size>112, 30</Size>
-          <Text>Готово</Text>
-        </ButtonControl1>
-        <ButtonControl2 Ref="28" type="Stimulsoft.Report.Dialogs.StiButtonControl" isKey="true">
-          <Cancel>True</Cancel>
-          <ClientRectangle>128,72,120,30</ClientRectangle>
-          <Components isList="true" count="0" />
-          <DialogResult>Cancel</DialogResult>
-          <Font>Microsoft Sans Serif,8</Font>
-          <ForeColor>Black</ForeColor>
-          <Guid>ef3d52f49d1947659421652f111261c9</Guid>
-          <Location>128, 72</Location>
-          <Name>ButtonControl2</Name>
-          <Page isRef="22" />
-          <Parent isRef="22" />
-          <Size>120, 30</Size>
-          <Text>Отмена</Text>
-        </ButtonControl2>
-      </Components>
-      <Font>Microsoft Sans Serif,8</Font>
-      <Guid>4c39a77937b2437eb960276a50dbe1ec</Guid>
-      <Location>0, 0</Location>
-      <Name>Form1</Name>
-      <Report isRef="0" />
-      <Size>264, 144</Size>
-      <Text>Выбор диапазона дат</Text>
-    </Form1>
-  </Pages>
-  <PrinterSettings Ref="29" type="Stimulsoft.Report.Print.StiPrinterSettings" isKey="true" />
-  <ReferencedAssemblies isList="true" count="8">
-    <value>System.Dll</value>
-    <value>System.Drawing.Dll</value>
-    <value>System.Windows.Forms.Dll</value>
-    <value>System.Data.Dll</value>
-    <value>System.Xml.Dll</value>
-    <value>Stimulsoft.Controls.Dll</value>
-    <value>Stimulsoft.Base.Dll</value>
-    <value>Stimulsoft.Report.Dll</value>
-  </ReferencedAssemblies>
-  <ReportAlias>Report</ReportAlias>
-  <ReportChanged>8/11/2026 1:01:49 PM</ReportChanged>
-  <ReportCreated>9/19/2011 9:44:08 AM</ReportCreated>
-  <ReportFile>D:\App\Dev5_1\Plugin\Glass_Plugin\Reports\ReportsGlass\ArgonCams_IZO.mrt</ReportFile>
-  <ReportGuid>6e7e36170029447a88d583da414537bd</ReportGuid>
-  <ReportName>Report</ReportName>
-  <ReportUnit>Centimeters</ReportUnit>
-  <ReportVersion>2013.1.1600</ReportVersion>
-  <Script>using System;
-using System.Drawing;
-using System.Windows.Forms;
-using System.Data;
-using Stimulsoft.Controls;
-using Stimulsoft.Base.Drawing;
-using Stimulsoft.Report;
-using Stimulsoft.Report.Dialogs;
-using Stimulsoft.Report.Components;
-
-namespace Reports
 {
-    public class Report : Stimulsoft.Report.StiReport
-    {
-        public Report()        {
-            this.InitializeComponent();
-        }
-
-        #region StiReport Designer generated code - do not modify
-		#endregion StiReport Designer generated code - do not modify
+  "ReportVersion": "2024.1.2.0",
+  "ReportGuid": "49acc5ef28584a24bab163aa216deba0",
+  "ReportName": "Report",
+  "ReportAlias": "Report",
+  "ReportCreated": "/Date(1316414648000+0300)/",
+  "ReportChanged": "/Date(1786630628668+0300)/",
+  "EngineVersion": "EngineV2",
+  "NumberOfPass": "DoublePass",
+  "Script": "using System;\r\nusing System.Drawing;\r\nusing System.Windows.Forms;\r\nusing System.Data;\r\nusing Stimulsoft.Controls;\r\nusing Stimulsoft.Base.Drawing;\r\nusing Stimulsoft.Report;\r\nusing Stimulsoft.Report.Dialogs;\r\nusing Stimulsoft.Report.Components;\r\n\r\nnamespace Reports\r\n{\r\n    public class Report : Stimulsoft.Report.StiReport\r\n    {\r\n        public Report()        {\r\n            this.InitializeComponent();\r\n        }\r\n\r\n        #region StiReport Designer generated code - do not modify\r\n\t\t#endregion StiReport Designer generated code - do not modify\r\n    }\r\n}\r\n",
+  "ReferencedAssemblies": {
+    "0": "System.Dll",
+    "1": "System.Drawing.Dll",
+    "2": "System.Windows.Forms.Dll",
+    "3": "System.Data.Dll",
+    "4": "System.Xml.Dll",
+    "5": "Stimulsoft.Controls.Dll",
+    "6": "Stimulsoft.Base.Dll",
+    "7": "Stimulsoft.Report.Dll"
+  },
+  "Dictionary": {
+    "Variables": {
+      "0": {
+        "Value": "'01.01.2010'",
+        "Name": "sDateBeg",
+        "Alias": "sDateBeg",
+        "Type": "System.String"
+      },
+      "1": {
+        "Value": "'01.01.2010'",
+        "Name": "sDateEnd",
+        "Alias": "sDateEnd",
+        "Type": "System.String"
+      }
+    },
+    "DataSources": {
+      "0": {
+        "Ident": "StiOleDbSource",
+        "Name": "argon",
+        "Alias": "argon",
+        "Key": "78e0def9b3cf4b9e91fb34a7fd4eff5d",
+        "Columns": {
+          "0": {
+            "Name": "idTask",
+            "Index": -1,
+            "NameInSource": "idTask",
+            "Alias": "idTask",
+            "Type": "System.Int32"
+          },
+          "1": {
+            "Name": "AccountNum",
+            "Index": -1,
+            "NameInSource": "AccountNum",
+            "Alias": "AccountNum",
+            "Type": "System.String"
+          },
+          "2": {
+            "Name": "Name",
+            "Index": -1,
+            "NameInSource": "Name",
+            "Alias": "Name",
+            "Type": "System.String"
+          },
+          "3": {
+            "Name": "AdjustedCount",
+            "Index": -1,
+            "NameInSource": "AdjustedCount",
+            "Alias": "AdjustedCount",
+            "Type": "System.Int32"
+          },
+          "4": {
+            "Name": "AssemblyLineName",
+            "Index": -1,
+            "NameInSource": "AssemblyLineName",
+            "Alias": "AssemblyLineName",
+            "Type": "System.String"
+          },
+          "5": {
+            "Name": "DateComplite",
+            "Index": -1,
+            "NameInSource": "DateComplite",
+            "Alias": "DateComplite",
+            "Type": "System.DateTime"
+          }
+        },
+        "NameInSource": "PrimeSoft",
+        "ConnectOnStart": false,
+        "SqlCommand": "set dateformat dmy;\r\n\r\n;with PD as\r\n(\r\nselect\r\n\tT.ID as idTask,\r\n\tT.Date,\r\n\tT.DateComplite,\r\n\tT.AccountNum,\r\n\tC.Name,\r\n\tP.ID as idProject,\r\n\tsum(P.nCount *\r\n\tcase\r\n                when P.bIsArgon1 = 1 and P.bIsArgon2 = 1 then 2\r\n                when P.bIsArgon1 = 1 or P.bIsArgon2 = 1 then 1\r\n                else 0\r\n            end) as AdjustedCount\r\n    from Task T\r\n    left join Project P on P.idTask = T.ID\r\n    left join Client C on C.ID = T.idClient\r\n    where P.bIsArgon1 = 1 or P.bIsArgon2 = 1\r\n    group by\r\n        T.ID, T.Date, T.DateComplite,\r\n        T.AccountNum, C.Name, P.ID\r\n),\r\nProjectAssembly as\r\n(\r\nselect distinct\r\n\tGD.idProject,\r\n\tSTM.idAssemblyLine\r\n\tfrom SawTaskMain STM\r\n    inner join GlassDetails GD on GD.idSawTaskMain = STM.ID\r\n)\r\nselect\r\n\tPD.idTask,\r\n\tPD.DateComplite,\r\n\tPD.AccountNum,\r\n\tPD.Name,\r\n\tsum(PD.AdjustedCount) as AdjustedCount,\r\n\tAL.Name as AssemblyLineName\r\n\tfrom PD\r\n\tleft join ProjectAssembly PA on PA.idProject = PD.idProject\r\n    left join AssemblyLine AL on AL.ID = PA.idAssemblyLine\r\nwhere PD.DateComplite >= {sDateBeg}\r\n  and PD.DateComplite <= {sDateEnd}\r\ngroup by\r\n    PD.idTask,\r\n    PD.DateComplite,\r\n    PD.AccountNum,\r\n    PD.Name,\r\n    AL.Name;"
+      }
+    },
+    "Databases": {
+      "0": {
+        "Ident": "StiOleDbDatabase",
+        "Name": "PrimeSoft",
+        "Alias": "PrimeSoft",
+        "ConnectionStringEncrypted": "4FTRYMVUk4jLXLXJaknkbtka2ctGDqPRaXhZbOWcIkbDVMEoSG2j8GtP7fDhcOCzwtp3C8YDe81iEWVUykniM9/EgS3nUUukbGz9zE1ssZfDUmkJzWjqhWtL/czjCCVj3CDRoedLE7xoSdGQYkRir9laswtGA/OZcxUlwGfYImPVatWhxk3r+Wl/0eTqBKBG2GxpSMZcC81vWv3wZHBiJ5DyuaFiBXMZy0OceGEldyrxbNGM1RjD9eIbycxh2LG7xTj3g09Lo81pSSX0aBjka41q9wlnTNnt8xPVyWQ9tGPCcPevyUxRgeEa5fRjgKI/gHi7z0tP0pnMW83c5IQnZ9xgUwJda6nI4VGh9E7YtRPRWt3tTQXZmUVN/ezp"
+      }
     }
+  },
+  "Pages": {
+    "0": {
+      "Ident": "StiPage",
+      "Name": "Page1",
+      "Guid": "5ade07d8be6648cfbf47d49d51cc4e02",
+      "Interaction": {
+        "Ident": "StiInteraction"
+      },
+      "Border": ";;2;;;;;solid:Black",
+      "Brush": "solid:",
+      "Components": {
+        "0": {
+          "Ident": "StiText",
+          "Name": "Text2",
+          "Guid": "8e3cf1735708498ead134de2d8acedb4",
+          "ClientRectangle": "24.1,27.7,4.1,0.5",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Text": {
+            "Value": "Страница {PageNumberThrough} из {TotalPageCount}"
+          },
+          "HorAlignment": "Right",
+          "Font": ";9.75;;",
+          "Border": ";216,216,216;;;;;;solid:Black",
+          "Brush": "solid:",
+          "TextBrush": "solid:Black",
+          "Type": "Expression"
+        },
+        "1": {
+          "Ident": "StiReportTitleBand",
+          "Name": "ReportTitleBand1",
+          "Guid": "a47166df9c2b45548de69f0360ad1526",
+          "ClientRectangle": "0,0.4,19,1",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "Text1",
+              "Guid": "44827586ae534d028610542fca6a4218",
+              "ClientRectangle": "0,0,19,1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Количество камер с аргоном в ПЗ с {sDateBeg} по {sDateEnd}"
+              },
+              "Font": ";16;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            }
+          }
+        },
+        "2": {
+          "Ident": "StiGroupHeaderBand",
+          "Name": "GroupHeaderBand2",
+          "Guid": "319a4a0ed739432793c690ae18923c72",
+          "ClientRectangle": "0,2.2,19,0.8",
+          "Interaction": {
+            "Ident": "StiBandInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "Text9",
+              "Guid": "62ee9fc8ea704ad092578408ec5a0490",
+              "ClientRectangle": "0,0.1,1.3,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "№ ПП"
+              },
+              "Font": ";12;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "Text10",
+              "Guid": "18377016b8b24b4eb3a39c02617fe873",
+              "ClientRectangle": "1.3,0.1,2.4,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Имя ПЗ"
+              },
+              "Font": ";12;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "Text11",
+              "Guid": "6b96e56b1dd746599df67590d6250ccb",
+              "ClientRectangle": "3.7,0.1,4,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Дата отгрузки"
+              },
+              "Font": ";12;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "3": {
+              "Ident": "StiText",
+              "Name": "Text12",
+              "Guid": "9e75d141865647b39d1394148308a640",
+              "ClientRectangle": "7.7,0.1,7.3,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Контрагент"
+              },
+              "Font": ";12;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "4": {
+              "Ident": "StiText",
+              "Name": "Text13",
+              "Guid": "9936eadfa38b4a4fa680a45daa589502",
+              "ClientRectangle": "15,0.1,4,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Кол-во камер с Ar"
+              },
+              "Font": ";12;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            }
+          }
+        },
+        "3": {
+          "Ident": "StiDataBand",
+          "Name": "DataBand1",
+          "Guid": "74c923a07a82424eb1e3385a748ed970",
+          "ClientRectangle": "0,3.8,19,0.7",
+          "Interaction": {
+            "Ident": "StiBandInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "Text7",
+              "Guid": "0ff126944a9c46658a711fa3896cea16",
+              "ClientRectangle": "0,0,1.3,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Line}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";12;;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "Text8",
+              "Guid": "933a286a730d4d89928a9e0af7e3381f",
+              "ClientRectangle": "1.3,0,2.4,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{argon.AccountNum}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";12;;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "Text4",
+              "Guid": "595f2d9998ec41dba338716dad4b0820",
+              "ClientRectangle": "3.7,0,4,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:dd.MM.yyyy}\", argon.DateComplite)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";12;;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "3": {
+              "Ident": "StiText",
+              "Name": "Text5",
+              "Guid": "94bfcdcd905845f295e2a5a35da90759",
+              "ClientRectangle": "7.7,0,7.3,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{argon.Name}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";12;;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "4": {
+              "Ident": "StiText",
+              "Name": "Text6",
+              "Guid": "6dc4e19a26c24d6bb4f8c0766e28b878",
+              "ClientRectangle": "15,0,4,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{argon.AdjustedCount}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";12;;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            }
+          },
+          "DataSourceName": "argon",
+          "Sort": {
+            "0": "ASC",
+            "1": "DateComplite"
+          }
+        },
+        "4": {
+          "Ident": "StiGroupFooterBand",
+          "Name": "GroupFooterBand2",
+          "Guid": "bb1b31a7377f45de93552aa14f0a14ff",
+          "ClientRectangle": "0,5.3,19,0",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:"
+        }
+      },
+      "PageWidth": 21.0,
+      "PageHeight": 29.7,
+      "Watermark": {
+        "TextBrush": "solid:50,0,0,0"
+      },
+      "Margins": {
+        "Left": 1.0,
+        "Right": 1.0,
+        "Top": 1.0,
+        "Bottom": 1.0
+      }
+    },
+    "1": {
+      "Ident": "StiForm",
+      "Name": "Form1",
+      "Guid": "4c39a77937b2437eb960276a50dbe1ec",
+      "Brush": "solid:",
+      "Components": {
+        "0": {
+          "Ident": "StiLabelControl",
+          "Name": "LabelControl1",
+          "Guid": "8937db0b98064eee9db6051067dac530",
+          "ClientRectangle": "12,38,20,20",
+          "Size": {
+            "Width": 20,
+            "Height": 20
+          },
+          "Location": {
+            "X": "12",
+            "Y": "38"
+          },
+          "Text": "С",
+          "TextAlign": "MiddleRight"
+        },
+        "1": {
+          "Ident": "StiLabelControl",
+          "Name": "LabelControl2",
+          "Guid": "e14579d4c4384576bac61179ddb046b4",
+          "ClientRectangle": "130,38,28,20",
+          "Size": {
+            "Width": 28,
+            "Height": 20
+          },
+          "Location": {
+            "X": "130",
+            "Y": "38"
+          },
+          "Text": "По",
+          "TextAlign": "MiddleRight"
+        },
+        "2": {
+          "Ident": "StiDateTimePickerControl",
+          "Name": "DateTimePickerControl1",
+          "Guid": "64b300c19fbe4f22bc79d9f7e195282b",
+          "ClientRectangle": "40,38,80,20",
+          "Size": {
+            "Width": 80,
+            "Height": 20
+          },
+          "Location": {
+            "X": "40",
+            "Y": "38"
+          },
+          "BackColor": "Window",
+          "RightToLeft": "Inherit",
+          "Format": "Short",
+          "MaxDate": "/Date(253339218000000+0300)/",
+          "MinDate": "/Date(1262296800000+0200)/",
+          "Value": "/Date(1316638800000+0300)/"
+        },
+        "3": {
+          "Ident": "StiDateTimePickerControl",
+          "Name": "DateTimePickerControl2",
+          "Guid": "b080d0333dd54eb591e8fcf5615879a8",
+          "ClientRectangle": "160,38,88,20",
+          "Size": {
+            "Width": 88,
+            "Height": 20
+          },
+          "Location": {
+            "X": "160",
+            "Y": "38"
+          },
+          "BackColor": "Window",
+          "Format": "Short",
+          "MaxDate": "/Date(253339218000000+0300)/",
+          "MinDate": "/Date(1262296800000+0200)/",
+          "Value": "/Date(1284584400000+0300)/"
+        },
+        "4": {
+          "Ident": "StiButtonControl",
+          "Name": "ButtonControl1",
+          "Guid": "883449e5875b4e5fb08378a57440f062",
+          "ClientRectangle": "12,72,112,30",
+          "ClickEvent": {
+            "Script": "sDateBeg = \"'\" + DateTimePickerControl1.Value.ToString(\"dd.MM.yyyy\") + \"'\";\r\nsDateEnd = \"'\" + DateTimePickerControl2.Value.ToString(\"dd.MM.yyyy\") + \"'\";\r\n\r\n\r\nargon.ConnectOnStart = true;\r\nargon.Disconnect();\r\nargon.Connect();"
+          },
+          "Size": {
+            "Width": 112,
+            "Height": 30
+          },
+          "Location": {
+            "X": "12",
+            "Y": "72"
+          },
+          "Default": true,
+          "DialogResult": "OK",
+          "Text": "Готово"
+        },
+        "5": {
+          "Ident": "StiButtonControl",
+          "Name": "ButtonControl2",
+          "Guid": "ef3d52f49d1947659421652f111261c9",
+          "ClientRectangle": "128,72,120,30",
+          "Size": {
+            "Width": 120,
+            "Height": 30
+          },
+          "Location": {
+            "X": "128",
+            "Y": "72"
+          },
+          "DialogResult": "Cancel",
+          "Cancel": true,
+          "Text": "Отмена"
+        }
+      },
+      "Size": {
+        "Width": 264,
+        "Height": 144
+      },
+      "Location": {
+        "X": "0",
+        "Y": "0"
+      },
+      "Text": "Выбор диапазона дат"
+    }
+  }
 }
-</Script>
-  <ScriptLanguage>CSharp</ScriptLanguage>
-  <Styles isList="true" count="0" />
-</StiSerializer>

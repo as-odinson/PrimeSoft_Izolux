@@ -1,10 +1,10 @@
 {
   "ReportVersion": "2024.1.2.0",
-  "ReportGuid": "c1adbd9158b64260821d4af6c2af5b42",
+  "ReportGuid": "665bcc522b8d449cb7af0957c759b249",
   "ReportName": "Report",
   "ReportAlias": "Report",
   "ReportCreated": "/Date(1554650597000+0300)/",
-  "ReportChanged": "/Date(1785844927873+0300)/",
+  "ReportChanged": "/Date(1786623666351+0300)/",
   "EngineVersion": "EngineV2",
   "Script": "using System;\r\nusing System.Drawing;\r\nusing System.Windows.Forms;\r\nusing System.Data;\r\nusing Stimulsoft.Controls;\r\nusing Stimulsoft.Base.Drawing;\r\nusing Stimulsoft.Report;\r\nusing Stimulsoft.Report.Dialogs;\r\nusing Stimulsoft.Report.Components;\r\nusing Microsoft.Win32;               // Для работы с реестром\r\n\r\nnamespace Reports\r\n{\r\n    public class Report : Stimulsoft.Report.StiReport\r\n    {\r\n        public Report()        {\r\n            this.InitializeComponent();\r\n        }\r\n\r\n        #region StiReport Designer generated code - do not modify\r\n\t\t#endregion StiReport Designer generated code - do not modify\r\n    }\r\n}\r\n",
   "ReferencedAssemblies": {
@@ -143,6 +143,62 @@
             "NameInSource": "SumWasteArea",
             "Alias": "SumWasteArea",
             "Type": "System.Double"
+          },
+          "13": {
+            "Name": "idPlanCalendar",
+            "Index": -1,
+            "NameInSource": "idPlanCalendar",
+            "Alias": "idPlanCalendar",
+            "Type": "System.Int32"
+          },
+          "14": {
+            "Name": "dCoefUZM",
+            "Index": -1,
+            "NameInSource": "dCoefUZM",
+            "Alias": "dCoefUZM",
+            "Type": "System.Double"
+          },
+          "15": {
+            "Name": "idSheduleOperatorBrigadier",
+            "Index": -1,
+            "NameInSource": "idSheduleOperatorBrigadier",
+            "Alias": "idSheduleOperatorBrigadier",
+            "Type": "System.Int32"
+          },
+          "16": {
+            "Name": "idOperatorBrigadier",
+            "Index": -1,
+            "NameInSource": "idOperatorBrigadier",
+            "Alias": "idOperatorBrigadier",
+            "Type": "System.Int32"
+          },
+          "17": {
+            "Name": "idTeam",
+            "Index": -1,
+            "NameInSource": "idTeam",
+            "Alias": "idTeam",
+            "Type": "System.Int32"
+          },
+          "18": {
+            "Name": "BrigadierResolveType",
+            "Index": -1,
+            "NameInSource": "BrigadierResolveType",
+            "Alias": "BrigadierResolveType",
+            "Type": "System.Int32"
+          },
+          "19": {
+            "Name": "bTripNoCoat",
+            "Index": -1,
+            "NameInSource": "bTripNoCoat",
+            "Alias": "bTripNoCoat",
+            "Type": "System.Int32"
+          },
+          "20": {
+            "Name": "bTripCoat",
+            "Index": -1,
+            "NameInSource": "bTripCoat",
+            "Alias": "bTripCoat",
+            "Type": "System.Int32"
           }
         },
         "NameInSource": "PrimeSoft",
@@ -315,7 +371,8 @@
         "Ident": "StiOleDbDatabase",
         "Name": "PrimeSoft",
         "Alias": "PrimeSoft",
-        "ConnectionStringEncrypted": "4FTL7ctde6RgQeHcThSxbtlY2UxPb3PI4hNZ8Gpc4SfDcNkoT0uTTctPxcTqcK2z38SLwk1Nq5lqRO1MZ3ThE43Q4S1VSvP17Aic7HfssZfccN8JRmijCexM/dzkfORj71bRSEZ+E4HLCOiQ5YRiM8JaYctFA/KZc3u5bGTY4//VxM2hSGy6gWxvnPRiXOBn5FTZyEh8u6R/WujY6VzjKpA6uc9iWdmZYgg5pf5J4eff0rPr1VHbkOkInNxiiHcT4xbf68VqMfHiac0c6RxhEt9aU4NhXTGJ42H1KOpMsbvERsspTVvTgWtJdUTp2CV63mzZiWFRo81FWG2E5RglZ8XyzQLdBTFVaWmhXOpsoi/ZVLVLxVA="
+        "Key": "d96f1c925f414691bf97f6e59e4a6233",
+        "ConnectionStringEncrypted": "4FTRYMVUk4jLXLXJaknkbtka2ctGDqPRaXhZbOWcIkbDVMEoSG2j8GtP7fDhcOCzwtp3C8YDe81iEWVUykniM9/EgS3nUUukbGz9zE1ssZfDUmkJzWjqhWtL/czjCCVj3CDRoedLE7xoSdGQYkRir9laswtGA/OZcxUlwGfYImPVatWhxk3r+Wl/0eTqBKBG2GxpSMZcC81vWv3wZHBiJ5DyuaFiBXMZy0OceGEldyrxbNGM1RjD9eIbycxh2LG7xTj3g09Lo81pSSX0aBjka41q9wlnTNnt8xPVyWQ9tGPCcPevyUxRgeEa5fRjgKI/gHi7z0tP0pnMW83c5IQnZ9xgUwJda6nI4VGh9E7YtRPRWt3tTQXZmUVN/ezp"
       }
     }
   },
@@ -487,7 +544,7 @@
               "Ident": "StiText",
               "Name": "Text14",
               "Guid": "c7afb6e9a7f04b60923fc1c8e70fdb49",
-              "ClientRectangle": "10.3,0,2,1.2",
+              "ClientRectangle": "12.3,0,2,1.2",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -566,7 +623,7 @@
               "Ident": "StiText",
               "Name": "Text17",
               "Guid": "92bdc578a94245d391673136eee3b14d",
-              "ClientRectangle": "14.1,0,2,1.2",
+              "ClientRectangle": "16.1,0,2,1.2",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -604,7 +661,7 @@
               "Ident": "StiText",
               "Name": "Text28",
               "Guid": "fe6049731f0d480bb7ab8cca0f5e1abd",
-              "ClientRectangle": "12.3,0,1.8,1.2",
+              "ClientRectangle": "14.3,0,1.8,1.2",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -620,6 +677,25 @@
               "TextOptions": {
                 "WordWrap": true
               },
+              "Type": "Expression"
+            },
+            "8": {
+              "Ident": "StiText",
+              "Name": "Text8",
+              "Guid": "eb06e08fcc614c06aad1aebb5ea0c0c8",
+              "ClientRectangle": "10.3,0,2,1.2",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Тариф"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";10;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:LightCyan",
+              "TextBrush": "solid:Black",
               "Type": "Expression"
             }
           }
@@ -783,7 +859,7 @@
               "Ident": "StiText",
               "Name": "Text13",
               "Guid": "456e16e3150147f5bc666438402f137d",
-              "ClientRectangle": "10.3,0,2,0.5",
+              "ClientRectangle": "12.3,0,2,0.5",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -862,7 +938,7 @@
               "Ident": "StiText",
               "Name": "Text25",
               "Guid": "7b7acb587260425dbbcd97a9e82a69b3",
-              "ClientRectangle": "14.1,0,2,0.5",
+              "ClientRectangle": "16.1,0,2,0.5",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -910,12 +986,43 @@
               "Ident": "StiText",
               "Name": "Text29",
               "Guid": "b710cac2c1db4dfbb53c5abf1d02e79c",
-              "ClientRectangle": "12.3,0,1.8,0.5",
+              "ClientRectangle": "14.3,0,1.8,0.5",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
               "Text": {
                 "Value": "{f_SawTaskUE_Period_Detail.SumWasteArea}"
+              },
+              "HorAlignment": "Right",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.0,
+                "Right": 2.0,
+                "Top": 0.0,
+                "Bottom": 0.0
+              },
+              "TextFormat": {
+                "Ident": "StiNumberFormatService",
+                "NegativePattern": 1,
+                "DecimalSeparator": ",",
+                "DecimalDigits": 2,
+                "GroupSeparator": " "
+              },
+              "Type": "Expression"
+            },
+            "8": {
+              "Ident": "StiText",
+              "Name": "Text94",
+              "Guid": "ac0ab384d2ab4e0899fbb02a8cb1e427",
+              "ClientRectangle": "10.3,0,2,0.5",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{f_SawTaskUE_Period_Detail.dCoefUZM}"
               },
               "HorAlignment": "Right",
               "VertAlignment": "Center",
@@ -1014,7 +1121,7 @@
               "Ident": "StiText",
               "Name": "Text76",
               "Guid": "e3fc4ca623394110b1ba093831d818b0",
-              "ClientRectangle": "4.8,0,5.5,0.5",
+              "ClientRectangle": "4.8,0,7.5,0.5",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1038,7 +1145,7 @@
               "Ident": "StiText",
               "Name": "Text77",
               "Guid": "073d448857da42e99f1b0aba26997da6",
-              "ClientRectangle": "10.3,0,2,0.5",
+              "ClientRectangle": "12.3,0,2,0.5",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1070,7 +1177,7 @@
               "Ident": "StiText",
               "Name": "Text80",
               "Guid": "13505bdc2fb047fba6a4a2d62e233565",
-              "ClientRectangle": "14.1,0,2,0.5",
+              "ClientRectangle": "16.1,0,2,0.5",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1124,7 +1231,7 @@
               "Ident": "StiText",
               "Name": "Text35",
               "Guid": "2ad7ebc47b2f4efaaadd0f51a9d5163d",
-              "ClientRectangle": "12.3,0,1.8,0.5",
+              "ClientRectangle": "14.3,0,1.8,0.5",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1296,7 +1403,7 @@
               "Ident": "StiText",
               "Name": "Text23",
               "Guid": "2a98033496ed4f72a843f8614c1a69ff",
-              "ClientRectangle": "10.3,0,2,0.5",
+              "ClientRectangle": "12.3,0,2,0.5",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1327,7 +1434,7 @@
               "Ident": "StiText",
               "Name": "Text26",
               "Guid": "deb5aace6286404b9ace33cf52c2becf",
-              "ClientRectangle": "14.1,0,2,0.5",
+              "ClientRectangle": "16.1,0,2,0.5",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1356,12 +1463,40 @@
               "Ident": "StiText",
               "Name": "Text40",
               "Guid": "1e0dd3a117244b50852cd0a3da0a0b62",
-              "ClientRectangle": "12.3,0,1.8,0.5",
+              "ClientRectangle": "14.3,0,1.8,0.5",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
               "Text": {
                 "Value": "{Sum(f_SawTaskUE_Period_Detail.SumWasteArea)}"
+              },
+              "HorAlignment": "Right",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:LightGreen",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.0,
+                "Right": 2.0,
+                "Top": 0.0,
+                "Bottom": 0.0
+              },
+              "TextFormat": {
+                "Ident": "StiNumberFormatService",
+                "NegativePattern": 1,
+                "DecimalSeparator": ",",
+                "DecimalDigits": 2,
+                "GroupSeparator": " "
+              },
+              "Type": "Expression"
+            },
+            "7": {
+              "Ident": "StiText",
+              "Name": "Text96",
+              "Guid": "eb3dd4b2a23d401fb099c575f95fa1f1",
+              "ClientRectangle": "10.3,0,2,0.5",
+              "Interaction": {
+                "Ident": "StiInteraction"
               },
               "HorAlignment": "Right",
               "VertAlignment": "Center",

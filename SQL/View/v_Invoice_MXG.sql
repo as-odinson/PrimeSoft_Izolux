@@ -207,7 +207,7 @@ select
 
   case when P.CamCount = 0 then 'Стекло ' else 'Стеклопакет ' end +  
   case when P.CamCount > 0 then ''        else ''             end +  
-  P.GPName + ' ' + ltrim(str(P.Width)) + ' x ' +  ltrim(str(P.Height)) +  
+  P.GPName +
   case when P.bShpros <> 0 then ' ' + dbo.f_GetGPRasInfo(P.ID, P.bShpros) +   
                                 ' ' + ltrim(str((select sum(LengReal) from RasShrink where idProject = P.ID))) + 'мм'   
     else ''   

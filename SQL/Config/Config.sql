@@ -13,4 +13,5 @@ begin
 end
 go
 
-  
+--дата списания по складу 2 должна быть как дата изготовления
+update DepNameMaterGroup set nDateType = 6 where GUID in ('34756F27-7EAA-4025-8590-11EE465750B5', 'E24ACAB5-3DFB-4801-8D2F-DB276FD7B753')
