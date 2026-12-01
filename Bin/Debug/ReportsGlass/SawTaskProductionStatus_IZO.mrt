@@ -1,0 +1,3810 @@
+{
+  "ReportVersion": "2024.1.2.0",
+  "ReportGuid": "aea5cfddebb146cd88d10653a5eea18e",
+  "ReportName": "Report",
+  "ReportAlias": "Report",
+  "ReportCreated": "/Date(1329385746000+0300)/",
+  "ReportChanged": "/Date(1794999585193+0300)/",
+  "EngineVersion": "EngineV2",
+  "Script": "using System;\r\nusing System.Drawing;\r\nusing System.Windows.Forms;\r\nusing System.Data;\r\nusing Stimulsoft.Controls;\r\nusing Stimulsoft.Base.Drawing;\r\nusing Stimulsoft.Report;\r\nusing Stimulsoft.Report.Dialogs;\r\nusing Stimulsoft.Report.Components;\r\n\r\nnamespace Reports\r\n{\r\n    public class Report : Stimulsoft.Report.StiReport\r\n    {\r\n        public Report()        {\r\n            this.InitializeComponent();\r\n        }\r\n\r\n        #region StiReport Designer generated code - do not modify\r\n\t\t#endregion StiReport Designer generated code - do not modify\r\n    }\r\n}\r\n",
+  "ReferencedAssemblies": {
+    "0": "System.Dll",
+    "1": "System.Drawing.Dll",
+    "2": "System.Windows.Forms.Dll",
+    "3": "System.Data.Dll",
+    "4": "System.Xml.Dll",
+    "5": "Stimulsoft.Controls.Dll",
+    "6": "Stimulsoft.Base.Dll",
+    "7": "Stimulsoft.Report.Dll"
+  },
+  "Dictionary": {
+    "Variables": {
+      "0": {
+        "Value": "'01.09.2026'",
+        "Name": "sDateBeg",
+        "Alias": "sDateBeg",
+        "Type": "System.String"
+      },
+      "1": {
+        "Value": "'01.09.2026'",
+        "Name": "sDateEnd",
+        "Alias": "sDateEnd",
+        "Type": "System.String"
+      }
+    },
+    "DataSources": {
+      "0": {
+        "Ident": "StiOleDbSource",
+        "Name": "DS",
+        "Alias": "DS",
+        "Key": "3bbd2563a5784d919313f264d130ff34",
+        "Columns": {
+          "0": {
+            "Name": "ReportDate",
+            "Index": -1,
+            "NameInSource": "ReportDate",
+            "Alias": "ReportDate",
+            "Type": "System.DateTime"
+          },
+          "1": {
+            "Name": "idSawTaskMain",
+            "Index": -1,
+            "NameInSource": "idSawTaskMain",
+            "Alias": "idSawTaskMain",
+            "Type": "System.Int32"
+          },
+          "2": {
+            "Name": "SawTaskName",
+            "Index": -1,
+            "NameInSource": "SawTaskName",
+            "Alias": "SawTaskName",
+            "Type": "System.String"
+          },
+          "3": {
+            "Name": "idTask",
+            "Index": -1,
+            "NameInSource": "idTask",
+            "Alias": "idTask",
+            "Type": "System.Int32"
+          },
+          "4": {
+            "Name": "AccountNum",
+            "Index": -1,
+            "NameInSource": "AccountNum",
+            "Alias": "AccountNum",
+            "Type": "System.String"
+          },
+          "5": {
+            "Name": "ClientName",
+            "Index": -1,
+            "NameInSource": "ClientName",
+            "Alias": "ClientName",
+            "Type": "System.String"
+          },
+          "6": {
+            "Name": "TaskCompleteDate",
+            "Index": -1,
+            "NameInSource": "TaskCompleteDate",
+            "Alias": "TaskCompleteDate",
+            "Type": "System.DateTime"
+          },
+          "7": {
+            "Name": "SawPlanCount",
+            "Index": -1,
+            "NameInSource": "SawPlanCount",
+            "Alias": "SawPlanCount",
+            "Type": "System.Int32"
+          },
+          "8": {
+            "Name": "SawFactCount",
+            "Index": -1,
+            "NameInSource": "SawFactCount",
+            "Alias": "SawFactCount",
+            "Type": "System.Int32"
+          },
+          "9": {
+            "Name": "SawDeltaCount",
+            "Index": -1,
+            "NameInSource": "SawDeltaCount",
+            "Alias": "SawDeltaCount",
+            "Type": "System.Int32"
+          },
+          "10": {
+            "Name": "SawPlanArea",
+            "Index": -1,
+            "NameInSource": "SawPlanArea",
+            "Alias": "SawPlanArea",
+            "Type": "System.Double"
+          },
+          "11": {
+            "Name": "SawFactArea",
+            "Index": -1,
+            "NameInSource": "SawFactArea",
+            "Alias": "SawFactArea",
+            "Type": "System.Double"
+          },
+          "12": {
+            "Name": "SawDeltaArea",
+            "Index": -1,
+            "NameInSource": "SawDeltaArea",
+            "Alias": "SawDeltaArea",
+            "Type": "System.Double"
+          },
+          "13": {
+            "Name": "CutPlanCount",
+            "Index": -1,
+            "NameInSource": "CutPlanCount",
+            "Alias": "CutPlanCount",
+            "Type": "System.Int32"
+          },
+          "14": {
+            "Name": "CutFactCount",
+            "Index": -1,
+            "NameInSource": "CutFactCount",
+            "Alias": "CutFactCount",
+            "Type": "System.Int32"
+          },
+          "15": {
+            "Name": "CutDeltaCount",
+            "Index": -1,
+            "NameInSource": "CutDeltaCount",
+            "Alias": "CutDeltaCount",
+            "Type": "System.Int32"
+          },
+          "16": {
+            "Name": "CutPlanArea",
+            "Index": -1,
+            "NameInSource": "CutPlanArea",
+            "Alias": "CutPlanArea",
+            "Type": "System.Double"
+          },
+          "17": {
+            "Name": "CutFactArea",
+            "Index": -1,
+            "NameInSource": "CutFactArea",
+            "Alias": "CutFactArea",
+            "Type": "System.Double"
+          },
+          "18": {
+            "Name": "CutDeltaArea",
+            "Index": -1,
+            "NameInSource": "CutDeltaArea",
+            "Alias": "CutDeltaArea",
+            "Type": "System.Double"
+          },
+          "19": {
+            "Name": "TemperPlanCount",
+            "Index": -1,
+            "NameInSource": "TemperPlanCount",
+            "Alias": "TemperPlanCount",
+            "Type": "System.Int32"
+          },
+          "20": {
+            "Name": "TemperFactCount",
+            "Index": -1,
+            "NameInSource": "TemperFactCount",
+            "Alias": "TemperFactCount",
+            "Type": "System.Int32"
+          },
+          "21": {
+            "Name": "TemperDeltaCount",
+            "Index": -1,
+            "NameInSource": "TemperDeltaCount",
+            "Alias": "TemperDeltaCount",
+            "Type": "System.Int32"
+          },
+          "22": {
+            "Name": "TemperPlanArea",
+            "Index": -1,
+            "NameInSource": "TemperPlanArea",
+            "Alias": "TemperPlanArea",
+            "Type": "System.Double"
+          },
+          "23": {
+            "Name": "TemperFactArea",
+            "Index": -1,
+            "NameInSource": "TemperFactArea",
+            "Alias": "TemperFactArea",
+            "Type": "System.Double"
+          },
+          "24": {
+            "Name": "TemperDeltaArea",
+            "Index": -1,
+            "NameInSource": "TemperDeltaArea",
+            "Alias": "TemperDeltaArea",
+            "Type": "System.Double"
+          },
+          "25": {
+            "Name": "TriplexPlanCount",
+            "Index": -1,
+            "NameInSource": "TriplexPlanCount",
+            "Alias": "TriplexPlanCount",
+            "Type": "System.Int32"
+          },
+          "26": {
+            "Name": "TriplexFactCount",
+            "Index": -1,
+            "NameInSource": "TriplexFactCount",
+            "Alias": "TriplexFactCount",
+            "Type": "System.Int32"
+          },
+          "27": {
+            "Name": "TriplexDeltaCount",
+            "Index": -1,
+            "NameInSource": "TriplexDeltaCount",
+            "Alias": "TriplexDeltaCount",
+            "Type": "System.Int32"
+          },
+          "28": {
+            "Name": "TriplexPlanArea",
+            "Index": -1,
+            "NameInSource": "TriplexPlanArea",
+            "Alias": "TriplexPlanArea",
+            "Type": "System.Double"
+          },
+          "29": {
+            "Name": "TriplexFactArea",
+            "Index": -1,
+            "NameInSource": "TriplexFactArea",
+            "Alias": "TriplexFactArea",
+            "Type": "System.Double"
+          },
+          "30": {
+            "Name": "TriplexDeltaArea",
+            "Index": -1,
+            "NameInSource": "TriplexDeltaArea",
+            "Alias": "TriplexDeltaArea",
+            "Type": "System.Double"
+          },
+          "31": {
+            "Name": "VermaxPlanCount",
+            "Index": -1,
+            "NameInSource": "VermaxPlanCount",
+            "Alias": "VermaxPlanCount",
+            "Type": "System.Int32"
+          },
+          "32": {
+            "Name": "VermaxFactCount",
+            "Index": -1,
+            "NameInSource": "VermaxFactCount",
+            "Alias": "VermaxFactCount",
+            "Type": "System.Int32"
+          },
+          "33": {
+            "Name": "VermaxDeltaCount",
+            "Index": -1,
+            "NameInSource": "VermaxDeltaCount",
+            "Alias": "VermaxDeltaCount",
+            "Type": "System.Int32"
+          },
+          "34": {
+            "Name": "VermaxPlanArea",
+            "Index": -1,
+            "NameInSource": "VermaxPlanArea",
+            "Alias": "VermaxPlanArea",
+            "Type": "System.Double"
+          },
+          "35": {
+            "Name": "VermaxFactArea",
+            "Index": -1,
+            "NameInSource": "VermaxFactArea",
+            "Alias": "VermaxFactArea",
+            "Type": "System.Double"
+          },
+          "36": {
+            "Name": "VermaxDeltaArea",
+            "Index": -1,
+            "NameInSource": "VermaxDeltaArea",
+            "Alias": "VermaxDeltaArea",
+            "Type": "System.Double"
+          },
+          "37": {
+            "Name": "Line1PlanCount",
+            "Index": -1,
+            "NameInSource": "Line1PlanCount",
+            "Alias": "Line1PlanCount",
+            "Type": "System.Int32"
+          },
+          "38": {
+            "Name": "Line1FactCount",
+            "Index": -1,
+            "NameInSource": "Line1FactCount",
+            "Alias": "Line1FactCount",
+            "Type": "System.Int32"
+          },
+          "39": {
+            "Name": "Line1DeltaCount",
+            "Index": -1,
+            "NameInSource": "Line1DeltaCount",
+            "Alias": "Line1DeltaCount",
+            "Type": "System.Int32"
+          },
+          "40": {
+            "Name": "Line1PlanArea",
+            "Index": -1,
+            "NameInSource": "Line1PlanArea",
+            "Alias": "Line1PlanArea",
+            "Type": "System.Double"
+          },
+          "41": {
+            "Name": "Line1FactArea",
+            "Index": -1,
+            "NameInSource": "Line1FactArea",
+            "Alias": "Line1FactArea",
+            "Type": "System.Double"
+          },
+          "42": {
+            "Name": "Line1DeltaArea",
+            "Index": -1,
+            "NameInSource": "Line1DeltaArea",
+            "Alias": "Line1DeltaArea",
+            "Type": "System.Double"
+          },
+          "43": {
+            "Name": "Line2PlanCount",
+            "Index": -1,
+            "NameInSource": "Line2PlanCount",
+            "Alias": "Line2PlanCount",
+            "Type": "System.Int32"
+          },
+          "44": {
+            "Name": "Line2FactCount",
+            "Index": -1,
+            "NameInSource": "Line2FactCount",
+            "Alias": "Line2FactCount",
+            "Type": "System.Int32"
+          },
+          "45": {
+            "Name": "Line2DeltaCount",
+            "Index": -1,
+            "NameInSource": "Line2DeltaCount",
+            "Alias": "Line2DeltaCount",
+            "Type": "System.Int32"
+          },
+          "46": {
+            "Name": "Line2PlanArea",
+            "Index": -1,
+            "NameInSource": "Line2PlanArea",
+            "Alias": "Line2PlanArea",
+            "Type": "System.Double"
+          },
+          "47": {
+            "Name": "Line2FactArea",
+            "Index": -1,
+            "NameInSource": "Line2FactArea",
+            "Alias": "Line2FactArea",
+            "Type": "System.Double"
+          },
+          "48": {
+            "Name": "Line2DeltaArea",
+            "Index": -1,
+            "NameInSource": "Line2DeltaArea",
+            "Alias": "Line2DeltaArea",
+            "Type": "System.Double"
+          }
+        },
+        "NameInSource": "Соединение",
+        "SqlCommand": "set dateformat dmy;\r\n\r\n;with PlanDetails as\r\n(\r\n  select\r\n    cast(STM.Data as date) as ReportDate,\r\n    STM.ID as idSawTaskMain,\r\n    STM.Name as SawTaskName,\r\n    T.ID as idTask,\r\n    T.AccountNum,\r\n    C.Name as ClientName,\r\n    GD.ID as idGlassDetails,\r\n    cast(cast(GD.Width as decimal(18, 3)) * cast(GD.Height as decimal(18, 3)) / 1000000.0 as float) as DetailArea,\r\n    max(case when SM.nType = 3 then 1 else 0 end) as TemperFlag,\r\n    max(case when SM.nType = 4 then 1 else 0 end) as TriplexFlag,\r\n    max(case when SM.nType = 6 then 1 else 0 end) as VermaxFlag,\r\n    max(case when SM.nType = 2 and STM.idAssemblyLine = 1 then 1 else 0 end) as Line1Flag,\r\n    max(case when SM.nType = 2 and STM.idAssemblyLine = 2 then 1 else 0 end) as Line2Flag\r\n  from SawTaskMain STM\r\n    inner join GlassDetails GD on GD.idSawTaskMain = STM.ID\r\n    inner join Project P on P.ID = GD.idProject\r\n    inner join Task T on T.ID = P.idTask\r\n    inner join Client C on C.ID = T.idClient\r\n    left join Product GlassProduct on GlassProduct.ID = GD.idGlass\r\n    left join GlassProcessing GP on GP.idGlassDetails = GD.ID\r\n    left join SectorManufact SM on SM.ID = GP.idSectorManufact\r\n  where STM.Data >= {sDateBeg}\r\n    and STM.Data < dateadd(day, 1, {sDateEnd})\r\n    and isnull(GlassProduct.IsTriplex, 0) <> 1\r\n  group by\r\n    cast(STM.Data as date), STM.ID, STM.Name,\r\n    T.ID, T.AccountNum, C.Name, GD.ID, GD.Width, GD.Height\r\n),\r\nPlanSummary as\r\n(\r\n  select\r\n    ReportDate, idSawTaskMain, SawTaskName,\r\n    idTask, AccountNum, ClientName,\r\n    sum(1) as CutPlanCount,\r\n    cast(sum(case when 1 = 1 then DetailArea else 0 end) as float) as CutPlanArea,\r\n    sum(TemperFlag) as TemperPlanCount,\r\n    cast(sum(case when TemperFlag = 1 then DetailArea else 0 end) as float) as TemperPlanArea,\r\n    sum(TriplexFlag) as TriplexPlanCount,\r\n    cast(sum(case when TriplexFlag = 1 then DetailArea else 0 end) as float) as TriplexPlanArea,\r\n    sum(VermaxFlag) as VermaxPlanCount,\r\n    cast(sum(case when VermaxFlag = 1 then DetailArea else 0 end) as float) as VermaxPlanArea,\r\n    sum(Line1Flag) as Line1PlanCount,\r\n    cast(sum(case when Line1Flag = 1 then DetailArea else 0 end) as float) as Line1PlanArea,\r\n    sum(Line2Flag) as Line2PlanCount,\r\n    cast(sum(case when Line2Flag = 1 then DetailArea else 0 end) as float) as Line2PlanArea\r\n  from PlanDetails\r\n  group by\r\n    ReportDate, idSawTaskMain, SawTaskName,\r\n    idTask, AccountNum, ClientName\r\n),\r\nFactDetails as\r\n(\r\n  select\r\n    cast(GP.TimeProcessingComplete as date) as ReportDate,\r\n    STM.ID as idSawTaskMain,\r\n    STM.Name as SawTaskName,\r\n    T.ID as idTask,\r\n    T.AccountNum,\r\n    C.Name as ClientName,\r\n    GD.ID as idGlassDetails,\r\n    cast(cast(GD.Width as decimal(18, 3)) * cast(GD.Height as decimal(18, 3)) / 1000000.0 as float) as DetailArea,\r\n    max(case when SM.nType = 1 then 1 else 0 end) as CutFlag,\r\n    max(case when SM.nType = 3 then 1 else 0 end) as TemperFlag,\r\n    max(case when SM.nType = 4 then 1 else 0 end) as TriplexFlag,\r\n    max(case when SM.nType = 6 then 1 else 0 end) as VermaxFlag,\r\n    max(case when SM.nType = 2 and STM.idAssemblyLine = 1 then 1 else 0 end) as Line1Flag,\r\n    max(case when SM.nType = 2 and STM.idAssemblyLine = 2 then 1 else 0 end) as Line2Flag\r\n  from GlassProcessing GP\r\n    inner join GlassDetails GD on GD.ID = GP.idGlassDetails\r\n    inner join SawTaskMain STM on STM.ID = GD.idSawTaskMain\r\n    inner join Project P on P.ID = GD.idProject\r\n    inner join Task T on T.ID = P.idTask\r\n    inner join Client C on C.ID = T.idClient\r\n    left join Product GlassProduct on GlassProduct.ID = GD.idGlass\r\n    inner join SectorManufact SM on SM.ID = GP.idSectorManufact\r\n  where GP.TimeProcessingComplete >= {sDateBeg}\r\n    and GP.TimeProcessingComplete < dateadd(day, 1, {sDateEnd})\r\n    and isnull(GP.bFinished, 0) <> 0\r\n    and isnull(GlassProduct.IsTriplex, 0) <> 1\r\n  group by\r\n    cast(GP.TimeProcessingComplete as date), STM.ID, STM.Name,\r\n    T.ID, T.AccountNum, C.Name, GD.ID, GD.Width, GD.Height\r\n),\r\nFactSummary as\r\n(\r\n  select\r\n    ReportDate, idSawTaskMain, SawTaskName,\r\n    idTask, AccountNum, ClientName,\r\n    sum(CutFlag) as CutFactCount,\r\n    cast(sum(case when CutFlag = 1 then DetailArea else 0 end) as float) as CutFactArea,\r\n    sum(TemperFlag) as TemperFactCount,\r\n    cast(sum(case when TemperFlag = 1 then DetailArea else 0 end) as float) as TemperFactArea,\r\n    sum(TriplexFlag) as TriplexFactCount,\r\n    cast(sum(case when TriplexFlag = 1 then DetailArea else 0 end) as float) as TriplexFactArea,\r\n    sum(VermaxFlag) as VermaxFactCount,\r\n    cast(sum(case when VermaxFlag = 1 then DetailArea else 0 end) as float) as VermaxFactArea,\r\n    sum(Line1Flag) as Line1FactCount,\r\n    cast(sum(case when Line1Flag = 1 then DetailArea else 0 end) as float) as Line1FactArea,\r\n    sum(Line2Flag) as Line2FactCount,\r\n    cast(sum(case when Line2Flag = 1 then DetailArea else 0 end) as float) as Line2FactArea\r\n  from FactDetails\r\n  group by\r\n    ReportDate, idSawTaskMain, SawTaskName,\r\n    idTask, AccountNum, ClientName\r\n),\r\nSawFactSummary as\r\n(\r\n  select\r\n    cast(STM.TimeCreate as date) as ReportDate,\r\n    STM.ID as idSawTaskMain,\r\n    T.ID as idTask,\r\n    STM.Name as SawTaskName,\r\n    T.AccountNum,\r\n    C.Name as ClientName,\r\n    count(*) as SawFactCount,\r\n    cast(sum(cast(GD.Width as decimal(18, 3)) * cast(GD.Height as decimal(18, 3)) / 1000000.0) as float) as SawFactArea\r\n  from SawTaskMain STM\r\n    inner join GlassDetails GD on GD.idSawTaskMain = STM.ID\r\n    inner join Project P on P.ID = GD.idProject\r\n    inner join Task T on T.ID = P.idTask\r\n    inner join Client C on C.ID = T.idClient\r\n    left join Product GlassProduct on GlassProduct.ID = GD.idGlass\r\n  where STM.TimeCreate >= {sDateBeg}\r\n    and STM.TimeCreate < dateadd(day, 1, {sDateEnd})\r\n    and isnull(GlassProduct.IsTriplex, 0) <> 1\r\n  group by\r\n    cast(STM.TimeCreate as date), STM.ID, STM.Name,\r\n    T.ID, T.AccountNum, C.Name\r\n)\r\nselect\r\n  coalesce(PS.ReportDate, FS.ReportDate, SFS.ReportDate) as ReportDate,\r\n  coalesce(PS.idSawTaskMain, FS.idSawTaskMain, SFS.idSawTaskMain) as idSawTaskMain,\r\n  coalesce(PS.SawTaskName, FS.SawTaskName, SFS.SawTaskName) as SawTaskName,\r\n  coalesce(PS.idTask, FS.idTask, SFS.idTask) as idTask,\r\n  coalesce(PS.AccountNum, FS.AccountNum, SFS.AccountNum) as AccountNum,\r\n  coalesce(PS.ClientName, FS.ClientName, SFS.ClientName) as ClientName,\r\n  isnull(PS.CutPlanCount, 0) as SawPlanCount,\r\n  isnull(SFS.SawFactCount, 0) as SawFactCount,\r\n  isnull(PS.CutPlanCount, 0) - isnull(SFS.SawFactCount, 0) as SawDeltaCount,\r\n  isnull(PS.CutPlanArea, 0) as SawPlanArea,\r\n  isnull(SFS.SawFactArea, 0) as SawFactArea,\r\n  cast(isnull(PS.CutPlanArea, 0) - isnull(SFS.SawFactArea, 0) as float) as SawDeltaArea,\r\n  isnull(PS.CutPlanCount, 0) as CutPlanCount,\r\n  isnull(FS.CutFactCount, 0) as CutFactCount,\r\n  isnull(PS.CutPlanCount, 0) - isnull(FS.CutFactCount, 0) as CutDeltaCount,\r\n  isnull(PS.CutPlanArea, 0) as CutPlanArea,\r\n  isnull(FS.CutFactArea, 0) as CutFactArea,\r\n  cast(isnull(PS.CutPlanArea, 0) - isnull(FS.CutFactArea, 0) as float) as CutDeltaArea,\r\n  isnull(PS.TemperPlanCount, 0) as TemperPlanCount,\r\n  isnull(FS.TemperFactCount, 0) as TemperFactCount,\r\n  isnull(PS.TemperPlanCount, 0) - isnull(FS.TemperFactCount, 0) as TemperDeltaCount,\r\n  isnull(PS.TemperPlanArea, 0) as TemperPlanArea,\r\n  isnull(FS.TemperFactArea, 0) as TemperFactArea,\r\n  cast(isnull(PS.TemperPlanArea, 0) - isnull(FS.TemperFactArea, 0) as float) as TemperDeltaArea,\r\n  isnull(PS.TriplexPlanCount, 0) as TriplexPlanCount,\r\n  isnull(FS.TriplexFactCount, 0) as TriplexFactCount,\r\n  isnull(PS.TriplexPlanCount, 0) - isnull(FS.TriplexFactCount, 0) as TriplexDeltaCount,\r\n  isnull(PS.TriplexPlanArea, 0) as TriplexPlanArea,\r\n  isnull(FS.TriplexFactArea, 0) as TriplexFactArea,\r\n  cast(isnull(PS.TriplexPlanArea, 0) - isnull(FS.TriplexFactArea, 0) as float) as TriplexDeltaArea,\r\n  isnull(PS.VermaxPlanCount, 0) as VermaxPlanCount,\r\n  isnull(FS.VermaxFactCount, 0) as VermaxFactCount,\r\n  isnull(PS.VermaxPlanCount, 0) - isnull(FS.VermaxFactCount, 0) as VermaxDeltaCount,\r\n  isnull(PS.VermaxPlanArea, 0) as VermaxPlanArea,\r\n  isnull(FS.VermaxFactArea, 0) as VermaxFactArea,\r\n  cast(isnull(PS.VermaxPlanArea, 0) - isnull(FS.VermaxFactArea, 0) as float) as VermaxDeltaArea,\r\n  isnull(PS.Line1PlanCount, 0) as Line1PlanCount,\r\n  isnull(FS.Line1FactCount, 0) as Line1FactCount,\r\n  isnull(PS.Line1PlanCount, 0) - isnull(FS.Line1FactCount, 0) as Line1DeltaCount,\r\n  isnull(PS.Line1PlanArea, 0) as Line1PlanArea,\r\n  isnull(FS.Line1FactArea, 0) as Line1FactArea,\r\n  cast(isnull(PS.Line1PlanArea, 0) - isnull(FS.Line1FactArea, 0) as float) as Line1DeltaArea,\r\n  isnull(PS.Line2PlanCount, 0) as Line2PlanCount,\r\n  isnull(FS.Line2FactCount, 0) as Line2FactCount,\r\n  isnull(PS.Line2PlanCount, 0) - isnull(FS.Line2FactCount, 0) as Line2DeltaCount,\r\n  isnull(PS.Line2PlanArea, 0) as Line2PlanArea,\r\n  isnull(FS.Line2FactArea, 0) as Line2FactArea,\r\n  cast(isnull(PS.Line2PlanArea, 0) - isnull(FS.Line2FactArea, 0) as float) as Line2DeltaArea\r\nfrom PlanSummary PS\r\n  full outer join FactSummary FS\r\n    on FS.ReportDate = PS.ReportDate\r\n    and FS.idSawTaskMain = PS.idSawTaskMain\r\n    and FS.idTask = PS.idTask\r\n  full outer join SawFactSummary SFS\r\n    on SFS.ReportDate = coalesce(PS.ReportDate, FS.ReportDate)\r\n    and SFS.idSawTaskMain = coalesce(PS.idSawTaskMain, FS.idSawTaskMain)\r\n    and SFS.idTask = coalesce(PS.idTask, FS.idTask)\r\norder by ReportDate, SawTaskName, AccountNum;"
+      }
+    },
+    "Databases": {
+      "0": {
+        "Ident": "StiOleDbDatabase",
+        "Name": "Соединение",
+        "Alias": "Соединение",
+        "ConnectionStringEncrypted": "4FTPYMVUk6zLXLXJaknkbtka28tGA6P1aXhZ8OWcZevDWucoSG2S8OFP7fDhcOCzwsR3CcZ5k5liHmVoynTiF9/EgQLnUXMV7BWczGoYYpfecGkJ72ij3WtL/YBORCVj0TrRr2J5E7xoW9GQYkRiKt9490tGVHP1c0kl9GfA4GPEatXPxl3rXWlH0ZhmSaAbi1Zpg8Zce81vCP1QZGwsYtYU9WBiBUsZy02cmMOcqCrFbtGMRWzz9WsYyczxRPUvkMT1ocdK2YHLTc29+1Sxa8RwT8LZWbv1f1GpzOkZYT/HOpHqzlRRgWscbfRnCaozxcj3yNUFk4hpCITsYwR1e5BYwahdXZP5cgihiWFcJZvcVM/rSFgBvMtb/czxGA=="
+      }
+    }
+  },
+  "Pages": {
+    "0": {
+      "Ident": "StiPage",
+      "Name": "Page1",
+      "Guid": "1715ed8835a34027886303cd3d948579",
+      "Interaction": {
+        "Ident": "StiInteraction"
+      },
+      "Border": ";;2;;;;;solid:Black",
+      "Brush": "solid:",
+      "Components": {
+        "0": {
+          "Ident": "StiPageFooterBand",
+          "Name": "PageFooterBand1",
+          "Guid": "aef19f40838443bba236557149663c19",
+          "ClientRectangle": "0,39.5,57.4,0.5",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "PageNumberText",
+              "Guid": "4bd7bcde55554163a7978fcb40caf0c4",
+              "ClientRectangle": "0,0,57.4,0.5",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Страница {PageNumberThrough} из {TotalPageCount}"
+              },
+              "HorAlignment": "Right",
+              "VertAlignment": "Center",
+              "Font": ";9;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            }
+          }
+        },
+        "1": {
+          "Ident": "StiReportTitleBand",
+          "Name": "ReportTitleBand1",
+          "Guid": "62af6dea844945268c4dfd220e6124ec",
+          "ClientRectangle": "0,0.4,57.4,1.6",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "ReportTitleText",
+              "Guid": "6a215fde6d5240e0b2732ed3adc9f54d",
+              "ClientRectangle": "0,0,57.4,0.9",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Операционное управление производством"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";15;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "ReportFilterText",
+              "Guid": "ccd544fedf254a9da1125fac5218285a",
+              "ClientRectangle": "0,0.9,57.4,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Период: {ReportDateBeginPicker.Value.ToString(\"dd.MM.yyyy\")} - {ReportDateEndPicker.Value.ToString(\"dd.MM.yyyy\")}. План по дате раскроя; факт раскроя по дате создания; факт операций по дате выполнения."
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";10;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            }
+          }
+        },
+        "2": {
+          "Ident": "StiHeaderBand",
+          "Name": "HeaderBand1",
+          "Guid": "173aa194558d4954bb372a9629032a6e",
+          "ClientRectangle": "0,2.8,57.4,1.5",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "ReportDateHeader",
+              "Guid": "7d25c526027c46409cd0fa66afb4d431",
+              "ClientRectangle": "0,0,1.5,1.5",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Дата"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:225,231,239",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "AccountNumHeader",
+              "Guid": "92bb71ddc02346eb8f507b28c5c84c37",
+              "ClientRectangle": "1.5,0,1.8,1.5",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Заказ"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:225,231,239",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "ClientNameHeader",
+              "Guid": "fd6a8f490fae4efb886fb87fde4529ec",
+              "ClientRectangle": "3.3,0,4.1,1.5",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Клиент"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:225,231,239",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "3": {
+              "Ident": "StiText",
+              "Name": "SawGroupHeader",
+              "Guid": "fb95f3438ad443969c3d069ebbffb6f2",
+              "ClientRectangle": "7.4,0,7.14,0.4",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Раскрой"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "4": {
+              "Ident": "StiText",
+              "Name": "SawPlanCountHeader",
+              "Guid": "db3e91a07ebc4955a6c5285ab2a0da47",
+              "ClientRectangle": "7.4,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "План\nшт."
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "5": {
+              "Ident": "StiText",
+              "Name": "SawFactCountHeader",
+              "Guid": "ce5954c33b744407a85dce2f0cf3a0f4",
+              "ClientRectangle": "8.59,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Факт\nшт."
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "6": {
+              "Ident": "StiText",
+              "Name": "SawDeltaCountHeader",
+              "Guid": "da7c143810f143eca6b1b6e5b1d7221e",
+              "ClientRectangle": "9.78,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Δ\nшт."
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "7": {
+              "Ident": "StiText",
+              "Name": "SawPlanAreaHeader",
+              "Guid": "1f536644b4824b96890cfa5dc8c26d4f",
+              "ClientRectangle": "10.97,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "План\nм²"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "8": {
+              "Ident": "StiText",
+              "Name": "SawFactAreaHeader",
+              "Guid": "7cd9e31a154b48fca01dbf09f5e45040",
+              "ClientRectangle": "12.16,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Факт\nм²"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "9": {
+              "Ident": "StiText",
+              "Name": "SawDeltaAreaHeader",
+              "Guid": "413ccb12f3ee43e58747d753cc890440",
+              "ClientRectangle": "13.35,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Δ\nм²"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "10": {
+              "Ident": "StiText",
+              "Name": "CutGroupHeader",
+              "Guid": "81e8313d3e28444dac263817c976f789",
+              "ClientRectangle": "14.54,0,7.14,0.4",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Резка"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:225,231,239",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "11": {
+              "Ident": "StiText",
+              "Name": "CutPlanCountHeader",
+              "Guid": "2a7d3a5f11aa4717ae062652bb2e0e56",
+              "ClientRectangle": "14.54,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "План\nшт."
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:225,231,239",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "12": {
+              "Ident": "StiText",
+              "Name": "CutFactCountHeader",
+              "Guid": "9034cc683a954f8db00116fc8476b418",
+              "ClientRectangle": "15.73,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Факт\nшт."
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:225,231,239",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "13": {
+              "Ident": "StiText",
+              "Name": "CutDeltaCountHeader",
+              "Guid": "668b9bc7797046efb13ce20dd2ec78c6",
+              "ClientRectangle": "16.92,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Δ\nшт."
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:225,231,239",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "14": {
+              "Ident": "StiText",
+              "Name": "CutPlanAreaHeader",
+              "Guid": "9b0a8da5c7414e6587dffa788123f112",
+              "ClientRectangle": "18.11,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "План\nм²"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:225,231,239",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "15": {
+              "Ident": "StiText",
+              "Name": "CutFactAreaHeader",
+              "Guid": "142d5ee8c2224559b65241b664702d09",
+              "ClientRectangle": "19.3,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Факт\nм²"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:225,231,239",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "16": {
+              "Ident": "StiText",
+              "Name": "CutDeltaAreaHeader",
+              "Guid": "46e48972e210491a9e9c821d71d62c34",
+              "ClientRectangle": "20.49,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Δ\nм²"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:225,231,239",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "17": {
+              "Ident": "StiText",
+              "Name": "TemperGroupHeader",
+              "Guid": "5fee8492175349028d9a99ae35475cfd",
+              "ClientRectangle": "21.69,0,7.14,0.4",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Закалка"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "18": {
+              "Ident": "StiText",
+              "Name": "TemperPlanCountHeader",
+              "Guid": "a33582ee837c49b9bd1bf71b5bce8390",
+              "ClientRectangle": "21.69,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "План\nшт."
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "19": {
+              "Ident": "StiText",
+              "Name": "TemperFactCountHeader",
+              "Guid": "a106184346d043ee8aa47b3fb10dc03f",
+              "ClientRectangle": "22.88,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Факт\nшт."
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "20": {
+              "Ident": "StiText",
+              "Name": "TemperDeltaCountHeader",
+              "Guid": "a6f0a179bdd743489d8d9849dc32bc41",
+              "ClientRectangle": "24.07,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Δ\nшт."
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "21": {
+              "Ident": "StiText",
+              "Name": "TemperPlanAreaHeader",
+              "Guid": "48bbf84a05ca4639a1fe388cf4033491",
+              "ClientRectangle": "25.26,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "План\nм²"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "22": {
+              "Ident": "StiText",
+              "Name": "TemperFactAreaHeader",
+              "Guid": "276b71d9bb894c528ed1b311aa3ce56b",
+              "ClientRectangle": "26.45,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Факт\nм²"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "23": {
+              "Ident": "StiText",
+              "Name": "TemperDeltaAreaHeader",
+              "Guid": "c7e9b771c1e34214b5de15ea57844605",
+              "ClientRectangle": "27.64,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Δ\nм²"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "24": {
+              "Ident": "StiText",
+              "Name": "TriplexGroupHeader",
+              "Guid": "c9c30427d9cf4beb8342f057296e0778",
+              "ClientRectangle": "28.83,0,7.14,0.4",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Триплекс"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:225,231,239",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "25": {
+              "Ident": "StiText",
+              "Name": "TriplexPlanCountHeader",
+              "Guid": "1b89bf3db406479892962d762262dae1",
+              "ClientRectangle": "28.83,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "План\nшт."
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:225,231,239",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "26": {
+              "Ident": "StiText",
+              "Name": "TriplexFactCountHeader",
+              "Guid": "bdb1934fc35f4be79078ba56a528c4ae",
+              "ClientRectangle": "30.02,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Факт\nшт."
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:225,231,239",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "27": {
+              "Ident": "StiText",
+              "Name": "TriplexDeltaCountHeader",
+              "Guid": "d0423082f13d4cb4b006b2ffaa92c668",
+              "ClientRectangle": "31.21,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Δ\nшт."
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:225,231,239",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "28": {
+              "Ident": "StiText",
+              "Name": "TriplexPlanAreaHeader",
+              "Guid": "5a8931f27e6744f2af6ffed7dd6aad97",
+              "ClientRectangle": "32.4,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "План\nм²"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:225,231,239",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "29": {
+              "Ident": "StiText",
+              "Name": "TriplexFactAreaHeader",
+              "Guid": "8c2889192c034d798d802686c367e17a",
+              "ClientRectangle": "33.59,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Факт\nм²"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:225,231,239",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "30": {
+              "Ident": "StiText",
+              "Name": "TriplexDeltaAreaHeader",
+              "Guid": "b2e3a65a2f254f169f508c97e0bc7b49",
+              "ClientRectangle": "34.78,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Δ\nм²"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:225,231,239",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "31": {
+              "Ident": "StiText",
+              "Name": "VermaxGroupHeader",
+              "Guid": "4fe6b772cc55496fbde07ff7f78ece13",
+              "ClientRectangle": "35.97,0,7.14,0.4",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Вермакс"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "32": {
+              "Ident": "StiText",
+              "Name": "VermaxPlanCountHeader",
+              "Guid": "6cc62ea17d2a4c11ad865625d6f108cd",
+              "ClientRectangle": "35.97,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "План\nшт."
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "33": {
+              "Ident": "StiText",
+              "Name": "VermaxFactCountHeader",
+              "Guid": "bb60e82cf11f4fe9859f0ad9cc82d317",
+              "ClientRectangle": "37.16,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Факт\nшт."
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "34": {
+              "Ident": "StiText",
+              "Name": "VermaxDeltaCountHeader",
+              "Guid": "dee887bbff6e4b0bb7f3ce3dc25957ed",
+              "ClientRectangle": "38.35,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Δ\nшт."
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "35": {
+              "Ident": "StiText",
+              "Name": "VermaxPlanAreaHeader",
+              "Guid": "6f66daa70c274683980a33c409e03135",
+              "ClientRectangle": "39.54,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "План\nм²"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "36": {
+              "Ident": "StiText",
+              "Name": "VermaxFactAreaHeader",
+              "Guid": "92a9604191394109b6f3b77ccf43a1cf",
+              "ClientRectangle": "40.73,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Факт\nм²"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "37": {
+              "Ident": "StiText",
+              "Name": "VermaxDeltaAreaHeader",
+              "Guid": "747673f6968f40a49ca3db087b368151",
+              "ClientRectangle": "41.92,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Δ\nм²"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "38": {
+              "Ident": "StiText",
+              "Name": "Line1GroupHeader",
+              "Guid": "2df8eee400e94614b05c20442ae0d14f",
+              "ClientRectangle": "43.11,0,7.14,0.4",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Линия 1"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:225,231,239",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "39": {
+              "Ident": "StiText",
+              "Name": "Line1PlanCountHeader",
+              "Guid": "866933bc674645b08f3b1230ee1c056a",
+              "ClientRectangle": "43.11,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "План\nшт."
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:225,231,239",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "40": {
+              "Ident": "StiText",
+              "Name": "Line1FactCountHeader",
+              "Guid": "8e03aa16868a42b58b03084f9a8a403c",
+              "ClientRectangle": "44.3,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Факт\nшт."
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:225,231,239",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "41": {
+              "Ident": "StiText",
+              "Name": "Line1DeltaCountHeader",
+              "Guid": "18681b626d9646a1956d9577bfb337cf",
+              "ClientRectangle": "45.5,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Δ\nшт."
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:225,231,239",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "42": {
+              "Ident": "StiText",
+              "Name": "Line1PlanAreaHeader",
+              "Guid": "fbd044250aa449fb95d8c4916ddd9a24",
+              "ClientRectangle": "46.69,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "План\nм²"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:225,231,239",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "43": {
+              "Ident": "StiText",
+              "Name": "Line1FactAreaHeader",
+              "Guid": "5580063f547e49ee93dc365574efda95",
+              "ClientRectangle": "47.88,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Факт\nм²"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:225,231,239",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "44": {
+              "Ident": "StiText",
+              "Name": "Line1DeltaAreaHeader",
+              "Guid": "a8515917e16045138854174d9a7580c4",
+              "ClientRectangle": "49.07,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Δ\nм²"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:225,231,239",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "45": {
+              "Ident": "StiText",
+              "Name": "Line2GroupHeader",
+              "Guid": "bbbf950947094c159bf4387c28ab66d2",
+              "ClientRectangle": "50.26,0,7.14,0.4",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Линия 2"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "46": {
+              "Ident": "StiText",
+              "Name": "Line2PlanCountHeader",
+              "Guid": "f16027023d234b19a6353e4f574df00d",
+              "ClientRectangle": "50.26,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "План\nшт."
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "47": {
+              "Ident": "StiText",
+              "Name": "Line2FactCountHeader",
+              "Guid": "e83e8ed5a20945759d7422669bab0584",
+              "ClientRectangle": "51.45,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Факт\nшт."
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "48": {
+              "Ident": "StiText",
+              "Name": "Line2DeltaCountHeader",
+              "Guid": "9a5da7837a6b4a669c2d40c8511dece5",
+              "ClientRectangle": "52.64,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Δ\nшт."
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "49": {
+              "Ident": "StiText",
+              "Name": "Line2PlanAreaHeader",
+              "Guid": "ba3cc915f55c40389869100fc20ba86f",
+              "ClientRectangle": "53.83,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "План\nм²"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "50": {
+              "Ident": "StiText",
+              "Name": "Line2FactAreaHeader",
+              "Guid": "58ca996fc3f644d68e67003a58188a7e",
+              "ClientRectangle": "55.02,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Факт\nм²"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "51": {
+              "Ident": "StiText",
+              "Name": "Line2DeltaAreaHeader",
+              "Guid": "208d4299e1b14108aec2f8a99f4b1908",
+              "ClientRectangle": "56.21,0.4,1.19,1.1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Δ\nм²"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            }
+          }
+        },
+        "3": {
+          "Ident": "StiDataBand",
+          "Name": "WorkStatusDataBand",
+          "Guid": "c770877c455740ba928320a36760cc1c",
+          "ClientRectangle": "0,5.1,57.4,0.7",
+          "Interaction": {
+            "Ident": "StiBandInteraction"
+          },
+          "CanBreak": true,
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "ReportDateValue",
+              "Guid": "73062c8aa5204488aff4df3eecade4e8",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "0,0,1.5,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{DS.ReportDate.ToString(\"dd.MM.yyyy\")}"
+              },
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "AccountNumValue",
+              "Guid": "cf97a0ec058a4861ba2f1f0c55664278",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "1.5,0,1.8,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{DS.AccountNum}"
+              },
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "ClientNameValue",
+              "Guid": "7b32601eb0dd4bf88de3d276ba37ee12",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "3.3,0,4.1,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{DS.ClientName}"
+              },
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "3": {
+              "Ident": "StiText",
+              "Name": "SawPlanCountValue",
+              "Guid": "7b43f7e6db73455eaa4f7ef7d94b0ab1",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "7.4,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "4": {
+              "Ident": "StiText",
+              "Name": "SawFactCountValue",
+              "Guid": "026d387d97f640ff9459beb2a560c838",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "8.59,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{DS.SawFactCount}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "5": {
+              "Ident": "StiText",
+              "Name": "SawDeltaCountValue",
+              "Guid": "3128927d82da4ba196ad9fd22a2b5b44",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "9.78,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "6": {
+              "Ident": "StiText",
+              "Name": "SawPlanAreaValue",
+              "Guid": "f8edb50d683b4b57a0e5b0545f274059",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "10.97,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "7": {
+              "Ident": "StiText",
+              "Name": "SawFactAreaValue",
+              "Guid": "e797a9fee4ca46bdaec7e54e751dda77",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "12.16,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", DS.SawFactArea)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "8": {
+              "Ident": "StiText",
+              "Name": "SawDeltaAreaValue",
+              "Guid": "a8e6bab0336042339a4d671f7d3513c6",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "13.35,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "9": {
+              "Ident": "StiText",
+              "Name": "CutPlanCountValue",
+              "Guid": "320522536cf1402ba985e1430948c11c",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "14.54,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{DS.CutPlanCount}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "10": {
+              "Ident": "StiText",
+              "Name": "CutFactCountValue",
+              "Guid": "62d97ccbbf09425898057c885f39bb6b",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "15.73,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{DS.CutFactCount}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "11": {
+              "Ident": "StiText",
+              "Name": "CutDeltaCountValue",
+              "Guid": "6849125f5fef41d4a77ebc54bc88e237",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "16.92,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{DS.CutDeltaCount}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "12": {
+              "Ident": "StiText",
+              "Name": "CutPlanAreaValue",
+              "Guid": "48eabaecdd834e74a257346bf2e8313a",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "18.11,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", DS.CutPlanArea)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "13": {
+              "Ident": "StiText",
+              "Name": "CutFactAreaValue",
+              "Guid": "f2caadd9a3554577ada09e12370ad26f",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "19.3,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", DS.CutFactArea)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "14": {
+              "Ident": "StiText",
+              "Name": "CutDeltaAreaValue",
+              "Guid": "52e85ee9b78c4b568b76f925976b2714",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "20.49,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", DS.CutDeltaArea)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "15": {
+              "Ident": "StiText",
+              "Name": "TemperPlanCountValue",
+              "Guid": "1a2658a5831d4698a8804a5ecbad3281",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "21.69,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{DS.TemperPlanCount}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "16": {
+              "Ident": "StiText",
+              "Name": "TemperFactCountValue",
+              "Guid": "6a9dc49867b24461ac8e9d44b75c00f9",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "22.88,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{DS.TemperFactCount}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "17": {
+              "Ident": "StiText",
+              "Name": "TemperDeltaCountValue",
+              "Guid": "45cbb828cd5747428e867350d41d62d0",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "24.07,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{DS.TemperDeltaCount}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "18": {
+              "Ident": "StiText",
+              "Name": "TemperPlanAreaValue",
+              "Guid": "6e84d7cf958c473a89e9ebcd6cc02c99",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "25.26,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", DS.TemperPlanArea)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "19": {
+              "Ident": "StiText",
+              "Name": "TemperFactAreaValue",
+              "Guid": "c8375e6189f241ce9b4d257c805eea5d",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "26.45,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", DS.TemperFactArea)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "20": {
+              "Ident": "StiText",
+              "Name": "TemperDeltaAreaValue",
+              "Guid": "9b309c218a2e44528b6d2c6b2b41abd0",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "27.64,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", DS.TemperDeltaArea)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "21": {
+              "Ident": "StiText",
+              "Name": "TriplexPlanCountValue",
+              "Guid": "e0ce6c3f5ac744949de59f6abcf996d5",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "28.83,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{DS.TriplexPlanCount}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "22": {
+              "Ident": "StiText",
+              "Name": "TriplexFactCountValue",
+              "Guid": "edf21b3610834ad389add84b44ffe9e9",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "30.02,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{DS.TriplexFactCount}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "23": {
+              "Ident": "StiText",
+              "Name": "TriplexDeltaCountValue",
+              "Guid": "1444560ff45847e089b67f9d9c93e0d6",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "31.21,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{DS.TriplexDeltaCount}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "24": {
+              "Ident": "StiText",
+              "Name": "TriplexPlanAreaValue",
+              "Guid": "6da93d4a5c5541198e68a628e9c6053d",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "32.4,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", DS.TriplexPlanArea)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "25": {
+              "Ident": "StiText",
+              "Name": "TriplexFactAreaValue",
+              "Guid": "b14c8e174d144481bce752c877754597",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "33.59,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", DS.TriplexFactArea)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "26": {
+              "Ident": "StiText",
+              "Name": "TriplexDeltaAreaValue",
+              "Guid": "e5e5ae1a69c347839c758ecb7ffd614d",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "34.78,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", DS.TriplexDeltaArea)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "27": {
+              "Ident": "StiText",
+              "Name": "VermaxPlanCountValue",
+              "Guid": "b6ad686405c749e8b3fab02d9d562392",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "35.97,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{DS.VermaxPlanCount}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "28": {
+              "Ident": "StiText",
+              "Name": "VermaxFactCountValue",
+              "Guid": "7d7af2aec3dc4767b0415d40c966046e",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "37.16,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{DS.VermaxFactCount}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "29": {
+              "Ident": "StiText",
+              "Name": "VermaxDeltaCountValue",
+              "Guid": "6c0dd1f2ca684b8aacaa8f7394ec4f6d",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "38.35,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{DS.VermaxDeltaCount}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "30": {
+              "Ident": "StiText",
+              "Name": "VermaxPlanAreaValue",
+              "Guid": "433c2869010a454d8297afff6fd25b32",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "39.54,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", DS.VermaxPlanArea)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "31": {
+              "Ident": "StiText",
+              "Name": "VermaxFactAreaValue",
+              "Guid": "f31ced4537c7447abc4683ed5d50f673",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "40.73,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", DS.VermaxFactArea)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "32": {
+              "Ident": "StiText",
+              "Name": "VermaxDeltaAreaValue",
+              "Guid": "ba950f1da3be41699144fc3ade534028",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "41.92,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", DS.VermaxDeltaArea)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "33": {
+              "Ident": "StiText",
+              "Name": "Line1PlanCountValue",
+              "Guid": "5972e718ef5f4cb4be5e6dd888783932",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "43.11,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{DS.Line1PlanCount}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "34": {
+              "Ident": "StiText",
+              "Name": "Line1FactCountValue",
+              "Guid": "c19ab61cb2cf4831975104284b42b801",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "44.3,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{DS.Line1FactCount}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "35": {
+              "Ident": "StiText",
+              "Name": "Line1DeltaCountValue",
+              "Guid": "853fe47b7f7d452694022f9fff97763f",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "45.5,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{DS.Line1DeltaCount}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "36": {
+              "Ident": "StiText",
+              "Name": "Line1PlanAreaValue",
+              "Guid": "a804fca08b4442df8ea5dd1470457c06",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "46.69,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", DS.Line1PlanArea)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "37": {
+              "Ident": "StiText",
+              "Name": "Line1FactAreaValue",
+              "Guid": "01783069d4d14b1cbf09762a60808f0e",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "47.88,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", DS.Line1FactArea)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "38": {
+              "Ident": "StiText",
+              "Name": "Line1DeltaAreaValue",
+              "Guid": "baff9ad4fb1b410fbf191c5252c29290",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "49.07,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", DS.Line1DeltaArea)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "39": {
+              "Ident": "StiText",
+              "Name": "Line2PlanCountValue",
+              "Guid": "2672ec738aba4131bd850de727483f8b",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "50.26,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{DS.Line2PlanCount}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "40": {
+              "Ident": "StiText",
+              "Name": "Line2FactCountValue",
+              "Guid": "1a69dd158f27473ca94c711add06d8fa",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "51.45,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{DS.Line2FactCount}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "41": {
+              "Ident": "StiText",
+              "Name": "Line2DeltaCountValue",
+              "Guid": "cfbbe2d1bd8f41338658da96ba596085",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "52.64,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{DS.Line2DeltaCount}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "42": {
+              "Ident": "StiText",
+              "Name": "Line2PlanAreaValue",
+              "Guid": "7bdbf4f52dcd43c0966595098d6c505b",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "53.83,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", DS.Line2PlanArea)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "43": {
+              "Ident": "StiText",
+              "Name": "Line2FactAreaValue",
+              "Guid": "ce2ead2ce1d94e458e988d8740f85e9a",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "55.02,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", DS.Line2FactArea)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "44": {
+              "Ident": "StiText",
+              "Name": "Line2DeltaAreaValue",
+              "Guid": "48e3d376963f4a2d92bcf82c8def0984",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "56.21,0,1.19,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", DS.Line2DeltaArea)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            }
+          },
+          "DataSourceName": "DS"
+        },
+        "4": {
+          "Ident": "StiReportSummaryBand",
+          "Name": "ReportSummaryBand1",
+          "Guid": "304f192664a54fc6b46ebe338e4ccbe7",
+          "ClientRectangle": "0,6.6,57.4,0.8",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "SawPlanCountTotal",
+              "Guid": "807f9be592564c8fad588a87611cbb29",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "7.4,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "SawFactCountTotal",
+              "Guid": "7d092ab7e7c44c2cb3886f14a44a6242",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "8.59,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(DS.CutFactCount)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "SawDeltaCountTotal",
+              "Guid": "1e307cff58bb4b70bb6a2ebfeb3e148c",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "9.78,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "3": {
+              "Ident": "StiText",
+              "Name": "SawPlanAreaTotal",
+              "Guid": "d4eca42dab864fdcba2d3e14dc02a84d",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "10.97,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "4": {
+              "Ident": "StiText",
+              "Name": "SawFactAreaTotal",
+              "Guid": "db0e11c60c0c45239750f7142fcfdc32",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "12.16,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", Sum(DS.SawFactArea))}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "5": {
+              "Ident": "StiText",
+              "Name": "SawDeltaAreaTotal",
+              "Guid": "c43e513bb7c14f8fbf6b0e187d3c10d4",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "13.35,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "6": {
+              "Ident": "StiText",
+              "Name": "CutPlanCountTotal",
+              "Guid": "2ee64265d97b45f2af1e5d244017e2d6",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "14.54,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(DS.CutPlanCount)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "7": {
+              "Ident": "StiText",
+              "Name": "CutFactCountTotal",
+              "Guid": "7d5c7896287441e994a7e16aa8ac8883",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "15.73,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(DS.CutFactCount)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "8": {
+              "Ident": "StiText",
+              "Name": "CutDeltaCountTotal",
+              "Guid": "8a69c16bab2f44208bd61a5f366700a5",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "16.92,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(DS.CutDeltaCount)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "9": {
+              "Ident": "StiText",
+              "Name": "CutPlanAreaTotal",
+              "Guid": "4db3405b2f8146d49b511b5c824e401b",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "18.11,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", Sum(DS.CutPlanArea))}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "10": {
+              "Ident": "StiText",
+              "Name": "CutFactAreaTotal",
+              "Guid": "2324faf0711d446895dca88c50762782",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "19.3,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", Sum(DS.CutFactArea))}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "11": {
+              "Ident": "StiText",
+              "Name": "CutDeltaAreaTotal",
+              "Guid": "0cc8264e7c1446c2ad6344d55029f1c4",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "20.49,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", Sum(DS.CutDeltaArea))}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "12": {
+              "Ident": "StiText",
+              "Name": "TemperPlanCountTotal",
+              "Guid": "b94393762f234272a01b473faff1247f",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "21.69,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(DS.TemperPlanCount)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "13": {
+              "Ident": "StiText",
+              "Name": "TemperFactCountTotal",
+              "Guid": "355d532a561a4093960e2f3ef64dd5ed",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "22.88,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(DS.TemperFactCount)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "14": {
+              "Ident": "StiText",
+              "Name": "TemperDeltaCountTotal",
+              "Guid": "9a90ab7f88494180bb7f1528bbded1e2",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "24.07,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(DS.TemperDeltaCount)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "15": {
+              "Ident": "StiText",
+              "Name": "TemperPlanAreaTotal",
+              "Guid": "c190a5e9812e48a7ab67fb12e83b6373",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "25.26,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", Sum(DS.TemperPlanArea))}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "16": {
+              "Ident": "StiText",
+              "Name": "TemperFactAreaTotal",
+              "Guid": "2a8e705c6b7e4b6ca6ceec761c1c51cb",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "26.45,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", Sum(DS.TemperFactArea))}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "17": {
+              "Ident": "StiText",
+              "Name": "TemperDeltaAreaTotal",
+              "Guid": "6bc3a3f762354b26afff049706561b6e",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "27.64,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", Sum(DS.TemperDeltaArea))}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "18": {
+              "Ident": "StiText",
+              "Name": "TriplexPlanCountTotal",
+              "Guid": "40a45d516d54450e977838da7fc1e8df",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "28.83,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(DS.TriplexPlanCount)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "19": {
+              "Ident": "StiText",
+              "Name": "TriplexFactCountTotal",
+              "Guid": "646fa92a9d574d8ba42c47d16ff0d72a",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "30.02,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(DS.TriplexFactCount)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "20": {
+              "Ident": "StiText",
+              "Name": "TriplexDeltaCountTotal",
+              "Guid": "e62d78a2166a4552b85434953d988cec",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "31.21,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(DS.TriplexDeltaCount)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "21": {
+              "Ident": "StiText",
+              "Name": "TriplexPlanAreaTotal",
+              "Guid": "0daa99b44b0a47b78241f75b64c2f15f",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "32.4,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", Sum(DS.TriplexPlanArea))}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "22": {
+              "Ident": "StiText",
+              "Name": "TriplexFactAreaTotal",
+              "Guid": "dded863ecf9a4961b3cd5f4db85ff322",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "33.59,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", Sum(DS.TriplexFactArea))}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "23": {
+              "Ident": "StiText",
+              "Name": "TriplexDeltaAreaTotal",
+              "Guid": "e18b22bf68364237b998ef4f9ee80f49",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "34.78,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", Sum(DS.TriplexDeltaArea))}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "24": {
+              "Ident": "StiText",
+              "Name": "VermaxPlanCountTotal",
+              "Guid": "26ef27145c864d2eaf0af19dc068ee35",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "35.97,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(DS.VermaxPlanCount)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "25": {
+              "Ident": "StiText",
+              "Name": "VermaxFactCountTotal",
+              "Guid": "c9cf3171a8c8484c858f6bc088a60d3f",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "37.16,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(DS.VermaxFactCount)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "26": {
+              "Ident": "StiText",
+              "Name": "VermaxDeltaCountTotal",
+              "Guid": "e49cfdc6ce1b44f4b71fc09e605bc6a2",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "38.35,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(DS.VermaxDeltaCount)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "27": {
+              "Ident": "StiText",
+              "Name": "VermaxPlanAreaTotal",
+              "Guid": "9ff50297ffba4fae9eff0128a0285a30",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "39.54,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", Sum(DS.VermaxPlanArea))}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "28": {
+              "Ident": "StiText",
+              "Name": "VermaxFactAreaTotal",
+              "Guid": "f8a4c31707fc44eb97726fb8a169649e",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "40.73,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", Sum(DS.VermaxFactArea))}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "29": {
+              "Ident": "StiText",
+              "Name": "VermaxDeltaAreaTotal",
+              "Guid": "4b583e9380b54590924a07242d281091",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "41.92,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", Sum(DS.VermaxDeltaArea))}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "30": {
+              "Ident": "StiText",
+              "Name": "Line1PlanCountTotal",
+              "Guid": "03c0a9728568432780e4875e157994bb",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "43.11,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(DS.Line1PlanCount)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "31": {
+              "Ident": "StiText",
+              "Name": "Line1FactCountTotal",
+              "Guid": "d05aa7d860bf4f82a4d5d9fba2e02d4a",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "44.3,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(DS.Line1FactCount)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "32": {
+              "Ident": "StiText",
+              "Name": "Line1DeltaCountTotal",
+              "Guid": "a23e66870fb64209bf7a7dffb4b8ef32",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "45.5,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(DS.Line1DeltaCount)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "33": {
+              "Ident": "StiText",
+              "Name": "Line1PlanAreaTotal",
+              "Guid": "191e1de5df274eff95f0e097f62c23ca",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "46.69,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", Sum(DS.Line1PlanArea))}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "34": {
+              "Ident": "StiText",
+              "Name": "Line1FactAreaTotal",
+              "Guid": "b878cb5d312a480893ff83c9d370db07",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "47.88,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", Sum(DS.Line1FactArea))}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "35": {
+              "Ident": "StiText",
+              "Name": "Line1DeltaAreaTotal",
+              "Guid": "993722747e144e6e8e2fc40350260104",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "49.07,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", Sum(DS.Line1DeltaArea))}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "36": {
+              "Ident": "StiText",
+              "Name": "Line2PlanCountTotal",
+              "Guid": "97556366b445409187686b678be75a96",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "50.26,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(DS.Line2PlanCount)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "37": {
+              "Ident": "StiText",
+              "Name": "Line2FactCountTotal",
+              "Guid": "cd3961d1ef6c4d488304c0c3f16c23b9",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "51.45,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(DS.Line2FactCount)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "38": {
+              "Ident": "StiText",
+              "Name": "Line2DeltaCountTotal",
+              "Guid": "41c83a75dd1a41b7a6e3d548113473ce",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "52.64,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(DS.Line2DeltaCount)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "39": {
+              "Ident": "StiText",
+              "Name": "Line2PlanAreaTotal",
+              "Guid": "a5f17415df734b05b22003424c7808e9",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "53.83,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", Sum(DS.Line2PlanArea))}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "40": {
+              "Ident": "StiText",
+              "Name": "Line2FactAreaTotal",
+              "Guid": "1f1e8674de7a4c8ba806dfb1c64a5fc6",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "55.02,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", Sum(DS.Line2FactArea))}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "41": {
+              "Ident": "StiText",
+              "Name": "Line2DeltaAreaTotal",
+              "Guid": "e99c350fe4b448fcb07062653f359259",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "56.21,0,1.19,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", Sum(DS.Line2DeltaArea))}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:253,234,218",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "42": {
+              "Ident": "StiText",
+              "Name": "ReportTotalLabel",
+              "Guid": "06a7c5fcb2064f83b804da07a973cdea",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "0,0,7.4,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Итого"
+              },
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            }
+          }
+        }
+      },
+      "PageWidth": 59.4,
+      "PageHeight": 42.0,
+      "Watermark": {
+        "TextBrush": "solid:50,0,0,0"
+      },
+      "Margins": {
+        "Left": 1.0,
+        "Right": 1.0,
+        "Top": 1.0,
+        "Bottom": 1.0
+      }
+    },
+    "1": {
+      "Ident": "StiForm",
+      "Name": "Form1",
+      "Guid": "fba97be79647477bab63d4e49275ff00",
+      "Brush": "solid:",
+      "Components": {
+        "0": {
+          "Ident": "StiLabelControl",
+          "Name": "ReportDateBeginLabel",
+          "Guid": "c49a88a1030e401fa75c5e562c17b222",
+          "ClientRectangle": "24,16,112,20",
+          "Size": {
+            "Width": 112,
+            "Height": 20
+          },
+          "Location": {
+            "X": "24",
+            "Y": "16"
+          },
+          "Text": "Дата с",
+          "TextAlign": "MiddleLeft"
+        },
+        "1": {
+          "Ident": "StiDateTimePickerControl",
+          "Name": "ReportDateBeginPicker",
+          "Guid": "75edce409c6844f5864327666837d494",
+          "ClientRectangle": "144,16,248,20",
+          "Size": {
+            "Width": 248,
+            "Height": 20
+          },
+          "Location": {
+            "X": "144",
+            "Y": "16"
+          },
+          "BackColor": "Window",
+          "Format": "Short",
+          "MaxDate": "/Date(253339218000000+0300)/",
+          "MinDate": "/Date(1262296800000+0200)/",
+          "Value": "/Date(1788348453000+0300)/"
+        },
+        "2": {
+          "Ident": "StiLabelControl",
+          "Name": "ReportDateEndLabel",
+          "Guid": "c59daee93dfe4825a0546dc7c6b9ed2e",
+          "ClientRectangle": "24,44,112,20",
+          "Size": {
+            "Width": 112,
+            "Height": 20
+          },
+          "Location": {
+            "X": "24",
+            "Y": "44"
+          },
+          "Text": "Дата по",
+          "TextAlign": "MiddleLeft"
+        },
+        "3": {
+          "Ident": "StiDateTimePickerControl",
+          "Name": "ReportDateEndPicker",
+          "Guid": "0a831dfa5bcd4fe0829f8a786728ad31",
+          "ClientRectangle": "144,44,248,20",
+          "Size": {
+            "Width": 248,
+            "Height": 20
+          },
+          "Location": {
+            "X": "144",
+            "Y": "44"
+          },
+          "BackColor": "Window",
+          "Format": "Short",
+          "MaxDate": "/Date(253339218000000+0300)/",
+          "MinDate": "/Date(1262296800000+0200)/",
+          "Value": "/Date(1788348453000+0300)/"
+        },
+        "4": {
+          "Ident": "StiButtonControl",
+          "Name": "BuildReportButton",
+          "Guid": "3cdf265cb1354007bb2851a79de64d42",
+          "ClientRectangle": "64,82,144,32",
+          "ClickEvent": {
+            "Script": "sDateBeg = \"'\" + ReportDateBeginPicker.Value.ToString(\"dd.MM.yyyy\") + \"'\";\r\nsDateEnd = \"'\" + ReportDateEndPicker.Value.ToString(\"dd.MM.yyyy\") + \"'\";\r\n\r\nDS.ConnectOnStart = true;\r\nDS.Disconnect();\r\nDS.Connect();"
+          },
+          "Size": {
+            "Width": 144,
+            "Height": 32
+          },
+          "Location": {
+            "X": "64",
+            "Y": "82"
+          },
+          "Default": true,
+          "DialogResult": "OK",
+          "Text": "Сформировать"
+        },
+        "5": {
+          "Ident": "StiButtonControl",
+          "Name": "CancelReportButton",
+          "Guid": "e9c4a1ae134740aab18116e308acc310",
+          "ClientRectangle": "224,82,144,32",
+          "Size": {
+            "Width": 144,
+            "Height": 32
+          },
+          "Location": {
+            "X": "224",
+            "Y": "82"
+          },
+          "DialogResult": "Cancel",
+          "Cancel": true,
+          "Text": "Отмена"
+        }
+      },
+      "Size": {
+        "Width": 408,
+        "Height": 140
+      },
+      "Location": {
+        "X": "0",
+        "Y": "0"
+      },
+      "Text": "Выбор периода и режима"
+    }
+  }
+}

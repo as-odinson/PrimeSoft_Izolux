@@ -1,0 +1,1813 @@
+{
+  "ReportVersion": "2024.1.2.0",
+  "ReportGuid": "b0b45437511d40348a8e7e3509a8626c",
+  "ReportName": "Report",
+  "ReportAlias": "Report",
+  "ReportCreated": "/Date(1344523888000+0300)/",
+  "ReportChanged": "/Date(1795613648162+0300)/",
+  "EngineVersion": "EngineV2",
+  "Script": "using System;\r\nusing System.Drawing;\r\nusing System.Windows.Forms;\r\nusing System.Data;\r\nusing Stimulsoft.Controls;\r\nusing Stimulsoft.Base.Drawing;\r\nusing Stimulsoft.Report;\r\nusing Stimulsoft.Report.Dialogs;\r\nusing Stimulsoft.Report.Components;\r\n\r\nnamespace Reports\r\n{\r\n    public class Report : Stimulsoft.Report.StiReport\r\n    {\r\n        public Report()        {\r\n            this.InitializeComponent();\r\n        }\r\n\r\n        #region StiReport Designer generated code - do not modify\r\n\t\t#endregion StiReport Designer generated code - do not modify\r\n    }\r\n}\r\n",
+  "ReferencedAssemblies": {
+    "0": "System.Dll",
+    "1": "System.Drawing.Dll",
+    "2": "System.Windows.Forms.Dll",
+    "3": "System.Data.Dll",
+    "4": "System.Xml.Dll",
+    "5": "Stimulsoft.Controls.Dll",
+    "6": "Stimulsoft.Base.Dll",
+    "7": "Stimulsoft.Report.Dll"
+  },
+  "Dictionary": {
+    "Variables": {
+      "0": {
+        "Value": "'09.08.2012'",
+        "Name": "sDateBeg",
+        "Alias": "sDateBeg",
+        "Type": "System.String"
+      },
+      "1": {
+        "Value": "'09.08.2012'",
+        "Name": "sDateEnd",
+        "Alias": "sDateEnd",
+        "Type": "System.String"
+      },
+      "2": {
+        "Name": "sDepotSubDivision",
+        "Alias": "sDepotSubDivision",
+        "Type": "System.String"
+      },
+      "3": {
+        "Name": "sClient",
+        "Alias": "sClient",
+        "Type": "System.String"
+      },
+      "4": {
+        "Name": "sManager",
+        "Alias": "sManager",
+        "Type": "System.String"
+      },
+      "5": {
+        "Name": "sFilm",
+        "Alias": "sFilm",
+        "Type": "System.String"
+      },
+      "6": {
+        "Value": "and Task.nState & 2 = 2",
+        "Name": "sState",
+        "Alias": "sState",
+        "Type": "System.String"
+      }
+    },
+    "DataSources": {
+      "0": {
+        "Ident": "StiOleDbSource",
+        "Name": "Project",
+        "Alias": "Project",
+        "Key": "00dc007985464395baac4af25bcc8396",
+        "Columns": {
+          "0": {
+            "Name": "idProject",
+            "Index": -1,
+            "NameInSource": "idProject",
+            "Alias": "idProject",
+            "Type": "System.Int32"
+          },
+          "1": {
+            "Name": "DateComplite",
+            "Index": -1,
+            "NameInSource": "DateComplite",
+            "Alias": "DateComplite",
+            "Type": "System.DateTime"
+          },
+          "2": {
+            "Name": "AccountNum",
+            "Index": -1,
+            "NameInSource": "AccountNum",
+            "Alias": "AccountNum",
+            "Type": "System.String"
+          },
+          "3": {
+            "Name": "Num",
+            "Index": -1,
+            "NameInSource": "Num",
+            "Alias": "Num",
+            "Type": "System.String"
+          },
+          "4": {
+            "Name": "NumCalcFact",
+            "Index": -1,
+            "NameInSource": "NumCalcFact",
+            "Alias": "NumCalcFact",
+            "Type": "System.String"
+          },
+          "5": {
+            "Name": "idDepotSubDivision",
+            "Index": -1,
+            "NameInSource": "idDepotSubDivision",
+            "Alias": "idDepotSubDivision",
+            "Type": "System.Int32"
+          },
+          "6": {
+            "Name": "DepotName",
+            "Index": -1,
+            "NameInSource": "DepotName",
+            "Alias": "DepotName",
+            "Type": "System.String"
+          },
+          "7": {
+            "Name": "idUsers",
+            "Index": -1,
+            "NameInSource": "idUsers",
+            "Alias": "idUsers",
+            "Type": "System.Int32"
+          },
+          "8": {
+            "Name": "GPName",
+            "Index": -1,
+            "NameInSource": "GPName",
+            "Alias": "GPName",
+            "Type": "System.String"
+          },
+          "9": {
+            "Name": "PriceUnit",
+            "Index": -1,
+            "NameInSource": "PriceUnit",
+            "Alias": "PriceUnit",
+            "Type": "System.Double"
+          },
+          "10": {
+            "Name": "nCount",
+            "Index": -1,
+            "NameInSource": "nCount",
+            "Alias": "nCount",
+            "Type": "System.Int32"
+          },
+          "11": {
+            "Name": "Area",
+            "Index": -1,
+            "NameInSource": "Area",
+            "Alias": "Area",
+            "Type": "System.Double"
+          },
+          "12": {
+            "Name": "nGlass",
+            "Index": -1,
+            "NameInSource": "nGlass",
+            "Alias": "nGlass",
+            "Type": "System.Int32"
+          },
+          "13": {
+            "Name": "TriplexGlass",
+            "Index": -1,
+            "NameInSource": "TriplexGlass",
+            "Alias": "TriplexGlass",
+            "Type": "System.String"
+          },
+          "14": {
+            "Name": "idClient",
+            "Index": -1,
+            "NameInSource": "idClient",
+            "Alias": "idClient",
+            "Type": "System.Int32"
+          },
+          "15": {
+            "Name": "ClientName",
+            "Index": -1,
+            "NameInSource": "ClientName",
+            "Alias": "ClientName",
+            "Type": "System.String"
+          },
+          "16": {
+            "Name": "UsersName",
+            "Index": -1,
+            "NameInSource": "UsersName",
+            "Alias": "UsersName",
+            "Type": "System.String"
+          }
+        },
+        "NameInSource": "PrimeSoft",
+        "ConnectOnStart": false,
+        "CommandTimeout": 300,
+        "SqlCommand": "set dateformat dmy\r\n\r\nselect\r\n  Project.ID as idProject,\r\n  Task.DateComplite,\r\n  Task.AccountNum,\r\n  Task.Num,\r\n  Task.NumCalcFact,\r\n  Task.idDepotSubDivision,\r\n  DepotSubDivision.Name as DepotName,\r\n  Task.idUsers,\r\n  Project.GPName,\r\n  cast(isnull(Project.Price, 0) as float) as PriceUnit,\r\n  isnull(Project.nCount, 0) as nCount,\r\n  cast(isnull(Project.Area, 0) * isnull(Project.nCount, 0) as float) as Area,\r\n  TriplexLayers.nGlass,\r\n  TriplexGlass.Name as TriplexGlass,\r\n  Client.ID as idClient,\r\n  Client.Name as ClientName,\r\n  Users.ManagerName as UsersName\r\nfrom Project\r\n  inner join Task on Task.ID = Project.idTask\r\n  inner join Client on Client.ID = Task.idClient\r\n  inner join\r\n  (\r\n    select distinct\r\n      Film.idProject,\r\n      Film.nGlass\r\n    from ProjectItem Film\r\n      inner join Product FilmProduct on FilmProduct.ID = Film.idProd\r\n      inner join ProjectItem Hardening\r\n        on Hardening.idProject = Film.idProject\r\n        and Hardening.nGlass = Film.nGlass\r\n        and Hardening.nGlassTriplex > 0\r\n        and Hardening.nType = 8\r\n        and Hardening.nTypeOper = 2\r\n      inner join Product HardeningProduct on HardeningProduct.ID = Hardening.idProd\r\n    where Film.nType = 7\r\n      and Film.nTypeOper = 3\r\n      and HardeningProduct.Name in (N'зак сп', N'зак н')\r\n      {sFilm}\r\n  ) TriplexLayers on TriplexLayers.idProject = Project.ID\r\n  cross apply\r\n  (\r\n    select\r\n      stuff\r\n      (\r\n        (\r\n          select\r\n            case when Component.nType = 8 then N'+' else N'.' end + Product.Name\r\n          from ProjectItem Component\r\n            inner join Product on Product.ID = Component.idProd\r\n          where Component.idProject = Project.ID\r\n            and Component.nGlass = TriplexLayers.nGlass\r\n            and\r\n            (\r\n              Component.nType = 5\r\n              or (Component.nType = 7 and Component.nTypeOper = 3)\r\n              or\r\n              (\r\n                Component.nType = 8\r\n                and Component.nTypeOper = 2\r\n                and Product.Name in (N'зак сп', N'зак н')\r\n              )\r\n            )\r\n          order by\r\n            Component.nGlassTriplex,\r\n            case Component.nType when 5 then 0 when 8 then 1 else 2 end,\r\n            Component.ID\r\n          for xml path(''), type\r\n        ).value('.', 'nvarchar(max)'),\r\n        1,\r\n        1,\r\n        N''\r\n      ) as Name\r\n  ) TriplexGlass\r\n  left join Users on Users.ID = Client.idUsers_PrimaryManager\r\n  left join DepotSubDivision on DepotSubDivision.ID = Task.idDepotSubDivision\r\nwhere Task.DateComplite >= {sDateBeg}\r\n  and Task.DateComplite < dateadd(day, 1, {sDateEnd})\r\n  {sState}\r\n  {sDepotSubDivision}\r\n  {sClient}\r\n  {sManager}\r\n  and exists\r\n  (\r\n    select 1\r\n    from Users CurrentUser\r\n    where ltrim(rtrim(lower(CurrentUser.Name))) = ltrim(rtrim(lower(system_user)))\r\n      and\r\n      (\r\n        isnull(CurrentUser.bShowAnotherTask, 1) = 1\r\n        or Client.idUsers_PrimaryManager = CurrentUser.ID\r\n      )\r\n  )\r\norder by\r\n  Users.ManagerName,\r\n  Client.Name,\r\n  Task.AccountNum,\r\n  Project.ID,\r\n  TriplexLayers.nGlass"
+      },
+      "1": {
+        "Ident": "StiOleDbSource",
+        "Name": "Client",
+        "Alias": "Client",
+        "Key": "3964b5fa41b54c03af01010539d79aea",
+        "Columns": {
+          "0": {
+            "Name": "ID",
+            "Index": -1,
+            "NameInSource": "ID",
+            "Alias": "ID",
+            "Type": "System.Int32"
+          },
+          "1": {
+            "Name": "Name",
+            "Index": -1,
+            "NameInSource": "Name",
+            "Alias": "Name",
+            "Type": "System.String"
+          },
+          "2": {
+            "Name": "nOrder",
+            "Index": -1,
+            "NameInSource": "nOrder",
+            "Alias": "nOrder",
+            "Type": "System.Int32"
+          }
+        },
+        "NameInSource": "PrimeSoft",
+        "SqlCommand": "select 0 as ID, 'Все' as Name, 0 as nOrder\r\nunion\r\nselect ID, Name, 1 as nOrder from Client\r\n\twhere Len(IsNull(Name, '')) > 0\r\n\torder by nOrder, Name"
+      },
+      "2": {
+        "Ident": "StiOleDbSource",
+        "Name": "Film",
+        "Alias": "Film",
+        "Key": "ad644f486fbc4bcb8087d7005c084553",
+        "Columns": {
+          "0": {
+            "Name": "idProduct",
+            "Index": -1,
+            "NameInSource": "idProduct",
+            "Alias": "idProduct",
+            "Type": "System.Int32"
+          },
+          "1": {
+            "Name": "ProductName",
+            "Index": -1,
+            "NameInSource": "ProductName",
+            "Alias": "ProductName",
+            "Type": "System.String"
+          }
+        },
+        "NameInSource": "PrimeSoft",
+        "SqlCommand": "set dateformat dmy\r\n\r\nselect distinct\r\n  Product.ID as idProduct,\r\n  Product.Name as ProductName\r\nfrom ProjectItem Film\r\n  inner join Product on Product.ID = Film.idProd\r\n  inner join Project on Project.ID = Film.idProject\r\n  inner join Task on Task.ID = Project.idTask\r\n  inner join Client on Client.ID = Task.idClient\r\nwhere Task.DateComplite >= {sDateBeg}\r\n  and Task.DateComplite < dateadd(day, 1, {sDateEnd})\r\n  {sState}\r\n  {sDepotSubDivision}\r\n  {sClient}\r\n  {sManager}\r\n  and Film.nType = 7\r\n  and Film.nTypeOper = 3\r\n  and exists\r\n  (\r\n    select 1\r\n    from ProjectItem Hardening\r\n      inner join Product HardeningProduct on HardeningProduct.ID = Hardening.idProd\r\n    where Hardening.idProject = Film.idProject\r\n      and Hardening.nGlass = Film.nGlass\r\n      and Hardening.nGlassTriplex > 0\r\n      and Hardening.nType = 8\r\n      and Hardening.nTypeOper = 2\r\n      and HardeningProduct.Name in (N'зак сп', N'зак н')\r\n  )\r\n  and exists\r\n  (\r\n    select 1\r\n    from Users CurrentUser\r\n    where ltrim(rtrim(lower(CurrentUser.Name))) = ltrim(rtrim(lower(system_user)))\r\n      and\r\n      (\r\n        isnull(CurrentUser.bShowAnotherTask, 1) = 1\r\n        or Client.idUsers_PrimaryManager = CurrentUser.ID\r\n      )\r\n  )\r\norder by Product.Name"
+      },
+      "3": {
+        "Ident": "StiOleDbSource",
+        "Name": "Manager",
+        "Alias": "Manager",
+        "Key": "b8c9a77ad74c49c59c1419c558059795",
+        "Columns": {
+          "0": {
+            "Name": "ID",
+            "Index": -1,
+            "NameInSource": "ID",
+            "Alias": "ID",
+            "Type": "System.Int32"
+          },
+          "1": {
+            "Name": "ManagerName",
+            "Index": -1,
+            "NameInSource": "ManagerName",
+            "Alias": "ManagerName",
+            "Type": "System.String"
+          },
+          "2": {
+            "Name": "nOrder",
+            "Index": -1,
+            "NameInSource": "nOrder",
+            "Alias": "nOrder",
+            "Type": "System.Int32"
+          }
+        },
+        "NameInSource": "PrimeSoft",
+        "SqlCommand": "select 0 as ID, 'Все' as ManagerName, 0 as nOrder\r\nunion\r\nSelect ID, ManagerName, 1 as nOrder from Users\r\n\twhere ManagerName is not Null\r\norder by nOrder\r\n"
+      },
+      "4": {
+        "Ident": "StiOleDbSource",
+        "Name": "DepotSubDivision",
+        "Alias": "DepotSubDivision",
+        "Key": "dcb554aae604492f9cb05660fbe2bf7e",
+        "Columns": {
+          "0": {
+            "Name": "ID",
+            "Index": -1,
+            "NameInSource": "ID",
+            "Alias": "ID",
+            "Type": "System.Int32"
+          },
+          "1": {
+            "Name": "Name",
+            "Index": -1,
+            "NameInSource": "Name",
+            "Alias": "Name",
+            "Type": "System.String"
+          },
+          "2": {
+            "Name": "nOrder",
+            "Index": -1,
+            "NameInSource": "nOrder",
+            "Alias": "nOrder",
+            "Type": "System.Int32"
+          }
+        },
+        "NameInSource": "PrimeSoft",
+        "SqlCommand": "select 0 as ID, 'Все' as Name, 0 as nOrder\r\nunion\r\nselect ID, Name, 1 as nOrder from DepotSubDivision\r\n\torder by nOrder"
+      },
+      "5": {
+        "Ident": "StiOleDbSource",
+        "Name": "ProjectSummary",
+        "Alias": "ProjectSummary",
+        "Key": "3e3278e6d2764760ac5129d7ccb27968",
+        "Columns": {
+          "0": {
+            "Name": "UsersName",
+            "Index": -1,
+            "NameInSource": "UsersName",
+            "Alias": "UsersName",
+            "Type": "System.String"
+          },
+          "1": {
+            "Name": "ClientName",
+            "Index": -1,
+            "NameInSource": "ClientName",
+            "Alias": "ClientName",
+            "Type": "System.String"
+          },
+          "2": {
+            "Name": "nCount",
+            "Index": -1,
+            "NameInSource": "nCount",
+            "Alias": "nCount",
+            "Type": "System.Int32"
+          },
+          "3": {
+            "Name": "Area",
+            "Index": -1,
+            "NameInSource": "Area",
+            "Alias": "Area",
+            "Type": "System.Double"
+          },
+          "4": {
+            "Name": "PriceTotal",
+            "Index": -1,
+            "NameInSource": "PriceTotal",
+            "Alias": "PriceTotal",
+            "Type": "System.Double"
+          }
+        },
+        "NameInSource": "PrimeSoft",
+        "SqlCommand": "set dateformat dmy\r\n\r\nselect\r\n  Detail.UsersName,\r\n  Detail.ClientName,\r\n  sum(Detail.nCount) as nCount,\r\n  cast(sum(Detail.Area) as float) as Area,\r\n  cast(sum(Detail.PriceUnit * Detail.nCount) as float) as PriceTotal\r\nfrom\r\n(\r\nselect\r\n  Project.ID as idProject,\r\n  Task.DateComplite,\r\n  Task.AccountNum,\r\n  Task.Num,\r\n  Task.NumCalcFact,\r\n  Task.idDepotSubDivision,\r\n  DepotSubDivision.Name as DepotName,\r\n  Task.idUsers,\r\n  Project.GPName,\r\n  cast(isnull(Project.Price, 0) as float) as PriceUnit,\r\n  isnull(Project.nCount, 0) as nCount,\r\n  cast(isnull(Project.Area, 0) * isnull(Project.nCount, 0) as float) as Area,\r\n  TriplexLayers.nGlass,\r\n  TriplexGlass.Name as TriplexGlass,\r\n  Client.ID as idClient,\r\n  Client.Name as ClientName,\r\n  Users.ManagerName as UsersName\r\nfrom Project\r\n  inner join Task on Task.ID = Project.idTask\r\n  inner join Client on Client.ID = Task.idClient\r\n  inner join\r\n  (\r\n    select distinct\r\n      Film.idProject,\r\n      Film.nGlass\r\n    from ProjectItem Film\r\n      inner join Product FilmProduct on FilmProduct.ID = Film.idProd\r\n      inner join ProjectItem Hardening\r\n        on Hardening.idProject = Film.idProject\r\n        and Hardening.nGlass = Film.nGlass\r\n        and Hardening.nGlassTriplex > 0\r\n        and Hardening.nType = 8\r\n        and Hardening.nTypeOper = 2\r\n      inner join Product HardeningProduct on HardeningProduct.ID = Hardening.idProd\r\n    where Film.nType = 7\r\n      and Film.nTypeOper = 3\r\n      and HardeningProduct.Name in (N'зак сп', N'зак н')\r\n      {sFilm}\r\n  ) TriplexLayers on TriplexLayers.idProject = Project.ID\r\n  cross apply\r\n  (\r\n    select\r\n      stuff\r\n      (\r\n        (\r\n          select\r\n            case when Component.nType = 8 then N'+' else N'.' end + Product.Name\r\n          from ProjectItem Component\r\n            inner join Product on Product.ID = Component.idProd\r\n          where Component.idProject = Project.ID\r\n            and Component.nGlass = TriplexLayers.nGlass\r\n            and\r\n            (\r\n              Component.nType = 5\r\n              or (Component.nType = 7 and Component.nTypeOper = 3)\r\n              or\r\n              (\r\n                Component.nType = 8\r\n                and Component.nTypeOper = 2\r\n                and Product.Name in (N'зак сп', N'зак н')\r\n              )\r\n            )\r\n          order by\r\n            Component.nGlassTriplex,\r\n            case Component.nType when 5 then 0 when 8 then 1 else 2 end,\r\n            Component.ID\r\n          for xml path(''), type\r\n        ).value('.', 'nvarchar(max)'),\r\n        1,\r\n        1,\r\n        N''\r\n      ) as Name\r\n  ) TriplexGlass\r\n  left join Users on Users.ID = Client.idUsers_PrimaryManager\r\n  left join DepotSubDivision on DepotSubDivision.ID = Task.idDepotSubDivision\r\nwhere Task.DateComplite >= {sDateBeg}\r\n  and Task.DateComplite < dateadd(day, 1, {sDateEnd})\r\n  {sState}\r\n  {sDepotSubDivision}\r\n  {sClient}\r\n  {sManager}\r\n  and exists\r\n  (\r\n    select 1\r\n    from Users CurrentUser\r\n    where ltrim(rtrim(lower(CurrentUser.Name))) = ltrim(rtrim(lower(system_user)))\r\n      and\r\n      (\r\n        isnull(CurrentUser.bShowAnotherTask, 1) = 1\r\n        or Client.idUsers_PrimaryManager = CurrentUser.ID\r\n      )\r\n  )\r\n) Detail\r\ngroup by Detail.UsersName, Detail.ClientName\r\norder by Detail.UsersName, Detail.ClientName"
+      },
+      "6": {
+        "Ident": "StiOleDbSource",
+        "Name": "OrderStatus",
+        "Alias": "OrderStatus",
+        "Key": "be38019152d448a486c7613cec7b39a8",
+        "Columns": {
+          "0": {
+            "Name": "ID",
+            "Index": -1,
+            "NameInSource": "ID",
+            "Alias": "ID",
+            "Type": "System.Int32"
+          },
+          "1": {
+            "Name": "Name",
+            "Index": -1,
+            "NameInSource": "Name",
+            "Alias": "Name",
+            "Type": "System.String"
+          },
+          "2": {
+            "Name": "nOrder",
+            "Index": -1,
+            "NameInSource": "nOrder",
+            "Alias": "nOrder",
+            "Type": "System.Int32"
+          }
+        },
+        "NameInSource": "PrimeSoft",
+        "SqlCommand": "select 2 as ID, N'Производить' as Name, 0 as nOrder\r\nunion all\r\nselect 8, N'Отгружен', 1\r\norder by nOrder"
+      }
+    },
+    "Databases": {
+      "0": {
+        "Ident": "StiOleDbDatabase",
+        "Name": "PrimeSoft",
+        "Alias": "PrimeSoft",
+        "ConnectionStringEncrypted": "4Gz3YEtLY4jLXLX0YUngK9nI1eNGDtnI4k1Z7OUE4UbHVMEoYQOrjGtPKfDhcOSz5FR360YJ01liR7loxEziXtzEzwLlTDGkbEecyeFsZZeNUrsJ71mjHWtH5cxORON/w3rRoedL67xvSriQYhxir99aswvde6OZ/Un9oODA4I/EwPfPxgPr3ctH0axmSaDr9VbZK8ZWe/lvbNmY6vglP+Vg9WBGV0u8a02sTGOEd/PFeMEoTwNLjGl8JaVjRCgvwG69CcVo04F/CNWY6j0i68VquWjncTGBalFtyfEc43uQYPeJxX1bgWpc/clkeLET1WL1oe8Fg91GCKWJYFxgP9/u9wnvVFnd7WygBOl0sUbVMPWoSEJBzWx87Zjq7GWb2RA="
+      }
+    }
+  },
+  "Pages": {
+    "0": {
+      "Ident": "StiPage",
+      "Name": "Page1",
+      "Guid": "286623b0ed1c428688ef57512d951e1f",
+      "Interaction": {
+        "Ident": "StiInteraction"
+      },
+      "Border": ";;2;;;;;solid:Black",
+      "Brush": "solid:",
+      "Components": {
+        "0": {
+          "Ident": "StiReportTitleBand",
+          "Name": "ReportTitleBand1",
+          "ClientRectangle": "0,0.4,40,1",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "Text58",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "0,0,40,1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Отчёт по закалённому триплексу с {DateTimePickerControl1.Value.ToString(\"dd.MM.yyyy\")} по {DateTimePickerControl2.Value.ToString(\"dd.MM.yyyy\")}"
+              },
+              "VertAlignment": "Center",
+              "Font": ";14;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:White",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            }
+          }
+        },
+        "1": {
+          "Ident": "StiHeaderBand",
+          "Name": "HeaderBand1",
+          "ClientRectangle": "0,2.2,40,0.75",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "Text60",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "0,0,2.1,0.75",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Дата отгрузки"
+              },
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:245,245,245",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "Text61",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "2.1,0,2.7,0.75",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Менеджер"
+              },
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:245,245,245",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "Text62",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "4.8,0,4.8,0.75",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Клиент"
+              },
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:245,245,245",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "3": {
+              "Ident": "StiText",
+              "Name": "Text63",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "9.6,0,2,0.75",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "№ заказа"
+              },
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:245,245,245",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "4": {
+              "Ident": "StiText",
+              "Name": "Text64",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "11.6,0,12.7,0.75",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Полная формула изделия"
+              },
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:245,245,245",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "5": {
+              "Ident": "StiText",
+              "Name": "Text65",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "24.3,0,3.1,0.75",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Цена изделия"
+              },
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:245,245,245",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "6": {
+              "Ident": "StiText",
+              "Name": "Text66",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "27.4,0,9.3,0.75",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Триплексное стекло"
+              },
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:245,245,245",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "7": {
+              "Ident": "StiText",
+              "Name": "Text67",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "36.7,0,1.3,0.75",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Стёкла, шт."
+              },
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:245,245,245",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "8": {
+              "Ident": "StiText",
+              "Name": "Text68",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "38,0,2,0.75",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Площадь, м²"
+              },
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:245,245,245",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            }
+          }
+        },
+        "2": {
+          "Ident": "StiDataBand",
+          "Name": "DataBand1",
+          "ClientRectangle": "0,3.75,40,1.15",
+          "Interaction": {
+            "Ident": "StiBandInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "Text70",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "0,0,2.1,1.15",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Project.DateComplite.ToString(\"dd.MM.yyyy\")}"
+              },
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:White",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "Text71",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "2.1,0,2.7,1.15",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Project.UsersName}"
+              },
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:White",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "Text72",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "4.8,0,4.8,1.15",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Project.ClientName}"
+              },
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:White",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "3": {
+              "Ident": "StiText",
+              "Name": "Text73",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "9.6,0,2,1.15",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Project.AccountNum}"
+              },
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:White",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "4": {
+              "Ident": "StiText",
+              "Name": "Text74",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "11.6,0,12.7,1.15",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Project.GPName}"
+              },
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:White",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "5": {
+              "Ident": "StiText",
+              "Name": "Text75",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "24.3,0,3.1,1.15",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Project.PriceUnit.ToString(\"N2\")}"
+              },
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:White",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "6": {
+              "Ident": "StiText",
+              "Name": "Text76",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "27.4,0,9.3,1.15",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Project.TriplexGlass}"
+              },
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:White",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "7": {
+              "Ident": "StiText",
+              "Name": "Text77",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "36.7,0,1.3,1.15",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Project.nCount}"
+              },
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:White",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "8": {
+              "Ident": "StiText",
+              "Name": "Text78",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "38,0,2,1.15",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Project.Area.ToString(\"N3\")}"
+              },
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:White",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            }
+          },
+          "DataSourceName": "Project"
+        },
+        "3": {
+          "Ident": "StiReportSummaryBand",
+          "Name": "ReportSummaryBand1",
+          "ClientRectangle": "0,5.7,40,0.75",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "Text80",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "0,0,36.7,0.75",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Итого по триплексным стёклам"
+              },
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:White",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "Text81",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "36.7,0,1.3,0.75",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(Project.nCount)}"
+              },
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:White",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "Text82",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "38,0,2,0.75",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(Project.Area).ToString(\"N3\")}"
+              },
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:White",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            }
+          }
+        }
+      },
+      "Orientation": "Landscape",
+      "PageWidth": 42.0,
+      "PageHeight": 29.7,
+      "Watermark": {
+        "TextBrush": "solid:50,0,0,0"
+      },
+      "Margins": {
+        "Left": 1.0,
+        "Right": 1.0,
+        "Top": 1.0,
+        "Bottom": 1.0
+      }
+    },
+    "1": {
+      "Ident": "StiPage",
+      "Name": "PageShort",
+      "Guid": "0d05a2dc40ec4096a0c4f9d6c6bf3527",
+      "Interaction": {
+        "Ident": "StiInteraction"
+      },
+      "Border": ";;2;;;;;solid:Black",
+      "Brush": "solid:",
+      "Components": {
+        "0": {
+          "Ident": "StiReportTitleBand",
+          "Name": "ReportTitleBand1Short",
+          "ClientRectangle": "0,0.4,40,1",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "Text58Short",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "0,0,40,1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Краткий отчёт по закалённому триплексу с {DateTimePickerControl1.Value.ToString(\"dd.MM.yyyy\")} по {DateTimePickerControl2.Value.ToString(\"dd.MM.yyyy\")}"
+              },
+              "VertAlignment": "Center",
+              "Font": ";14;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:White",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            }
+          }
+        },
+        "1": {
+          "Ident": "StiHeaderBand",
+          "Name": "HeaderBand1Short",
+          "ClientRectangle": "0,2.2,40,0.75",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "ShortHeader1",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "0,0,7,0.75",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Менеджер"
+              },
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:245,245,245",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "ShortHeader2",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "7,0,20,0.75",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Клиент"
+              },
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:245,245,245",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "ShortHeader3",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "27,0,4,0.75",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Стёкла, шт."
+              },
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:245,245,245",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "3": {
+              "Ident": "StiText",
+              "Name": "ShortHeader4",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "31,0,4,0.75",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Площадь, м²"
+              },
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:245,245,245",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "4": {
+              "Ident": "StiText",
+              "Name": "ShortHeader5",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "35,0,5,0.75",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Сумма изделий"
+              },
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:245,245,245",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            }
+          }
+        },
+        "2": {
+          "Ident": "StiDataBand",
+          "Name": "DataBand1Short",
+          "ClientRectangle": "0,3.75,40,1.15",
+          "Interaction": {
+            "Ident": "StiBandInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "ShortData1",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "0,0,7,1.15",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{ProjectSummary.UsersName}"
+              },
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:White",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "ShortData2",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "7,0,20,1.15",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{ProjectSummary.ClientName}"
+              },
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:White",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "ShortData3",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "27,0,4,1.15",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{ProjectSummary.nCount}"
+              },
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:White",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "3": {
+              "Ident": "StiText",
+              "Name": "ShortData4",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "31,0,4,1.15",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{ProjectSummary.Area.ToString(\"N3\")}"
+              },
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:White",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "4": {
+              "Ident": "StiText",
+              "Name": "ShortData5",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "35,0,5,1.15",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{ProjectSummary.PriceTotal.ToString(\"N2\")}"
+              },
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:White",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            }
+          },
+          "DataSourceName": "ProjectSummary"
+        },
+        "3": {
+          "Ident": "StiReportSummaryBand",
+          "Name": "ReportSummaryBand1Short",
+          "ClientRectangle": "0,5.7,40,0.75",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "ShortTotal1",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "0,0,27,0.75",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Итого"
+              },
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:White",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "ShortTotal2",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "27,0,4,0.75",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(ProjectSummary.nCount)}"
+              },
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:White",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "ShortTotal3",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "31,0,4,0.75",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(ProjectSummary.Area).ToString(\"N3\")}"
+              },
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:White",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            },
+            "3": {
+              "Ident": "StiText",
+              "Name": "ShortTotal4",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "35,0,5,0.75",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(ProjectSummary.PriceTotal).ToString(\"N2\")}"
+              },
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:White",
+              "TextBrush": "solid:Black",
+              "Margins": {
+                "Left": 0.05,
+                "Right": 0.05,
+                "Top": 0.03,
+                "Bottom": 0.03
+              },
+              "Type": "Expression"
+            }
+          }
+        }
+      },
+      "Orientation": "Landscape",
+      "PageWidth": 42.0,
+      "PageHeight": 29.7,
+      "Watermark": {
+        "TextBrush": "solid:50,0,0,0"
+      },
+      "Margins": {
+        "Left": 1.0,
+        "Right": 1.0,
+        "Top": 1.0,
+        "Bottom": 1.0
+      }
+    },
+    "2": {
+      "Ident": "StiForm",
+      "Name": "Form1",
+      "Guid": "d07778558698452b93ccb8c66c3840b0",
+      "Brush": "solid:",
+      "Components": {
+        "0": {
+          "Ident": "StiLabelControl",
+          "Name": "LabelControl1",
+          "Guid": "df1ca65ce7ed44bfbc1a80f731edb1ab",
+          "ClientRectangle": "12,16,55,20",
+          "Size": {
+            "Width": 55,
+            "Height": 20
+          },
+          "Location": {
+            "X": "12",
+            "Y": "16"
+          },
+          "Font": ";10;;",
+          "Text": "С"
+        },
+        "1": {
+          "Ident": "StiLabelControl",
+          "Name": "LabelControl2",
+          "Guid": "c6dedab384fa4c91833ab230a61155d3",
+          "ClientRectangle": "198,16,36,20",
+          "Size": {
+            "Width": 36,
+            "Height": 20
+          },
+          "Location": {
+            "X": "198",
+            "Y": "16"
+          },
+          "Font": ";10;;",
+          "Text": "по"
+        },
+        "2": {
+          "Ident": "StiDateTimePickerControl",
+          "Name": "DateTimePickerControl1",
+          "Guid": "b63978c670ec45248662f2b628b2a8bf",
+          "ClientRectangle": "70,16,118,20",
+          "Size": {
+            "Width": 118,
+            "Height": 20
+          },
+          "Location": {
+            "X": "70",
+            "Y": "16"
+          },
+          "Font": ";10;;",
+          "BackColor": "Window",
+          "ValueChangedEvent": {
+            "Script": "sState = System.Convert.ToString(cbStatus.SelectedKey) == \"8\" ? \"and Task.nState & 8 = 8\" : \"and Task.nState & 2 = 2\";\r\nsDateBeg = \"'\" + DateTimePickerControl1.Value.ToString(\"dd.MM.yyyy\") + \"'\";\r\nsDateEnd = \"'\" + DateTimePickerControl2.Value.ToString(\"dd.MM.yyyy\") + \"'\";\r\nsDepotSubDivision = cbDepot.SelectedIndex > 0 ? \"and Task.idDepotSubDivision = \" + cbDepot.SelectedKey : \"\";\r\nsClient = cbClient.SelectedIndex > 0 ? \"and Client.ID = \" + cbClient.SelectedKey : \"\";\r\nsManager = cbUser.SelectedIndex > 0 ? \"and Client.idUsers_PrimaryManager = \" + cbUser.SelectedKey : \"\";\r\nFilm.Disconnect();\r\nFilm.Connect();\r\nFilm.First();\r\nCheckedListBoxControl2.Control.Items.Clear();\r\nwhile (!Film.IsEof)\r\n{\r\n  CheckedListBoxControl2.Control.Items.Add(Film.ProductName);\r\n  Film.Next();\r\n}\r\nfor (int i = 0; i < CheckedListBoxControl2.Control.Items.Count; i++)\r\n  CheckedListBoxControl2.Control.SetItemChecked(i, true);\r\nCheckBoxControl3.Checked = true;"
+          },
+          "Format": "Short",
+          "MaxDate": "/Date(4102434000000+0300)/",
+          "MinDate": "/Date(978300000000+0200)/",
+          "Value": "/Date(1316638800000+0300)/"
+        },
+        "3": {
+          "Ident": "StiDateTimePickerControl",
+          "Name": "DateTimePickerControl2",
+          "Guid": "42324cc84b9e4c8b9bc0f344f1483721",
+          "ClientRectangle": "236,16,118,20",
+          "Size": {
+            "Width": 118,
+            "Height": 20
+          },
+          "Location": {
+            "X": "236",
+            "Y": "16"
+          },
+          "Font": ";10;;",
+          "BackColor": "Window",
+          "ValueChangedEvent": {
+            "Script": "sState = System.Convert.ToString(cbStatus.SelectedKey) == \"8\" ? \"and Task.nState & 8 = 8\" : \"and Task.nState & 2 = 2\";\r\nsDateBeg = \"'\" + DateTimePickerControl1.Value.ToString(\"dd.MM.yyyy\") + \"'\";\r\nsDateEnd = \"'\" + DateTimePickerControl2.Value.ToString(\"dd.MM.yyyy\") + \"'\";\r\nsDepotSubDivision = cbDepot.SelectedIndex > 0 ? \"and Task.idDepotSubDivision = \" + cbDepot.SelectedKey : \"\";\r\nsClient = cbClient.SelectedIndex > 0 ? \"and Client.ID = \" + cbClient.SelectedKey : \"\";\r\nsManager = cbUser.SelectedIndex > 0 ? \"and Client.idUsers_PrimaryManager = \" + cbUser.SelectedKey : \"\";\r\nFilm.Disconnect();\r\nFilm.Connect();\r\nFilm.First();\r\nCheckedListBoxControl2.Control.Items.Clear();\r\nwhile (!Film.IsEof)\r\n{\r\n  CheckedListBoxControl2.Control.Items.Add(Film.ProductName);\r\n  Film.Next();\r\n}\r\nfor (int i = 0; i < CheckedListBoxControl2.Control.Items.Count; i++)\r\n  CheckedListBoxControl2.Control.SetItemChecked(i, true);\r\nCheckBoxControl3.Checked = true;"
+          },
+          "Format": "Short",
+          "MaxDate": "/Date(253339218000000+0300)/",
+          "MinDate": "/Date(1262296800000+0200)/",
+          "Value": "/Date(1284584400000+0300)/"
+        },
+        "4": {
+          "Ident": "StiButtonControl",
+          "Name": "ButtonControl1",
+          "Guid": "52f95faf44ae4bb1a965cd42d2a33d6c",
+          "ClientRectangle": "12,310,100,24",
+          "ClickEvent": {
+            "Script": "sState = System.Convert.ToString(cbStatus.SelectedKey) == \"8\" ? \"and Task.nState & 8 = 8\" : \"and Task.nState & 2 = 2\";\r\nPageShort.Enabled = !CheckBoxFullReport.Checked;\r\nPage1.Enabled = CheckBoxFullReport.Checked;\r\nsDateBeg = \"'\" + DateTimePickerControl1.Value.ToString(\"dd.MM.yyyy\") + \"'\";\r\nsDateEnd = \"'\" + DateTimePickerControl2.Value.ToString(\"dd.MM.yyyy\") + \"'\";\r\n\r\nsDepotSubDivision = \"\";\r\nsClient = \"\";\r\nsManager = \"\";\r\n\r\nif (cbDepot.SelectedIndex > 0)\r\n\tsDepotSubDivision += \"and Task.idDepotSubDivision = \" + cbDepot.SelectedKey + \"\\n\";\r\n\r\nif (cbClient.SelectedIndex > 0)\r\n\tsClient += \"and Client.ID = \" + cbClient.SelectedKey + \"\\n\";\r\n\r\nif (cbUser.SelectedIndex > 0)\r\n\tsManager += \"and Client.idUsers_PrimaryManager = \" + cbUser.SelectedKey + \"\\n\";\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nsFilm = \"\";\r\nstring filmNames = \"\";\r\nfor (int i = 0; i < CheckedListBoxControl2.Control.Items.Count; i++)\r\n{\r\n  if (CheckedListBoxControl2.Control.GetItemChecked(i))\r\n  {\r\n    if (filmNames.Length > 0) filmNames += \",\";\r\n    filmNames += \"N'\" + CheckedListBoxControl2.Control.Items[i].ToString().Replace(\"'\", \"''\") + \"'\";\r\n  }\r\n}\r\nsFilm = filmNames.Length > 0 ? \"and FilmProduct.Name in (\" + filmNames + \")\" : \"and 1 = 0\";\r\n\r\nProject.ConnectOnStart = CheckBoxFullReport.Checked;\r\nProjectSummary.ConnectOnStart = !CheckBoxFullReport.Checked;\r\nif (CheckBoxFullReport.Checked)\r\n{\r\n  Project.Disconnect();\r\n  Project.Connect();\r\n}\r\nelse\r\n{\r\n  ProjectSummary.Disconnect();\r\n  ProjectSummary.Connect();\r\n}"
+          },
+          "Size": {
+            "Width": 100,
+            "Height": 24
+          },
+          "Location": {
+            "X": "12",
+            "Y": "310"
+          },
+          "Font": ";10;;",
+          "Default": true,
+          "DialogResult": "OK",
+          "Text": "Готово"
+        },
+        "5": {
+          "Ident": "StiButtonControl",
+          "Name": "ButtonControl2",
+          "Guid": "735c9a61674f4ade888e10ede14c2dac",
+          "ClientRectangle": "436,310,100,24",
+          "Size": {
+            "Width": 100,
+            "Height": 24
+          },
+          "Location": {
+            "X": "436",
+            "Y": "310"
+          },
+          "Font": ";10;;",
+          "DialogResult": "Cancel",
+          "Cancel": true,
+          "Text": "Отмена"
+        },
+        "6": {
+          "Ident": "StiGroupBoxControl",
+          "Name": "GroupBoxControl3",
+          "Guid": "4a42553fe0dc4fbbad4a07cc022552dd",
+          "ClientRectangle": "12,58,226,238",
+          "Components": {
+            "0": {
+              "Ident": "StiCheckedListBoxControl",
+              "Name": "CheckedListBoxControl2",
+              "Guid": "a4a72f26bbca4206b699e3b83d426927",
+              "ClientRectangle": "10,20,206,178",
+              "Size": {
+                "Width": 206,
+                "Height": 178
+              },
+              "Location": {
+                "X": "10",
+                "Y": "20"
+              },
+              "BackColor": "Window",
+              "CheckOnClick": true
+            },
+            "1": {
+              "Ident": "StiCheckBoxControl",
+              "Name": "CheckBoxControl3",
+              "Guid": "763d62e5f80a4488b938e27e2e1bf533",
+              "ClientRectangle": "10,206,206,20",
+              "Size": {
+                "Width": 206,
+                "Height": 20
+              },
+              "Location": {
+                "X": "10",
+                "Y": "206"
+              },
+              "CheckedChangedEvent": {
+                "Script": "if ( CheckBoxControl3.Checked )\r\nfor (int i = 0; i < CheckedListBoxControl2.Control.Items.Count; i++)\r\n    CheckedListBoxControl2.Control.SetItemChecked(i, true);\r\nelse\r\nfor (int i = 0; i < CheckedListBoxControl2.Control.Items.Count; i++)\r\n    CheckedListBoxControl2.Control.SetItemChecked(i, false);"
+              },
+              "Checked": true,
+              "Text": "Выделение всех"
+            }
+          },
+          "Size": {
+            "Width": 226,
+            "Height": 238
+          },
+          "Location": {
+            "X": "12",
+            "Y": "58"
+          },
+          "Text": "Триплексная плёнка"
+        },
+        "7": {
+          "Ident": "StiLabelControl",
+          "Name": "LabelControl4",
+          "Guid": "8c8f27c582184caf81d0cdb270a43246",
+          "ClientRectangle": "256,66,280,18",
+          "Size": {
+            "Width": 280,
+            "Height": 18
+          },
+          "Location": {
+            "X": "256",
+            "Y": "66"
+          },
+          "Text": "Площадки",
+          "TextAlign": "MiddleLeft"
+        },
+        "8": {
+          "Ident": "StiLookUpBoxControl",
+          "Name": "cbDepot",
+          "Guid": "964fbb235ba341bcb6a6322ea2952ef9",
+          "ClientRectangle": "256,88,280,20",
+          "Size": {
+            "Width": 280,
+            "Height": 22
+          },
+          "Location": {
+            "X": "256",
+            "Y": "88"
+          },
+          "BackColor": "Window",
+          "SelectedIndexChangedEvent": {
+            "Script": "sState = System.Convert.ToString(cbStatus.SelectedKey) == \"8\" ? \"and Task.nState & 8 = 8\" : \"and Task.nState & 2 = 2\";\r\nsDateBeg = \"'\" + DateTimePickerControl1.Value.ToString(\"dd.MM.yyyy\") + \"'\";\r\nsDateEnd = \"'\" + DateTimePickerControl2.Value.ToString(\"dd.MM.yyyy\") + \"'\";\r\nsDepotSubDivision = cbDepot.SelectedIndex > 0 ? \"and Task.idDepotSubDivision = \" + cbDepot.SelectedKey : \"\";\r\nsClient = cbClient.SelectedIndex > 0 ? \"and Client.ID = \" + cbClient.SelectedKey : \"\";\r\nsManager = cbUser.SelectedIndex > 0 ? \"and Client.idUsers_PrimaryManager = \" + cbUser.SelectedKey : \"\";\r\nFilm.Disconnect();\r\nFilm.Connect();\r\nFilm.First();\r\nCheckedListBoxControl2.Control.Items.Clear();\r\nwhile (!Film.IsEof)\r\n{\r\n  CheckedListBoxControl2.Control.Items.Add(Film.ProductName);\r\n  Film.Next();\r\n}\r\nfor (int i = 0; i < CheckedListBoxControl2.Control.Items.Count; i++)\r\n  CheckedListBoxControl2.Control.SetItemChecked(i, true);\r\nCheckBoxControl3.Checked = true;"
+          },
+          "SelectedItemBinding": "DepotSubDivision.Name",
+          "ItemsBinding": "DepotSubDivision.Name",
+          "Text": "LookUpBox",
+          "DropDownStyle": "DropDownList",
+          "KeysBinding": "DepotSubDivision.ID",
+          "SelectedKeyBinding": "DepotSubDivision.ID"
+        },
+        "9": {
+          "Ident": "StiLabelControl",
+          "Name": "LabelControl6",
+          "Guid": "a03dc3ce8ea7468baf2af7450f127ca9",
+          "ClientRectangle": "256,124,280,18",
+          "Size": {
+            "Width": 280,
+            "Height": 18
+          },
+          "Location": {
+            "X": "256",
+            "Y": "124"
+          },
+          "Text": "Контрагент",
+          "TextAlign": "MiddleLeft"
+        },
+        "10": {
+          "Ident": "StiLookUpBoxControl",
+          "Name": "cbClient",
+          "Guid": "714de34d31f14a05bf9374ec2c8e402e",
+          "ClientRectangle": "256,146,280,20",
+          "Size": {
+            "Width": 280,
+            "Height": 22
+          },
+          "Location": {
+            "X": "256",
+            "Y": "146"
+          },
+          "BackColor": "Window",
+          "SelectedIndexChangedEvent": {
+            "Script": "sState = System.Convert.ToString(cbStatus.SelectedKey) == \"8\" ? \"and Task.nState & 8 = 8\" : \"and Task.nState & 2 = 2\";\r\nsDateBeg = \"'\" + DateTimePickerControl1.Value.ToString(\"dd.MM.yyyy\") + \"'\";\r\nsDateEnd = \"'\" + DateTimePickerControl2.Value.ToString(\"dd.MM.yyyy\") + \"'\";\r\nsDepotSubDivision = cbDepot.SelectedIndex > 0 ? \"and Task.idDepotSubDivision = \" + cbDepot.SelectedKey : \"\";\r\nsClient = cbClient.SelectedIndex > 0 ? \"and Client.ID = \" + cbClient.SelectedKey : \"\";\r\nsManager = cbUser.SelectedIndex > 0 ? \"and Client.idUsers_PrimaryManager = \" + cbUser.SelectedKey : \"\";\r\nFilm.Disconnect();\r\nFilm.Connect();\r\nFilm.First();\r\nCheckedListBoxControl2.Control.Items.Clear();\r\nwhile (!Film.IsEof)\r\n{\r\n  CheckedListBoxControl2.Control.Items.Add(Film.ProductName);\r\n  Film.Next();\r\n}\r\nfor (int i = 0; i < CheckedListBoxControl2.Control.Items.Count; i++)\r\n  CheckedListBoxControl2.Control.SetItemChecked(i, true);\r\nCheckBoxControl3.Checked = true;"
+          },
+          "SelectedItemBinding": "Client.Name",
+          "ItemsBinding": "Client.Name",
+          "Text": "LookUpBox",
+          "DropDownStyle": "DropDownList",
+          "KeysBinding": "Client.ID",
+          "SelectedKeyBinding": "Client.ID"
+        },
+        "11": {
+          "Ident": "StiLabelControl",
+          "Name": "LabelControl3",
+          "Guid": "7d22f34f337c43338f43f6e3cdad8d10",
+          "ClientRectangle": "256,182,280,18",
+          "Size": {
+            "Width": 280,
+            "Height": 18
+          },
+          "Location": {
+            "X": "256",
+            "Y": "182"
+          },
+          "Text": "Менеджер",
+          "TextAlign": "MiddleLeft"
+        },
+        "12": {
+          "Ident": "StiLookUpBoxControl",
+          "Name": "cbUser",
+          "Guid": "3a52d7ac94704fd29723469f4b06558f",
+          "ClientRectangle": "256,204,280,20",
+          "Size": {
+            "Width": 280,
+            "Height": 22
+          },
+          "Location": {
+            "X": "256",
+            "Y": "204"
+          },
+          "BackColor": "Window",
+          "SelectedIndexChangedEvent": {
+            "Script": "sState = System.Convert.ToString(cbStatus.SelectedKey) == \"8\" ? \"and Task.nState & 8 = 8\" : \"and Task.nState & 2 = 2\";\r\nsDateBeg = \"'\" + DateTimePickerControl1.Value.ToString(\"dd.MM.yyyy\") + \"'\";\r\nsDateEnd = \"'\" + DateTimePickerControl2.Value.ToString(\"dd.MM.yyyy\") + \"'\";\r\nsDepotSubDivision = cbDepot.SelectedIndex > 0 ? \"and Task.idDepotSubDivision = \" + cbDepot.SelectedKey : \"\";\r\nsClient = cbClient.SelectedIndex > 0 ? \"and Client.ID = \" + cbClient.SelectedKey : \"\";\r\nsManager = cbUser.SelectedIndex > 0 ? \"and Client.idUsers_PrimaryManager = \" + cbUser.SelectedKey : \"\";\r\nFilm.Disconnect();\r\nFilm.Connect();\r\nFilm.First();\r\nCheckedListBoxControl2.Control.Items.Clear();\r\nwhile (!Film.IsEof)\r\n{\r\n  CheckedListBoxControl2.Control.Items.Add(Film.ProductName);\r\n  Film.Next();\r\n}\r\nfor (int i = 0; i < CheckedListBoxControl2.Control.Items.Count; i++)\r\n  CheckedListBoxControl2.Control.SetItemChecked(i, true);\r\nCheckBoxControl3.Checked = true;"
+          },
+          "SelectedItemBinding": "Manager.ManagerName",
+          "ItemsBinding": "Manager.ManagerName",
+          "Text": "LookUpBox",
+          "DropDownStyle": "DropDownList",
+          "KeysBinding": "Manager.ID",
+          "SelectedKeyBinding": "Manager.ID"
+        },
+        "13": {
+          "Ident": "StiLabelControl",
+          "Name": "LabelOrderStatus",
+          "Guid": "1b1831e08af54c20bd1963d1b12429d8",
+          "ClientRectangle": "256,236,280,18",
+          "Size": {
+            "Width": 280,
+            "Height": 18
+          },
+          "Location": {
+            "X": "256",
+            "Y": "236"
+          },
+          "Text": "Статус заказа",
+          "TextAlign": "MiddleLeft"
+        },
+        "14": {
+          "Ident": "StiLookUpBoxControl",
+          "Name": "cbStatus",
+          "Guid": "41744ce733de4791b86bfc19eed2abe3",
+          "ClientRectangle": "256,256,280,20",
+          "Size": {
+            "Width": 280,
+            "Height": 22
+          },
+          "Location": {
+            "X": "256",
+            "Y": "256"
+          },
+          "BackColor": "Window",
+          "SelectedIndexChangedEvent": {
+            "Script": "sState = System.Convert.ToString(cbStatus.SelectedKey) == \"8\" ? \"and Task.nState & 8 = 8\" : \"and Task.nState & 2 = 2\";\r\nsState = System.Convert.ToString(cbStatus.SelectedKey) == \"8\" ? \"and Task.nState & 8 = 8\" : \"and Task.nState & 2 = 2\";\r\nsDateBeg = \"'\" + DateTimePickerControl1.Value.ToString(\"dd.MM.yyyy\") + \"'\";\r\nsDateEnd = \"'\" + DateTimePickerControl2.Value.ToString(\"dd.MM.yyyy\") + \"'\";\r\nsDepotSubDivision = cbDepot.SelectedIndex > 0 ? \"and Task.idDepotSubDivision = \" + cbDepot.SelectedKey : \"\";\r\nsClient = cbClient.SelectedIndex > 0 ? \"and Client.ID = \" + cbClient.SelectedKey : \"\";\r\nsManager = cbUser.SelectedIndex > 0 ? \"and Client.idUsers_PrimaryManager = \" + cbUser.SelectedKey : \"\";\r\nFilm.Disconnect();\r\nFilm.Connect();\r\nFilm.First();\r\nCheckedListBoxControl2.Control.Items.Clear();\r\nwhile (!Film.IsEof)\r\n{\r\n  CheckedListBoxControl2.Control.Items.Add(Film.ProductName);\r\n  Film.Next();\r\n}\r\nfor (int i = 0; i < CheckedListBoxControl2.Control.Items.Count; i++)\r\n  CheckedListBoxControl2.Control.SetItemChecked(i, true);\r\nCheckBoxControl3.Checked = true;"
+          },
+          "SelectedItemBinding": "OrderStatus.Name",
+          "ItemsBinding": "OrderStatus.Name",
+          "Text": "LookUpBox",
+          "DropDownStyle": "DropDownList",
+          "KeysBinding": "OrderStatus.ID",
+          "SelectedKeyBinding": "OrderStatus.ID"
+        },
+        "15": {
+          "Ident": "StiCheckBoxControl",
+          "Name": "CheckBoxFullReport",
+          "Guid": "433cc122a04f41c9acfc45cd5919603c",
+          "ClientRectangle": "256,284,280,20",
+          "Size": {
+            "Width": 280,
+            "Height": 20
+          },
+          "Location": {
+            "X": "256",
+            "Y": "284"
+          },
+          "Checked": false,
+          "Text": "Полная версия отчёта"
+        }
+      },
+      "LoadFormEvent": {
+        "Script": "cbStatus.SelectedIndex = 0;\r\nsDateBeg = \"'\" + DateTimePickerControl1.Value.ToString(\"dd.MM.yyyy\") + \"'\";\r\nsDateEnd = \"'\" + DateTimePickerControl2.Value.ToString(\"dd.MM.yyyy\") + \"'\";\r\nsDepotSubDivision = cbDepot.SelectedIndex > 0 ? \"and Task.idDepotSubDivision = \" + cbDepot.SelectedKey : \"\";\r\nsClient = cbClient.SelectedIndex > 0 ? \"and Client.ID = \" + cbClient.SelectedKey : \"\";\r\nsManager = cbUser.SelectedIndex > 0 ? \"and Client.idUsers_PrimaryManager = \" + cbUser.SelectedKey : \"\";\r\nFilm.Disconnect();\r\nFilm.Connect();\r\nFilm.First();\r\nCheckedListBoxControl2.Control.Items.Clear();\r\nwhile (!Film.IsEof)\r\n{\r\n  CheckedListBoxControl2.Control.Items.Add(Film.ProductName);\r\n  Film.Next();\r\n}\r\nfor (int i = 0; i < CheckedListBoxControl2.Control.Items.Count; i++)\r\n  CheckedListBoxControl2.Control.SetItemChecked(i, true);\r\nCheckBoxControl3.Checked = true;"
+      },
+      "Size": {
+        "Width": 558,
+        "Height": 382
+      },
+      "Location": {
+        "X": "0",
+        "Y": "0"
+      },
+      "Text": "Фильтр"
+    }
+  }
+}

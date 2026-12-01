@@ -1,0 +1,667 @@
+{
+  "ReportVersion": "2024.1.2.0",
+  "ReportGuid": "7ace4ef5a3044d6e8a5754dfc64b490d",
+  "ReportName": "Report",
+  "ReportAlias": "Report",
+  "ReportCreated": "/Date(1739448615000+0300)/",
+  "ReportChanged": "/Date(1788946420104+0300)/",
+  "EngineVersion": "EngineV2",
+  "Script": "using System;\r\nusing System.Drawing;\r\nusing System.Windows.Forms;\r\nusing System.Data;\r\nusing Stimulsoft.Controls;\r\nusing Stimulsoft.Base.Drawing;\r\nusing Stimulsoft.Report;\r\nusing Stimulsoft.Report.Dialogs;\r\nusing Stimulsoft.Report.Components;\r\n\r\nnamespace Reports\r\n{\r\n    public class Report : Stimulsoft.Report.StiReport\r\n    {\r\n        public Report()        {\r\n            this.InitializeComponent();\r\n        }\r\n\r\n        #region StiReport Designer generated code - do not modify\r\n\t\t#endregion StiReport Designer generated code - do not modify\r\n    }\r\n}\r\n",
+  "ReferencedAssemblies": {
+    "0": "System.Dll",
+    "1": "System.Drawing.Dll",
+    "2": "System.Windows.Forms.Dll",
+    "3": "System.Data.Dll",
+    "4": "System.Xml.Dll",
+    "5": "Stimulsoft.Controls.Dll",
+    "6": "Stimulsoft.Base.Dll",
+    "7": "Stimulsoft.Report.Dll"
+  },
+  "Dictionary": {
+    "Variables": {
+      "0": {
+        "Value": "''",
+        "Name": "sDateEnd",
+        "Alias": "sDateEnd",
+        "Type": "System.String"
+      }
+    },
+    "DataSources": {
+      "0": {
+        "Ident": "StiOleDbSource",
+        "Name": "v_ClientDebtWithInfo",
+        "Alias": "v_ClientDebtWithInfo",
+        "Key": "7a113d15168246dbb29f8b6f38733484",
+        "Columns": {
+          "0": {
+            "Name": "ClientName",
+            "Index": -1,
+            "NameInSource": "ClientName",
+            "Alias": "ClientName",
+            "Type": "System.String"
+          },
+          "1": {
+            "Name": "ManagerName",
+            "Index": -1,
+            "NameInSource": "ManagerName",
+            "Alias": "ManagerName",
+            "Type": "System.String"
+          },
+          "2": {
+            "Name": "Type",
+            "Index": -1,
+            "NameInSource": "Type",
+            "Alias": "Type",
+            "Type": "System.Int32"
+          },
+          "3": {
+            "Name": "OrderAmount",
+            "Index": -1,
+            "NameInSource": "OrderAmount",
+            "Alias": "OrderAmount",
+            "Type": "System.Double"
+          },
+          "4": {
+            "Name": "PaymentAmount",
+            "Index": -1,
+            "NameInSource": "PaymentAmount",
+            "Alias": "PaymentAmount",
+            "Type": "System.Double"
+          },
+          "5": {
+            "Name": "AmountComparison",
+            "Index": -1,
+            "NameInSource": "AmountComparison",
+            "Alias": "AmountComparison",
+            "Type": "System.Int32"
+          }
+        },
+        "NameInSource": "PrimeSoft",
+        "ConnectOnStart": false,
+        "SqlCommand": "select * from f_ClientDebt({sDateEnd}) where Type in (0,1)"
+      }
+    },
+    "Databases": {
+      "0": {
+        "Ident": "StiOleDbDatabase",
+        "Name": "PrimeSoft",
+        "Alias": "PrimeSoft",
+        "ConnectionStringEncrypted": "4FTRYMVUk4jLXLXJaknkbtka2ctGDqPRaXhZbOWcIkbDVMEoSG2j8GtP7fDhcOCzwtp3C8YDe81iEWVUykniM9/EgS3nUUukbGz9zE1ssZfDUmkJzWjqhWtL/czjCCVj3CDRoedLE7xoSdGQYkRir9laswtGA/OZcxUlwGfYImPVatWhxk3r+Wl/0eTqBKBG2GxpSMZcC81vWv3wZHBiJ5DyuaFiBXMZy0OceGEldyrxbNGM1RjD9eIbycxh2LG7xTj3g09Lo81pSSX0aBjka41q9wlnTNnt8xPVyWQ9tGPCcPevyUxRgeEa5fRjgKI/gHi7z0tP0pnMW83c5IQnZ9xgUwJda6nI4VGh9E7YtRPRWt3tTQXZmUVN/ezp"
+      }
+    }
+  },
+  "Pages": {
+    "0": {
+      "Ident": "StiPage",
+      "Name": "Page1",
+      "Guid": "0aee46d0a9f04110b549496b9f272c5a",
+      "Interaction": {
+        "Ident": "StiInteraction"
+      },
+      "Border": ";;2;;;;;solid:Black",
+      "Brush": "solid:",
+      "Components": {
+        "0": {
+          "Ident": "StiReportTitleBand",
+          "Name": "ReportTitleBand1",
+          "ClientRectangle": "0,0.4,19,1",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "Text1",
+              "ClientRectangle": "0,0,19,0.6",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Задолженность клиентов на {Format(\"{0:dd.MM.yyyy}\", sDateEnd)}"
+              },
+              "Font": ";12;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            }
+          }
+        },
+        "1": {
+          "Ident": "StiGroupHeaderBand",
+          "Name": "GroupHeaderBand2",
+          "Guid": "4145b8cbc75e4a539d87f1638ab2d44a",
+          "ClientRectangle": "0,2.2,19,1.4",
+          "Interaction": {
+            "Ident": "StiBandInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "Text16",
+              "Guid": "a7ae0f05f0d543c09d629c9d4a17145b",
+              "ClientRectangle": "0,0,19,0.6",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{IIF(v_ClientDebtWithInfo.Type == 1 , \"Тип 2\", \"Тип 0\")}"
+              },
+              "Font": ";12;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "Text17",
+              "Guid": "c0f0822cd35e4df8b5be3693e92bfd12",
+              "ClientRectangle": "0,0.8,6,0.6",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Клиент"
+              },
+              "Font": ";12;;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "Text18",
+              "Guid": "b00c82e5398346a5a19c06c59263f6d4",
+              "ClientRectangle": "6,0.8,3.3,0.6",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Менеджер"
+              },
+              "HorAlignment": "Right",
+              "Font": ";12;;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "3": {
+              "Ident": "StiText",
+              "Name": "Text19",
+              "Guid": "423af781c16049f88e6ee75388cb51b3",
+              "ClientRectangle": "9.3,0.8,3.1,0.6",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Регион"
+              },
+              "HorAlignment": "Right",
+              "Font": ";12;;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "4": {
+              "Ident": "StiText",
+              "Name": "Text20",
+              "Guid": "627d2b5a6f614fe1a7955856238ac559",
+              "ClientRectangle": "12.4,0.8,3.3,0.6",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Долг"
+              },
+              "Font": ";12;;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "5": {
+              "Ident": "StiText",
+              "Name": "Text21",
+              "Guid": "eb51c1b717d34940a063ce71ac9344e8",
+              "ClientRectangle": "15.7,0.8,3.3,0.6",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Кредит"
+              },
+              "Font": ";12;;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            }
+          },
+          "Condition": {
+            "Value": "{v_ClientDebtWithInfo.Type}"
+          }
+        },
+        "2": {
+          "Ident": "StiDataBand",
+          "Name": "DataBand2",
+          "Guid": "0e1ddcc30fcb4680b7baeab734f998c9",
+          "ClientRectangle": "0,4.4,19,0.6",
+          "Interaction": {
+            "Ident": "StiBandInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "Text22",
+              "Guid": "16d4c40336bb46169f7cddf346ef9cec",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "0,0,6,0.6",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{v_ClientDebtWithInfo.ClientName}"
+              },
+              "Font": ";12;;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "Text23",
+              "Guid": "5c4934eb5cd6431d80745041c739c10c",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "6,0,3.3,0.6",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{v_ClientDebtWithInfo.ManagerName}"
+              },
+              "HorAlignment": "Right",
+              "Font": ";12;;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "Text24",
+              "Guid": "f287a35fff8c4c69b6c81e1e2c60008f",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "9.3,0,3.1,0.6",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "HorAlignment": "Right",
+              "Font": ";12;;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "3": {
+              "Ident": "StiText",
+              "Name": "Text25",
+              "Guid": "558c16d6b7174a7ebfcab177540fe4e0",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "12.4,0,3.3,0.6",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{IIF(v_ClientDebtWithInfo.OrderAmount-v_ClientDebtWithInfo.PaymentAmount < 0, 0, Round(v_ClientDebtWithInfo.OrderAmount, 2) - Round(v_ClientDebtWithInfo.PaymentAmount, 2))}"
+              },
+              "Font": ";12;;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "TextFormat": {
+                "Ident": "StiNumberFormatService",
+                "NegativePattern": 1,
+                "DecimalSeparator": ",",
+                "DecimalDigits": 2,
+                "GroupSeparator": " "
+              },
+              "Type": "Expression"
+            },
+            "4": {
+              "Ident": "StiText",
+              "Name": "Text26",
+              "Guid": "7463bcb9abee4211be0d7dd7950a998a",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "15.7,0,3.3,0.6",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{IIF(v_ClientDebtWithInfo.PaymentAmount-v_ClientDebtWithInfo.OrderAmount < 0, 0, Round(v_ClientDebtWithInfo.PaymentAmount, 2) - Round(v_ClientDebtWithInfo.OrderAmount, 2))}"
+              },
+              "Font": ";12;;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "TextFormat": {
+                "Ident": "StiNumberFormatService",
+                "NegativePattern": 1,
+                "DecimalSeparator": ",",
+                "DecimalDigits": 2,
+                "GroupSeparator": " "
+              },
+              "Type": "Expression"
+            }
+          },
+          "DataSourceName": "v_ClientDebtWithInfo",
+          "FilterMode": "Or",
+          "Sort": {
+            "0": "ASC",
+            "1": "ClientName"
+          },
+          "Filters": {
+            "0": {
+              "Ident": "StiFilter",
+              "Condition": "NotEqualTo",
+              "DataType": "Numeric",
+              "Column": "AmountComparison",
+              "Value1": "3"
+            }
+          }
+        },
+        "3": {
+          "Ident": "StiGroupFooterBand",
+          "Name": "GroupFooterBand2",
+          "Guid": "0975224b02fe476b9e28a0fe0dd5345e",
+          "ClientRectangle": "0,5.8,19,0.8",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "Text27",
+              "Guid": "03596ec025904049ad4697e814ff2623",
+              "ClientRectangle": "6.6,0,5.8,0.6",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Итого {IIF(v_ClientDebtWithInfo.Type == 1 , \"Тип 2\", \"Тип 0\")}"
+              },
+              "HorAlignment": "Right",
+              "Font": ";12;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "Text28",
+              "Guid": "a394aa27753f414b8e2c57bc83dd7e7c",
+              "ClientRectangle": "12.4,0,3.3,0.6",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(IIF(v_ClientDebtWithInfo.OrderAmount-v_ClientDebtWithInfo.PaymentAmount < 0, 0, Round(v_ClientDebtWithInfo.OrderAmount, 2) - Round(v_ClientDebtWithInfo.PaymentAmount, 2)))}"
+              },
+              "Font": ";12;;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "ShrinkFontToFit": true,
+              "TextFormat": {
+                "Ident": "StiNumberFormatService",
+                "NegativePattern": 1,
+                "DecimalSeparator": ",",
+                "DecimalDigits": 2,
+                "GroupSeparator": " "
+              },
+              "Type": "Expression"
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "Text29",
+              "Guid": "9353e466126b4130b2818529a47562a7",
+              "ClientRectangle": "15.7,0,3.3,0.6",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(IIF(v_ClientDebtWithInfo.PaymentAmount-v_ClientDebtWithInfo.OrderAmount < 0, 0, Round(v_ClientDebtWithInfo.PaymentAmount, 2) - Round(v_ClientDebtWithInfo.OrderAmount, 2)))}"
+              },
+              "Font": ";12;;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "ShrinkFontToFit": true,
+              "TextFormat": {
+                "Ident": "StiNumberFormatService",
+                "NegativePattern": 1,
+                "DecimalSeparator": ",",
+                "DecimalDigits": 2,
+                "GroupSeparator": " "
+              },
+              "Type": "Expression"
+            }
+          }
+        },
+        "4": {
+          "Ident": "StiReportSummaryBand",
+          "Name": "ReportSummaryBand1",
+          "ClientRectangle": "0,7.4,19,0.8",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "Text30",
+              "Guid": "9b88d9c48f7d45faae27c44deb75ecee",
+              "ClientRectangle": "6.6,0,5.8,0.6",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Итого"
+              },
+              "HorAlignment": "Right",
+              "Font": ";12;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "Text32",
+              "Guid": "5f6a98e213ad4454af5a1efc8bbe1d40",
+              "ClientRectangle": "15.7,0,3.3,0.6",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(IIF(v_ClientDebtWithInfo.PaymentAmount-v_ClientDebtWithInfo.OrderAmount < 0, 0, Round(v_ClientDebtWithInfo.PaymentAmount, 2) - Round(v_ClientDebtWithInfo.OrderAmount, 2)))}"
+              },
+              "Font": ";12;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "ShrinkFontToFit": true,
+              "TextFormat": {
+                "Ident": "StiNumberFormatService",
+                "NegativePattern": 1,
+                "DecimalSeparator": ",",
+                "DecimalDigits": 2,
+                "GroupSeparator": " "
+              },
+              "Type": "Expression"
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "Text31",
+              "Guid": "74af23211d7241b5a0fc9a1e0e8765aa",
+              "ClientRectangle": "12.4,0,3.3,0.6",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(IIF(v_ClientDebtWithInfo.OrderAmount-v_ClientDebtWithInfo.PaymentAmount < 0, 0, Round(v_ClientDebtWithInfo.OrderAmount, 2) - Round(v_ClientDebtWithInfo.PaymentAmount, 2)))}"
+              },
+              "Font": ";12;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "ShrinkFontToFit": true,
+              "TextFormat": {
+                "Ident": "StiNumberFormatService",
+                "NegativePattern": 1,
+                "DecimalSeparator": ",",
+                "DecimalDigits": 2,
+                "GroupSeparator": " "
+              },
+              "Type": "Expression"
+            }
+          }
+        }
+      },
+      "PageWidth": 21.0,
+      "PageHeight": 29.7,
+      "Watermark": {
+        "TextBrush": "solid:50,0,0,0"
+      },
+      "Margins": {
+        "Left": 1.0,
+        "Right": 1.0,
+        "Top": 1.0,
+        "Bottom": 1.0
+      }
+    },
+    "1": {
+      "Ident": "StiForm",
+      "Name": "Form1",
+      "Guid": "90057f411f624538ab63e34a95d34231",
+      "Brush": "solid:",
+      "Components": {
+        "0": {
+          "Ident": "StiDateTimePickerControl",
+          "Name": "DateTimePickerControl2",
+          "Guid": "043048a751214c7a8c73216c8d13ee65",
+          "ClientRectangle": "136,16,128,20",
+          "Size": {
+            "Width": 128,
+            "Height": 20
+          },
+          "Location": {
+            "X": "136",
+            "Y": "16"
+          },
+          "BackColor": "Window",
+          "Format": "Short",
+          "MaxDate": "/Date(4133883600000+0300)/",
+          "MinDate": "/Date(946677600000+0200)/",
+          "Value": "/Date(1612904400000+0300)/"
+        },
+        "1": {
+          "Ident": "StiLabelControl",
+          "Name": "LabelControl1",
+          "Guid": "28ce3e93a0894d17a7d3ea0339035d43",
+          "ClientRectangle": "8,16,120,16",
+          "Size": {
+            "Width": 120,
+            "Height": 16
+          },
+          "Location": {
+            "X": "8",
+            "Y": "16"
+          },
+          "Text": "Дата отгрузки"
+        },
+        "2": {
+          "Ident": "StiButtonControl",
+          "Name": "ButtonControl1",
+          "ClientRectangle": "8,48,120,24",
+          "ClickEvent": {
+            "Script": "sDateEnd = \"'\" + DateTimePickerControl2.Value.ToString(\"yyyy-MM-dd\") + \"'\";\r\n\r\nv_ClientDebtWithInfo.ConnectOnStart = true;\r\nv_ClientDebtWithInfo.Disconnect();\r\nv_ClientDebtWithInfo.Connect();"
+          },
+          "ComponentStyle": "Style1",
+          "Size": {
+            "Width": 120,
+            "Height": 24
+          },
+          "Location": {
+            "X": "8",
+            "Y": "48"
+          },
+          "Font": ";;Bold;",
+          "DialogResult": "OK",
+          "Text": "ОК"
+        },
+        "3": {
+          "Ident": "StiButtonControl",
+          "Name": "ButtonControl2",
+          "Guid": "dd009faf8ea64c269ba877e55d9a9b64",
+          "ClientRectangle": "136,48,128,24",
+          "ComponentStyle": "Style3",
+          "Size": {
+            "Width": 128,
+            "Height": 24
+          },
+          "Location": {
+            "X": "136",
+            "Y": "48"
+          },
+          "Font": ";;Bold;",
+          "Cancel": true,
+          "Text": "Отмена"
+        }
+      },
+      "Size": {
+        "Width": 280,
+        "Height": 104
+      },
+      "Location": {
+        "X": "0",
+        "Y": "0"
+      },
+      "Text": "По дату"
+    }
+  }
+}

@@ -1,0 +1,807 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<StiSerializer version="1.02" type="Net" application="StiReport">
+  <Dictionary Ref="1" type="Dictionary" isKey="true">
+    <BusinessObjects isList="true" count="0" />
+    <Databases isList="true" count="1">
+      <PrimeSoft Ref="2" type="Stimulsoft.Report.Dictionary.StiOleDbDatabase" isKey="true">
+        <Alias>PrimeSoft</Alias>
+        <ConnectionStringEncrypted>4BDB604IS8jMGKwcZEkll8J6u6FhUXPwaRn52GcE4I/jxGksYkxR3UVEpZx6ATIv3HizCVcYQ1VDdLWAanTrv41ai89PWUud82rNjfFx4RfZbpvjT1HZvO1kuYDvAWlu41rhaVBM84zsSaH0YlQnRsZo9cJIBaNZ7F3NzE7s</ConnectionStringEncrypted>
+        <Name>PrimeSoft</Name>
+      </PrimeSoft>
+    </Databases>
+    <DataSources isList="true" count="2">
+      <v_ManagerReport Ref="3" type="Stimulsoft.Report.Dictionary.StiOleDbSource" isKey="true">
+        <Alias>v_ManagerReport</Alias>
+        <Columns isList="true" count="13">
+          <value>DepotName,System.String</value>
+          <value>ManagerID,System.Int32</value>
+          <value>ManagerName,System.String</value>
+          <value>ClientID,System.Int32</value>
+          <value>ClientName,System.String</value>
+          <value>ClientCity,System.String</value>
+          <value>SumPos,System.Int32</value>
+          <value>SumArea,System.Double</value>
+          <value>SumPrice,System.Double</value>
+          <value>Date,System.DateTime</value>
+          <value>Month,System.String</value>
+          <value>Year,System.Int32</value>
+          <value>MonthNum,System.Int32</value>
+        </Columns>
+        <CommandTimeout>30</CommandTimeout>
+        <Dictionary isRef="1" />
+        <Name>v_ManagerReport</Name>
+        <NameInSource>PrimeSoft</NameInSource>
+        <Parameters isList="true" count="0" />
+        <SqlCommand>SELECT *
+	FROM v_ManagerReport
+	WHERE ((Month = {sMonth}  and Year = {TextBoxControl1.Text})
+	or 	  (Month = {sMonth2} and Year = {TextBoxControl2.Text})) and exists (select 1 from Users CurrentUser where LTrim(RTrim(Lower(CurrentUser.Name))) = LTrim(RTrim(Lower(System_User))) and (IsNull(CurrentUser.bShowAnotherTask, 1) = 1 or v_ManagerReport.ManagerID = CurrentUser.ID))</SqlCommand>
+      </v_ManagerReport>
+      <Months Ref="4" type="Stimulsoft.Report.Dictionary.StiOleDbSource" isKey="true">
+        <Alias>Months</Alias>
+        <Columns isList="true" count="2">
+          <value>MonthNum,System.Int32</value>
+          <value>Month,System.String</value>
+        </Columns>
+        <CommandTimeout>30</CommandTimeout>
+        <Dictionary isRef="1" />
+        <Name>Months</Name>
+        <NameInSource>PrimeSoft</NameInSource>
+        <Parameters isList="true" count="0" />
+        <SqlCommand>select
+	Month(T.Date)                   as MonthNum,
+	FORMAT(T.Date, 'MMMM', 'ru-RU') as Month
+from Task T 
+group by Month(T.Date), FORMAT(T.Date, 'MMMM', 'ru-RU')
+order by MonthNum</SqlCommand>
+      </Months>
+    </DataSources>
+    <Relations isList="true" count="0" />
+    <Report isRef="0" />
+    <Variables isList="true" count="2">
+      <value>,sMonth,sMonth,System.String,_x0027__x0027_,False,False</value>
+      <value>,sMonth2,sMonth2,System.String,_x0027__x0027_,False,False</value>
+    </Variables>
+  </Dictionary>
+  <EngineVersion>EngineV2</EngineVersion>
+  <GlobalizationStrings isList="true" count="0" />
+  <MetaTags isList="true" count="0" />
+  <Pages isList="true" count="2">
+    <Page1 Ref="5" type="Page" isKey="true">
+      <Border>None;Black;2;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Components isList="true" count="1">
+        <ReportTitleBand1 Ref="6" type="ReportTitleBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0,0.4,27.7,1.6</ClientRectangle>
+          <Components isList="true" count="3">
+            <Text1 Ref="7" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0,0,27.7,1</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,16,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text1</Name>
+              <Page isRef="5" />
+              <Parent isRef="6" />
+              <Text>Сравнение показателей за {LookUpBoxControl1.SelectedItem} {TextBoxControl1.Text} г. и {LookUpBoxControl2.SelectedItem} {TextBoxControl2.Text} г.  </Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text1>
+            <Text2 Ref="8" type="Text" isKey="true">
+              <Border>None;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0,1,27.7,0.6</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,12</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text2</Name>
+              <Page isRef="5" />
+              <Parent isRef="6" />
+              <Text>{"Включенные показатели: " + 
+IIF(cbSqr.Checked, "Площади", "") +
+IIF(cbCount.Checked, IIF(cbSqr.Checked, ", ", "") + "Количества", "") +
+IIF(cbMoney.Checked, IIF(cbSqr.Checked || cbCount.Checked, ", ", "") + "Стоимости", "")}</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+            </Text2>
+            <CrossTab1 Ref="9" type="Stimulsoft.Report.CrossTab.StiCrossTab" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0,1.6,27.7,17</ClientRectangle>
+              <Components isList="true" count="21">
+                <CrossTab1_RowTotal2 Ref="10" type="CrossRowTotal" isKey="true">
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>[255:255:255]</Brush>
+                  <ClientRectangle>1.6,3.5,6.4,1.2</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <Font>Arial,8</Font>
+                  <Guid>0b8ef18eb5d747928262a44784ade3e5</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_RowTotal2</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="9" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>Общий итог по подразделению</Text>
+                  <TextBrush>Black</TextBrush>
+                  <Type>Expression</Type>
+                </CrossTab1_RowTotal2>
+                <CrossTab1_Row1_Title Ref="11" type="CrossTitle" isKey="true">
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>White</Brush>
+                  <ClientRectangle>0,0.25,1.6,0.8</ClientRectangle>
+                  <Font>Arial,8,Bold</Font>
+                  <Guid>ad3a58c30a0d4066b40e8c130c4eee8f</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_Row1_Title</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="9" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>Подразделение</Text>
+                  <TextBrush>Black</TextBrush>
+                  <Type>Expression</Type>
+                  <TypeOfComponent>Row:CrossTab1_Row1</TypeOfComponent>
+                </CrossTab1_Row1_Title>
+                <CrossTab1_RowTotal3 Ref="12" type="CrossRowTotal" isKey="true">
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>Gainsboro</Brush>
+                  <ClientRectangle>3.6,2.3,4.4,1.2</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <Font>Arial,8</Font>
+                  <Guid>bc322749cee54df3ae640261e374a2e3</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_RowTotal3</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="9" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>Итог по менеджеру</Text>
+                  <TextBrush>Black</TextBrush>
+                  <Type>Expression</Type>
+                </CrossTab1_RowTotal3>
+                <CrossTab1_Row2_Title Ref="13" type="CrossTitle" isKey="true">
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>White</Brush>
+                  <ClientRectangle>1.6,0.25,2,0.8</ClientRectangle>
+                  <Font>Arial,8,Bold</Font>
+                  <Guid>89df2441f0a34cc4852c82434f3874f4</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_Row2_Title</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="9" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>Менеджер</Text>
+                  <TextBrush>Black</TextBrush>
+                  <Type>Expression</Type>
+                  <TypeOfComponent>Row:CrossTab1_Row2</TypeOfComponent>
+                </CrossTab1_Row2_Title>
+                <CrossTab1_RowTotal1 Ref="14" type="CrossRowTotal" isKey="true">
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>[255:255:255]</Brush>
+                  <ClientRectangle>0,4.7,8,1.2</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <Font>Arial,8</Font>
+                  <Guid>aab1991d190247d5ace2b8d04adc253d</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_RowTotal1</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="9" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>Всего</Text>
+                  <TextBrush>Black</TextBrush>
+                  <Type>Expression</Type>
+                </CrossTab1_RowTotal1>
+                <CrossTab1_Row3_Title Ref="15" type="CrossTitle" isKey="true">
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>White</Brush>
+                  <ClientRectangle>3.6,0.25,4.4,0.8</ClientRectangle>
+                  <Font>Arial,8</Font>
+                  <Guid>d3e5ad3f91e545598328aa7d84ea51c7</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_Row3_Title</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="9" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>Клиент</Text>
+                  <TextBrush>Black</TextBrush>
+                  <Type>Expression</Type>
+                  <TypeOfComponent>Row:CrossTab1_Row3</TypeOfComponent>
+                </CrossTab1_Row3_Title>
+                <CrossTab1_ColTotal1 Ref="16" type="CrossColumnTotal" isKey="true">
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>[255:255:255]</Brush>
+                  <ClientRectangle>9.75,0.45,0,0.8</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <Font>Arial,8</Font>
+                  <Guid>6fdae866d92e4729a9d8c5a81ce9d888</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_ColTotal1</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="9" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>Total</Text>
+                  <TextBrush>Black</TextBrush>
+                </CrossTab1_ColTotal1>
+                <CrossTab1_LeftTitle Ref="17" type="CrossTitle" isKey="true">
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>White</Brush>
+                  <ClientRectangle>0,0,8,0.2</ClientRectangle>
+                  <Enabled>False</Enabled>
+                  <Font>Arial,8</Font>
+                  <Guid>7aa4256a764248e38dbddd0f32cf1983</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_LeftTitle</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="9" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <TextBrush>[105:105:105]</TextBrush>
+                  <Type>Expression</Type>
+                  <TypeOfComponent>LeftTitle</TypeOfComponent>
+                </CrossTab1_LeftTitle>
+                <CrossTab1_SumHeader1 Ref="18" type="Stimulsoft.Report.CrossTab.StiCrossSummaryHeader" isKey="true">
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>White</Brush>
+                  <ClientRectangle>5.2,1.1,2.8,0.4</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <Font>Arial,8</Font>
+                  <Guid>6675bf5b52af44eb9040054d80781701</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_SumHeader1</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="9" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>Площадь</Text>
+                  <TextBrush>Black</TextBrush>
+                  <Type>Expression</Type>
+                </CrossTab1_SumHeader1>
+                <CrossTab1_SumHeader2 Ref="19" type="Stimulsoft.Report.CrossTab.StiCrossSummaryHeader" isKey="true">
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>White</Brush>
+                  <ClientRectangle>5.2,1.5,2.8,0.4</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <Font>Arial,8</Font>
+                  <Guid>e3fc3ff1895841a1b1ccb2f3202a2b70</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_SumHeader2</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="9" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>Количество изделий</Text>
+                  <TextBrush>Black</TextBrush>
+                  <Type>Expression</Type>
+                </CrossTab1_SumHeader2>
+                <CrossTab1_SumHeader3 Ref="20" type="Stimulsoft.Report.CrossTab.StiCrossSummaryHeader" isKey="true">
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>White</Brush>
+                  <ClientRectangle>5.2,1.9,2.8,0.4</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <Font>Arial,8</Font>
+                  <Guid>8532ec3ab5f445e2b88f3ead2bcf2b73</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_SumHeader3</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="9" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>Стоимость</Text>
+                  <TextBrush>Black</TextBrush>
+                  <Type>Expression</Type>
+                </CrossTab1_SumHeader3>
+                <CrossTab1_ColTotal2 Ref="21" type="CrossColumnTotal" isKey="true">
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>[255:255:255]</Brush>
+                  <ClientRectangle>8.95,0.85,0,0.4</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <Font>Arial,8</Font>
+                  <Guid>353cf909ab744517a60133378ca1cb9c</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_ColTotal2</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="9" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>Total</Text>
+                  <TextBrush>Black</TextBrush>
+                </CrossTab1_ColTotal2>
+                <CrossTab1_RightTitle Ref="22" type="CrossTitle" isKey="true">
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>White</Brush>
+                  <ClientRectangle>8.05,0,0.9,0.2</ClientRectangle>
+                  <Enabled>False</Enabled>
+                  <Font>Arial,8</Font>
+                  <Guid>936082f037474701a64b0832154aa7b6</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_RightTitle</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="9" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <TextBrush>[105:105:105]</TextBrush>
+                  <Type>Expression</Type>
+                  <TypeOfComponent>RightTitle</TypeOfComponent>
+                </CrossTab1_RightTitle>
+                <CrossTab1_Row1 Ref="23" type="CrossRow" isKey="true">
+                  <Alias>DepotName</Alias>
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>White</Brush>
+                  <ClientRectangle>0,1.1,1.6,3.6</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <DisplayValue>{v_ManagerReport.DepotName}</DisplayValue>
+                  <Font>Arial,8</Font>
+                  <Guid>e1635d14f88a4ce68a2d208b3c6e67ba</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_Row1</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="9" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>DepotName</Text>
+                  <TextBrush>Black</TextBrush>
+                  <TotalGuid>aab1991d190247d5ace2b8d04adc253d</TotalGuid>
+                  <Value>{v_ManagerReport.DepotName}</Value>
+                </CrossTab1_Row1>
+                <CrossTab1_Row2 Ref="24" type="CrossRow" isKey="true">
+                  <Alias>ManagerName</Alias>
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>White</Brush>
+                  <ClientRectangle>1.6,1.1,2,2.4</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <DisplayValue>{v_ManagerReport.ManagerName}</DisplayValue>
+                  <Font>Arial,8</Font>
+                  <Guid>1707a87bec9c4dac8657914296a6c36c</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_Row2</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="9" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>ManagerName</Text>
+                  <TextBrush>Black</TextBrush>
+                  <TotalGuid>0b8ef18eb5d747928262a44784ade3e5</TotalGuid>
+                  <Value>{v_ManagerReport.ManagerName}</Value>
+                </CrossTab1_Row2>
+                <CrossTab1_Row3 Ref="25" type="CrossRow" isKey="true">
+                  <Alias>ClientName</Alias>
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>White</Brush>
+                  <ClientRectangle>3.6,1.1,1.6,1.2</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <DisplayValue>{v_ManagerReport.ClientName}</DisplayValue>
+                  <Font>Arial,8</Font>
+                  <Guid>86a3935728494233a318c1d2d65174e6</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_Row3</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="9" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>ClientName</Text>
+                  <TextBrush>Black</TextBrush>
+                  <TotalGuid>bc322749cee54df3ae640261e374a2e3</TotalGuid>
+                  <Value>{v_ManagerReport.ClientName}</Value>
+                </CrossTab1_Row3>
+                <CrossTab1_Column1 Ref="26" type="CrossColumn" isKey="true">
+                  <Alias>Year</Alias>
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>White</Brush>
+                  <ClientRectangle>8.05,0.25,0.9,0.4</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <DisplayValue>{v_ManagerReport.Year}</DisplayValue>
+                  <Font>Arial,8</Font>
+                  <Guid>147a2bb5fb0e4e44977c5128fe2644a7</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_Column1</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="9" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <ShowTotal>False</ShowTotal>
+                  <Text>Year</Text>
+                  <TextBrush>Black</TextBrush>
+                  <TotalGuid>6fdae866d92e4729a9d8c5a81ce9d888</TotalGuid>
+                  <Type>Expression</Type>
+                  <Value>{v_ManagerReport.Year}</Value>
+                </CrossTab1_Column1>
+                <CrossTab1_Column2 Ref="27" type="CrossColumn" isKey="true">
+                  <Alias>Month</Alias>
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>White</Brush>
+                  <ClientRectangle>8.05,0.65,0.9,0.4</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <DisplayValue>{v_ManagerReport.Month}</DisplayValue>
+                  <Font>Arial,8</Font>
+                  <Guid>2849e5c4b0b2449f9f138187d3e06cb3</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_Column2</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="9" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <ShowTotal>False</ShowTotal>
+                  <Text>Month</Text>
+                  <TextBrush>Black</TextBrush>
+                  <TotalGuid>353cf909ab744517a60133378ca1cb9c</TotalGuid>
+                  <Type>Expression</Type>
+                  <Value>{v_ManagerReport.Month}</Value>
+                </CrossTab1_Column2>
+                <CrossTab1_Sum1 Ref="28" type="CrossSummary" isKey="true">
+                  <Alias>SumArea</Alias>
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>[255:255:255]</Brush>
+                  <ClientRectangle>8.05,1.1,0.9,0.4</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <Font>Arial,8</Font>
+                  <Guid>8b3a2527e50640eb93e6bc4c526cad10</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_Sum1</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="9" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>0</Text>
+                  <TextBrush>Black</TextBrush>
+                  <Value>{v_ManagerReport.SumArea}</Value>
+                </CrossTab1_Sum1>
+                <CrossTab1_Sum2 Ref="29" type="CrossSummary" isKey="true">
+                  <Alias>SumPos</Alias>
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>[255:255:255]</Brush>
+                  <ClientRectangle>8.05,1.5,0.9,0.4</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <Font>Arial,8</Font>
+                  <Guid>18bd8ad7bf38418ba7500f460f0ce8b1</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_Sum2</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="9" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>0</Text>
+                  <TextBrush>Black</TextBrush>
+                  <Value>{v_ManagerReport.SumPos}</Value>
+                </CrossTab1_Sum2>
+                <CrossTab1_Sum3 Ref="30" type="CrossSummary" isKey="true">
+                  <Alias>SumPrice</Alias>
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>[255:255:255]</Brush>
+                  <ClientRectangle>8.05,1.9,0.9,0.4</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <Font>Arial,8</Font>
+                  <Guid>8225f6b07e3541cfaa955034c4fa3f42</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_Sum3</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="9" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>0</Text>
+                  <TextBrush>Black</TextBrush>
+                  <Value>{v_ManagerReport.SumPrice}</Value>
+                </CrossTab1_Sum3>
+              </Components>
+              <Conditions isList="true" count="0" />
+              <DataRelationName />
+              <DataSourceName>v_ManagerReport</DataSourceName>
+              <EmptyValue />
+              <Filters isList="true" count="0" />
+              <Name>CrossTab1</Name>
+              <Page isRef="5" />
+              <Parent isRef="6" />
+              <Sort isList="true" count="0" />
+            </CrossTab1>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <Name>ReportTitleBand1</Name>
+          <Page isRef="5" />
+          <Parent isRef="5" />
+        </ReportTitleBand1>
+      </Components>
+      <Conditions isList="true" count="0" />
+      <Guid>e672320c7d5049b0b82872f2040854ee</Guid>
+      <Margins>1,1,1,1</Margins>
+      <Name>Page1</Name>
+      <Orientation>Landscape</Orientation>
+      <PageHeight>21</PageHeight>
+      <PageWidth>29.7</PageWidth>
+      <Report isRef="0" />
+      <Watermark Ref="31" type="Stimulsoft.Report.Components.StiWatermark" isKey="true">
+        <Font>Arial,100</Font>
+        <TextBrush>[50:0:0:0]</TextBrush>
+      </Watermark>
+    </Page1>
+    <Form1 Ref="32" type="Stimulsoft.Report.Dialogs.StiForm" isKey="true">
+      <BackColor>Control</BackColor>
+      <Components isList="true" count="12">
+        <ButtonControl1 Ref="33" type="Stimulsoft.Report.Dialogs.StiButtonControl" isKey="true">
+          <ClickEvent>//sDateBeg = "'" + DateTimePickerControl1.Value.ToString("dd.MM.yyyy") + "'";
+//sDateEnd = "'" + DateTimePickerControl2.Value.ToString("dd.MM.yyyy") + "'";
+sMonth  = "'" + LookUpBoxControl1.SelectedItem + "'";
+sMonth2 = "'" + LookUpBoxControl2.SelectedItem + "'";
+
+if (!cbSqr.Checked) 
+{
+	this.CrossTab1.Components.Remove(this.CrossTab1_Sum1);
+	this.CrossTab1.Components.Remove(this.CrossTab1_SumHeader1);
+}
+
+if (!cbCount.Checked) 
+{
+	this.CrossTab1.Components.Remove(this.CrossTab1_Sum2);
+	this.CrossTab1.Components.Remove(this.CrossTab1_SumHeader2);
+}
+
+if (!cbMoney.Checked) 
+{
+	this.CrossTab1.Components.Remove(this.CrossTab1_Sum3);
+	this.CrossTab1.Components.Remove(this.CrossTab1_SumHeader3);
+}
+
+v_ManagerReport.Connect();</ClickEvent>
+          <ClientRectangle>8,232,120,24</ClientRectangle>
+          <Components isList="true" count="0" />
+          <ComponentStyle>Style1</ComponentStyle>
+          <DialogResult>OK</DialogResult>
+          <Font>Microsoft Sans Serif,8,Bold</Font>
+          <ForeColor>Black</ForeColor>
+          <Location>8, 232</Location>
+          <Name>ButtonControl1</Name>
+          <Page isRef="32" />
+          <Parent isRef="32" />
+          <Size>120, 24</Size>
+          <Text>ОК</Text>
+        </ButtonControl1>
+        <ButtonControl2 Ref="34" type="Stimulsoft.Report.Dialogs.StiButtonControl" isKey="true">
+          <Cancel>True</Cancel>
+          <ClientRectangle>136,232,128,24</ClientRectangle>
+          <Components isList="true" count="0" />
+          <ComponentStyle>Style3</ComponentStyle>
+          <Font>Microsoft Sans Serif,8,Bold</Font>
+          <ForeColor>Black</ForeColor>
+          <Guid>dd009faf8ea64c269ba877e55d9a9b64</Guid>
+          <Location>136, 232</Location>
+          <Name>ButtonControl2</Name>
+          <Page isRef="32" />
+          <Parent isRef="32" />
+          <Size>128, 24</Size>
+          <Text>Отмена</Text>
+        </ButtonControl2>
+        <TextBoxControl1 Ref="35" type="Stimulsoft.Report.Dialogs.StiTextBoxControl" isKey="true">
+          <BackColor>Window</BackColor>
+          <ClientRectangle>96,32,168,20</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Location>96, 32</Location>
+          <Name>TextBoxControl1</Name>
+          <Page isRef="32" />
+          <Parent isRef="32" />
+          <Size>168, 20</Size>
+          <Text>202</Text>
+        </TextBoxControl1>
+        <LabelControl3 Ref="36" type="Stimulsoft.Report.Dialogs.StiLabelControl" isKey="true">
+          <BackColor>Control</BackColor>
+          <ClientRectangle>8,32,80,16</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Guid>e2f84fbb5073482c983b3608e5c57cca</Guid>
+          <Location>8, 32</Location>
+          <Name>LabelControl3</Name>
+          <Page isRef="32" />
+          <Parent isRef="32" />
+          <Size>80, 16</Size>
+          <Text>Введите год 1</Text>
+        </LabelControl3>
+        <TextBoxControl2 Ref="37" type="Stimulsoft.Report.Dialogs.StiTextBoxControl" isKey="true">
+          <BackColor>Window</BackColor>
+          <ClientRectangle>96,104,168,20</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Guid>081ea1ea6ab64334b689a50ca1f626cf</Guid>
+          <Location>96, 104</Location>
+          <Name>TextBoxControl2</Name>
+          <Page isRef="32" />
+          <Parent isRef="32" />
+          <Size>168, 20</Size>
+          <Text>202</Text>
+        </TextBoxControl2>
+        <LabelControl1 Ref="38" type="Stimulsoft.Report.Dialogs.StiLabelControl" isKey="true">
+          <BackColor>Control</BackColor>
+          <ClientRectangle>8,104,80,16</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Guid>81090eb4ca6f482db341a7ec061f3981</Guid>
+          <Location>8, 104</Location>
+          <Name>LabelControl1</Name>
+          <Page isRef="32" />
+          <Parent isRef="32" />
+          <Size>80, 16</Size>
+          <Text>Введите год 2</Text>
+        </LabelControl1>
+        <LabelControl2 Ref="39" type="Stimulsoft.Report.Dialogs.StiLabelControl" isKey="true">
+          <BackColor>Control</BackColor>
+          <ClientRectangle>8,8,80,16</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Guid>51946a7741d54ff7805284fb90e4f5ad</Guid>
+          <Location>8, 8</Location>
+          <Name>LabelControl2</Name>
+          <Page isRef="32" />
+          <Parent isRef="32" />
+          <Size>80, 16</Size>
+          <Text>Месяц 1</Text>
+        </LabelControl2>
+        <LookUpBoxControl1 Ref="40" type="Stimulsoft.Report.Dialogs.StiLookUpBoxControl" isKey="true">
+          <BackColor>Window</BackColor>
+          <ClientRectangle>96,8,168,20</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Items isList="true" count="0" />
+          <ItemsBinding>Months.Month</ItemsBinding>
+          <Keys isList="true" count="0" />
+          <KeysBinding>Months.Month</KeysBinding>
+          <Location>96, 8</Location>
+          <Name>LookUpBoxControl1</Name>
+          <Page isRef="32" />
+          <Parent isRef="32" />
+          <SelectedItemBinding>Months.Month</SelectedItemBinding>
+          <SelectedKeyBinding>Months.Month</SelectedKeyBinding>
+          <Size>168, 20</Size>
+          <Text>LookUpBox</Text>
+        </LookUpBoxControl1>
+        <LabelControl4 Ref="41" type="Stimulsoft.Report.Dialogs.StiLabelControl" isKey="true">
+          <BackColor>Control</BackColor>
+          <ClientRectangle>8,80,80,16</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Guid>b3934c44d3404a719cedd5996d7a144c</Guid>
+          <Location>8, 80</Location>
+          <Name>LabelControl4</Name>
+          <Page isRef="32" />
+          <Parent isRef="32" />
+          <Size>80, 16</Size>
+          <Text>Месяц 2</Text>
+        </LabelControl4>
+        <LookUpBoxControl2 Ref="42" type="Stimulsoft.Report.Dialogs.StiLookUpBoxControl" isKey="true">
+          <BackColor>Window</BackColor>
+          <ClientRectangle>96,80,168,20</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Guid>ac31f882c6214662adf21c7f750f4ef5</Guid>
+          <Items isList="true" count="0" />
+          <ItemsBinding>Months.Month</ItemsBinding>
+          <Keys isList="true" count="0" />
+          <KeysBinding>Months.Month</KeysBinding>
+          <Location>96, 80</Location>
+          <Name>LookUpBoxControl2</Name>
+          <Page isRef="32" />
+          <Parent isRef="32" />
+          <SelectedItemBinding>Months.Month</SelectedItemBinding>
+          <SelectedKeyBinding>Months.Month</SelectedKeyBinding>
+          <Size>168, 20</Size>
+          <Text>LookUpBox</Text>
+        </LookUpBoxControl2>
+        <LabelControl5 Ref="43" type="Stimulsoft.Report.Dialogs.StiLabelControl" isKey="true">
+          <BackColor>Control</BackColor>
+          <ClientRectangle>8,56,256,16</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Location>8, 56</Location>
+          <Name>LabelControl5</Name>
+          <Page isRef="32" />
+          <Parent isRef="32" />
+          <Size>256, 16</Size>
+          <Text>сравнивается с</Text>
+          <TextAlign>MiddleCenter</TextAlign>
+        </LabelControl5>
+        <GroupBoxControl5 Ref="44" type="Stimulsoft.Report.Dialogs.StiGroupBoxControl" isKey="true">
+          <BackColor>Control</BackColor>
+          <ClientRectangle>8,136,256,88</ClientRectangle>
+          <Components isList="true" count="3">
+            <cbCount Ref="45" type="Stimulsoft.Report.Dialogs.StiCheckBoxControl" isKey="true">
+              <BackColor>Control</BackColor>
+              <Checked>True</Checked>
+              <ClientRectangle>8,40,152,16</ClientRectangle>
+              <Components isList="true" count="0" />
+              <Font>Microsoft Sans Serif,8</Font>
+              <ForeColor>Black</ForeColor>
+              <Guid>6d9d4fb75a2f4a9eb77a65540d370c2d</Guid>
+              <Location>8, 40</Location>
+              <Name>cbCount</Name>
+              <Page isRef="32" />
+              <Parent isRef="44" />
+              <Size>152, 16</Size>
+              <Text>Количество изделий</Text>
+            </cbCount>
+            <cbSqr Ref="46" type="Stimulsoft.Report.Dialogs.StiCheckBoxControl" isKey="true">
+              <BackColor>Control</BackColor>
+              <Checked>True</Checked>
+              <ClientRectangle>8,16,96,16</ClientRectangle>
+              <Components isList="true" count="0" />
+              <Font>Microsoft Sans Serif,8</Font>
+              <ForeColor>Black</ForeColor>
+              <Guid>261a7d1139ef4f46b8950f5bf19ca4ab</Guid>
+              <Location>8, 16</Location>
+              <Name>cbSqr</Name>
+              <Page isRef="32" />
+              <Parent isRef="44" />
+              <Size>96, 16</Size>
+              <Text>Площадь</Text>
+            </cbSqr>
+            <cbMoney Ref="47" type="Stimulsoft.Report.Dialogs.StiCheckBoxControl" isKey="true">
+              <BackColor>Control</BackColor>
+              <Checked>True</Checked>
+              <ClientRectangle>8,64,96,16</ClientRectangle>
+              <Components isList="true" count="0" />
+              <Font>Microsoft Sans Serif,8</Font>
+              <ForeColor>Black</ForeColor>
+              <Guid>d64602f476b14e65bb5001ad2661b871</Guid>
+              <Location>8, 64</Location>
+              <Name>cbMoney</Name>
+              <Page isRef="32" />
+              <Parent isRef="44" />
+              <Size>96, 16</Size>
+              <Text>Стоимость</Text>
+            </cbMoney>
+          </Components>
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Guid>98dbe335e48f4dbeaae96b2b8a0bd7df</Guid>
+          <Location>8, 136</Location>
+          <Name>GroupBoxControl5</Name>
+          <Page isRef="32" />
+          <Parent isRef="32" />
+          <Size>256, 88</Size>
+          <Text>Настройка отображения</Text>
+        </GroupBoxControl5>
+      </Components>
+      <Font>Microsoft Sans Serif,8</Font>
+      <Guid>90057f411f624538ab63e34a95d34231</Guid>
+      <Location>0, 0</Location>
+      <Name>Form1</Name>
+      <Report isRef="0" />
+      <Size>280, 288</Size>
+      <Text>Выберите временной интервал</Text>
+    </Form1>
+  </Pages>
+  <PrinterSettings Ref="48" type="Stimulsoft.Report.Print.StiPrinterSettings" isKey="true" />
+  <ReferencedAssemblies isList="true" count="8">
+    <value>System.Dll</value>
+    <value>System.Drawing.Dll</value>
+    <value>System.Windows.Forms.Dll</value>
+    <value>System.Data.Dll</value>
+    <value>System.Xml.Dll</value>
+    <value>Stimulsoft.Controls.Dll</value>
+    <value>Stimulsoft.Base.Dll</value>
+    <value>Stimulsoft.Report.Dll</value>
+  </ReferencedAssemblies>
+  <ReportAlias>Report</ReportAlias>
+  <ReportChanged>7/25/2025 4:16:48 PM</ReportChanged>
+  <ReportCreated>7/9/2025 1:34:12 PM</ReportCreated>
+  <ReportFile>D:\Develop\Dev5Old\Design\Bin\Debug\Я работаю\CompareYears_IZO.mrt</ReportFile>
+  <ReportGuid>85903522b16e43d18a4c655258011279</ReportGuid>
+  <ReportName>Report</ReportName>
+  <ReportUnit>Centimeters</ReportUnit>
+  <ReportVersion>2013.1.1600</ReportVersion>
+  <Script>using System;
+using System.Drawing;
+using System.Windows.Forms;
+using System.Data;
+using Stimulsoft.Controls;
+using Stimulsoft.Base.Drawing;
+using Stimulsoft.Report;
+using Stimulsoft.Report.Dialogs;
+using Stimulsoft.Report.Components;
+
+namespace Reports
+{
+    public class Report : Stimulsoft.Report.StiReport
+    {
+        public Report()        {
+            this.InitializeComponent();
+        }
+
+        #region StiReport Designer generated code - do not modify
+		#endregion StiReport Designer generated code - do not modify
+    }
+}
+</Script>
+  <ScriptLanguage>CSharp</ScriptLanguage>
+  <Styles isList="true" count="0" />
+</StiSerializer>

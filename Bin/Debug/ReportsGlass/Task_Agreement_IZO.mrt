@@ -1,0 +1,1787 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<StiSerializer version="1.02" type="Net" application="StiReport">
+  <Dictionary Ref="1" type="Dictionary" isKey="true">
+    <BusinessObjects isList="true" count="0" />
+    <Databases isList="true" count="1">
+      <SQL2008 Ref="2" type="Stimulsoft.Report.Dictionary.StiOleDbDatabase" isKey="true">
+        <Alias>SQL2008</Alias>
+        <ConnectionStringEncrypted>4BDB604IS8jMGKwcZEkll8J6u6FhUXPwaRn52GcE4I/jxGksYkxR3UVEpZx6ATIv3HizCVcYQ1VDdLWAanTrv41ai89PWUud82rNjfFx4RfZbpvjT1HZvO1kuYDvAWlu41rhaVBM84zsSaH0YlQnRsZo9cJIBaNZ7F3NzE7s</ConnectionStringEncrypted>
+        <Name>SQL2008</Name>
+      </SQL2008>
+    </Databases>
+    <DataSources isList="true" count="1">
+      <w_Invoice_4 Ref="3" type="Stimulsoft.Report.Dictionary.StiOleDbSource" isKey="true">
+        <Alias>w_Invoice_4</Alias>
+        <Columns isList="true" count="139">
+          <value>AddTo_NumInvoice,System.String</value>
+          <value>AreaSum,System.Double</value>
+          <value>bIsArgon1,System.Boolean</value>
+          <value>bIsArgon2,System.Boolean</value>
+          <value>bVisibleProjComment,System.Double</value>
+          <value>ClientAdress,System.String</value>
+          <value>ClientAdressDeliv,System.String</value>
+          <value>ClientAdressSubDiv,System.String</value>
+          <value>ClientBank,System.String</value>
+          <value>ClientBIC,System.String</value>
+          <value>ClientKPP,System.String</value>
+          <value>ClientKS,System.String</value>
+          <value>ClientName,System.String</value>
+          <value>ClientNameFull,System.String</value>
+          <value>ClientOKOHX,System.String</value>
+          <value>ClientOKPO,System.String</value>
+          <value>ClientRS,System.String</value>
+          <value>ClientTEL,System.String</value>
+          <value>ClientUNN,System.String</value>
+          <value>ClinetCertNDS,System.String</value>
+          <value>ClinetDogNum,System.String</value>
+          <value>ConsigneeAccountantName,System.String</value>
+          <value>ConsigneeAdress,System.String</value>
+          <value>ConsigneeAdressSubDiv,System.String</value>
+          <value>ConsigneeBank,System.String</value>
+          <value>ConsigneeBIC,System.String</value>
+          <value>ConsigneeCertNDS,System.String</value>
+          <value>ConsigneeChiefName,System.String</value>
+          <value>ConsigneeCity,System.String</value>
+          <value>ConsigneeKPP,System.String</value>
+          <value>ConsigneeKS,System.String</value>
+          <value>ConsigneeName,System.String</value>
+          <value>ConsigneeNameFull,System.String</value>
+          <value>ConsigneeOKOHX,System.String</value>
+          <value>ConsigneeOKPO,System.String</value>
+          <value>ConsigneeRS,System.String</value>
+          <value>ConsigneeTel,System.String</value>
+          <value>ConsigneeUNN,System.String</value>
+          <value>CountUnit,System.Double</value>
+          <value>DateComplite,System.DateTime</value>
+          <value>DatePayDoc,System.DateTime</value>
+          <value>DepotName,System.String</value>
+          <value>DepotSubDivisionKPP,System.String</value>
+          <value>DepotSubDivisionTel,System.String</value>
+          <value>DNum,System.String</value>
+          <value>GlassFrame1,System.String</value>
+          <value>GPName,System.String</value>
+          <value>GPNameSize,System.String</value>
+          <value>idGlass1,System.Int32</value>
+          <value>idGlass2,System.Int32</value>
+          <value>idGlass3,System.Int32</value>
+          <value>idGlassFrame1,System.Int32</value>
+          <value>idGlassFrame2,System.Int32</value>
+          <value>idProd,System.Int32</value>
+          <value>idTask,System.Int32</value>
+          <value>InvoiceAccountantName,System.String</value>
+          <value>InvoiceChiefName,System.String</value>
+          <value>InvoiceOrderDate_1,System.DateTime</value>
+          <value>InvoiceOrderDate_2,System.DateTime</value>
+          <value>InvoiceOrderNum_1,System.String</value>
+          <value>InvoiceOrderNum_2,System.String</value>
+          <value>InvoiceResponsName_1,System.String</value>
+          <value>InvoiceResponsName_2,System.String</value>
+          <value>Komission,System.String</value>
+          <value>kvo,System.Double</value>
+          <value>ManagerName,System.String</value>
+          <value>MassSum,System.Double</value>
+          <value>naim,System.String</value>
+          <value>naim_without_num,System.String</value>
+          <value>naim2,System.String</value>
+          <value>naim3,System.String</value>
+          <value>Name,System.String</value>
+          <value>Name_M1,System.String</value>
+          <value>nCountPos,System.Int32</value>
+          <value>nCountSum,System.Int32</value>
+          <value>NDS,System.Double</value>
+          <value>Num,System.Int32</value>
+          <value>NumCalcFact,System.String</value>
+          <value>NumCalcFact_OnlyDigits,System.String</value>
+          <value>PriceAll,System.Double</value>
+          <value>PriceByM,System.Double</value>
+          <value>PriceOfUnit,System.Double</value>
+          <value>PriceTask,System.Double</value>
+          <value>PriceWithNDS,System.Double</value>
+          <value>PrjNum,System.Int32</value>
+          <value>ProjComment,System.String</value>
+          <value>RasInfoText,System.String</value>
+          <value>Row,System.Int32</value>
+          <value>SellerAccountantName,System.String</value>
+          <value>SellerAdress,System.String</value>
+          <value>SellerBank,System.String</value>
+          <value>SellerBIC,System.String</value>
+          <value>SellerCertNDS,System.String</value>
+          <value>SellerChiefName,System.String</value>
+          <value>SellerCity,System.String</value>
+          <value>SellerKPP,System.String</value>
+          <value>SellerKS,System.String</value>
+          <value>SellerName,System.String</value>
+          <value>SellerNameFull,System.String</value>
+          <value>SellerOKOHX,System.String</value>
+          <value>SellerOKPO,System.String</value>
+          <value>SellerRS,System.String</value>
+          <value>SellerTel,System.String</value>
+          <value>SellerUNN,System.String</value>
+          <value>ShipperAccountantName,System.String</value>
+          <value>ShipperAdress,System.String</value>
+          <value>ShipperBank,System.String</value>
+          <value>ShipperBIC,System.String</value>
+          <value>ShipperCertNDS,System.String</value>
+          <value>ShipperChiefName,System.String</value>
+          <value>ShipperCity,System.String</value>
+          <value>ShipperKPP,System.String</value>
+          <value>ShipperKS,System.String</value>
+          <value>ShipperName,System.String</value>
+          <value>ShipperNameFull,System.String</value>
+          <value>ShipperOKOHX,System.String</value>
+          <value>ShipperOKPO,System.String</value>
+          <value>ShipperRS,System.String</value>
+          <value>ShipperTel,System.String</value>
+          <value>ShipperUNN,System.String</value>
+          <value>SubDivisionAddress,System.String</value>
+          <value>SubDivisionKPP,System.String</value>
+          <value>TaskAccountNum,System.String</value>
+          <value>TaskDate,System.DateTime</value>
+          <value>TaskID,System.Int32</value>
+          <value>TaskNum,System.String</value>
+          <value>tax_rate,System.String</value>
+          <value>Type,System.Boolean</value>
+          <value>Unit,System.String</value>
+          <value>UnitName,System.String</value>
+          <value>naim_with_shpros,System.String</value>
+          <value>ProductType,System.Int32</value>
+          <value>TotalPriceWithNDS,System.Double</value>
+          <value>PriceByMNoNDS,System.Decimal</value>
+          <value>PriceNoNDS_M2,System.Decimal</value>
+          <value>PriceCoef,System.Double</value>
+          <value>Width,System.Double</value>
+          <value>Height,System.Double</value>
+          <value>GPNameStr,System.String</value>
+        </Columns>
+        <CommandTimeout>30</CommandTimeout>
+        <Dictionary isRef="1" />
+        <Name>w_Invoice_4</Name>
+        <NameInSource>SQL2008</NameInSource>
+        <Parameters isList="true" count="0" />
+        <SqlCommand>select * from w_Invoice_4_MXG where idTask = 414251 and exists (select 1 from Task CurrentTask join Client CurrentClient on CurrentClient.ID = CurrentTask.idClient where CurrentTask.ID = w_Invoice_4_MXG.idTask and exists (select 1 from Users CurrentUser where LTrim(RTrim(Lower(CurrentUser.Name))) = LTrim(RTrim(Lower(System_User))) and (IsNull(CurrentUser.bShowAnotherTask, 1) = 1 or CurrentClient.idUsers_PrimaryManager = CurrentUser.ID)))</SqlCommand>
+      </w_Invoice_4>
+    </DataSources>
+    <Relations isList="true" count="0" />
+    <Report isRef="0" />
+    <Variables isList="true" count="1">
+      <value>,StrSumPriceWithNDS,StrSumPriceWithNDS,System.String,,False,False</value>
+    </Variables>
+  </Dictionary>
+  <EngineVersion>EngineV2</EngineVersion>
+  <GlobalizationStrings isList="true" count="0" />
+  <MetaTags isList="true" count="1">
+    <value>InternalVersion,_x0032_017.1.11.0</value>
+  </MetaTags>
+  <Pages isList="true" count="1">
+    <Page1 Ref="4" type="Page" isKey="true">
+      <Border>None;Black;2;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Components isList="true" count="10">
+        <ReportHeader1 Ref="5" type="ReportTitleBand" isKey="true">
+          <Brush>HatchBrush,BackwardDiagonal,DarkGray,White</Brush>
+          <ClientRectangle>0,20,777,2.08</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Conditions isList="true" count="0" />
+          <Enabled>False</Enabled>
+          <Name>ReportHeader1</Name>
+          <Page isRef="4" />
+          <Parent isRef="4" />
+        </ReportHeader1>
+        <PageFooter1 Ref="6" type="PageFooterBand" isKey="true">
+          <Brush>HatchBrush,BackwardDiagonal,DarkGray,White</Brush>
+          <ClientRectangle>0,2235.92,777,2.08</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Conditions isList="true" count="0" />
+          <Enabled>False</Enabled>
+          <Name>PageFooter1</Name>
+          <Page isRef="4" />
+          <Parent isRef="4" />
+        </PageFooter1>
+        <PageHeader1 Ref="7" type="PageHeaderBand" isKey="true">
+          <Brush>HatchBrush,BackwardDiagonal,DarkGray,White</Brush>
+          <ClientRectangle>0,62.08,777,2.01</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Conditions isList="true" count="0" />
+          <Enabled>False</Enabled>
+          <Name>PageHeader1</Name>
+          <Page isRef="4" />
+          <Parent isRef="4" />
+        </PageHeader1>
+        <GroupHeader1 Ref="8" type="GroupHeaderBand" isKey="true">
+          <Brush>White</Brush>
+          <ClientRectangle>0,104.09,777,635</ClientRectangle>
+          <Components isList="true" count="51">
+            <Text1 Ref="9" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>19.44,5.83,754.38,60.21</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,12</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text1</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>Счёт действителен к оплате в течении 3 (трёх) банковских дней! В платёжном поручении обязательно указывать номер счёта. Датой оплаты считается дата зачисления денег на р/с Поставщика. При получении товара необходимо иметь доверенность установленного образца и паспорт.</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text1>
+            <Text40 Ref="10" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <CanGrow>True</CanGrow>
+              <ClientRectangle>19.44,111.11,735,29.17</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,18</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text40</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>{w_Invoice_4.SellerName} / {w_Invoice_4.SellerNameFull}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+              <Type>Expression</Type>
+            </Text40>
+            <idTransport2 Ref="11" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>19.44,115,69.65,22.99</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Enabled>False</Enabled>
+              <Font>Arial,14,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>idTransport2</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>{w_Invoice_4.idTask}</Text>
+              <TextBrush>Black</TextBrush>
+            </idTransport2>
+            <SellerAdress1 Ref="12" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <CanGrow>True</CanGrow>
+              <ClientRectangle>177.22,145.83,589.17,15.83</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>SellerAdress1</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>{w_Invoice_4.SellerAdress}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </SellerAdress1>
+            <Text2 Ref="13" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>29.44,145.83,146.18,17.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,11</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text2</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>Адрес поставщика:</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text2>
+            <Text6 Ref="14" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <CanGrow>True</CanGrow>
+              <ClientRectangle>29.44,171.52,729.72,17.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text6</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>Тел/факс поставщика: {w_Invoice_4.SellerTel}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text6>
+            <Text10 Ref="15" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>29.44,191.94,29.17,17.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text10</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>Р/С:</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text10>
+            <Text4 Ref="16" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>319.17,230.83,445.28,17.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text4</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>ИНН:  {w_Invoice_4.SellerUNN}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text4>
+            <Text5 Ref="17" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>29.44,250.28,735,17.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text5</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>ОГРН:  {w_Invoice_4.SellerOKOHX}  КПП:  {w_Invoice_4.DepotSubDivisionKPP}  Код по ОКПО:  {w_Invoice_4.SellerOKPO}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+              <Type>Expression</Type>
+            </Text5>
+            <Text30 Ref="18" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>29.44,211.39,29.17,17.15</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text30</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>К/С:</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text30>
+            <Text39 Ref="19" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>29.44,230.83,33.33,16.81</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text39</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>БИК:</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text39>
+            <SellerBIC1 Ref="20" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>78.06,230.83,235.28,17.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>SellerBIC1</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>{w_Invoice_4.SellerBIC}</Text>
+              <TextBrush>Black</TextBrush>
+            </SellerBIC1>
+            <SellerKS1 Ref="21" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>78.06,211.39,686.39,17.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>SellerKS1</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>{w_Invoice_4.SellerKS}</Text>
+              <TextBrush>Black</TextBrush>
+            </SellerKS1>
+            <Text46 Ref="22" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>78.06,191.94,686.39,17.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text46</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>{w_Invoice_4.SellerRS} в {w_Invoice_4.SellerBank}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text46>
+            <ClientName1 Ref="23" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <CanGrow>True</CanGrow>
+              <ClientRectangle>19.44,315.83,735,29.17</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,18</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>ClientName1</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>{w_Invoice_4.ClientName}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </ClientName1>
+            <ClientAdress1 Ref="24" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <CanGrow>True</CanGrow>
+              <ClientRectangle>68.06,373.33,685.63,15.83</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>ClientAdress1</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>{w_Invoice_4.ClientAdress}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </ClientAdress1>
+            <Text45 Ref="25" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>19.44,373.33,50.83,17.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text45</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>Адрес:</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text45>
+            <Text7 Ref="26" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>19.79,352.08,277.43,18.89</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,11</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text7</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>Плательщик:</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text7>
+            <ClientTEL1 Ref="27" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <CanGrow>True</CanGrow>
+              <ClientRectangle>83.61,392.5,670.76,15.83</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>ClientTEL1</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>{w_Invoice_4.ClientTEL}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </ClientTEL1>
+            <Text44 Ref="28" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>19.44,392.5,66.11,17.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text44</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>Тел/факс:</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text44>
+            <Text13 Ref="29" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <CanGrow>True</CanGrow>
+              <ClientRectangle>68.06,411.94,686.39,17.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text13</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>{w_Invoice_4.ClientRS} в {w_Invoice_4.ClientBank}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text13>
+            <Text43 Ref="30" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>19.44,411.94,35,17.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text43</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>Р/С:</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text43>
+            <ClientKS1 Ref="31" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>68.06,432.77,686.39,16.67</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>ClientKS1</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>{w_Invoice_4.ClientKS}</Text>
+              <TextBrush>Black</TextBrush>
+            </ClientKS1>
+            <ClientBIC1 Ref="32" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>68.06,450.83,239.17,17.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>ClientBIC1</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>{w_Invoice_4.ClientBIC}</Text>
+              <TextBrush>Black</TextBrush>
+            </ClientBIC1>
+            <Text8 Ref="33" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>311.11,450.83,443.33,17.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text8</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>ИНН: {w_Invoice_4.ClientUNN}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text8>
+            <Text9 Ref="34" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>19.44,471.11,735,16.67</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text9</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>ОГРН:  {w_Invoice_4.ClientOKOHX}  КПП:{w_Invoice_4.ClientKPP}  Код по ОКПО:  {w_Invoice_4.ClientOKPO}
+</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text9>
+            <Text41 Ref="35" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>19.44,451.38,35,17.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text41</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>БИК:</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text41>
+            <Text42 Ref="36" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>19.44,431.94,35,17.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text42</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>К/С:</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text42>
+            <Text11 Ref="37" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>25.28,509.72,737.43,17.71</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,10,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text11</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>СЧЁТ №  {w_Invoice_4.TaskNum}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text11>
+            <TaskDate2 Ref="38" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>614.44,509.72,140.56,16.53</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10,Bold</Font>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>TaskDate2</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>{w_Invoice_4.TaskDate}</Text>
+              <TextBrush>Black</TextBrush>
+            </TaskDate2>
+            <Text67 Ref="39" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>14,590,256,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,10,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text67</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>1</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+              <VertAlignment>Center</VertAlignment>
+            </Text67>
+            <Text66 Ref="40" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>14,530,256,60</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text66</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>Наименование товара или услуг</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+              <VertAlignment>Center</VertAlignment>
+            </Text66>
+            <Text68 Ref="41" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>270,530,80,60</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text68</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>Ед.
+измерения</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+              <VertAlignment>Center</VertAlignment>
+            </Text68>
+            <Text69 Ref="42" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>270,590,80,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,10,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text69</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>2</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text69>
+            <Text70 Ref="43" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>350,530,60,60</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text70</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>Кол-во</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+              <VertAlignment>Center</VertAlignment>
+            </Text70>
+            <Text71 Ref="44" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>350,590,60,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,10,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text71</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>3</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text71>
+            <Text72 Ref="45" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>410,530,70,60</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text72</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>Цена
+ без НДС</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+              <VertAlignment>Center</VertAlignment>
+            </Text72>
+            <Text73 Ref="46" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>410,590,70,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,10,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text73</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>4</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text73>
+            <Text74 Ref="47" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>480,530,70,60</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text74</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>Сумма
+ без НДС</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+              <VertAlignment>Center</VertAlignment>
+            </Text74>
+            <Text75 Ref="48" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>480,590,70,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,10,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text75</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>5</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text75>
+            <Text80 Ref="49" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>700,530,70,60</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text80</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>ВСЕГО 
+с НДС</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+              <VertAlignment>Center</VertAlignment>
+            </Text80>
+            <Text81 Ref="50" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>700,590,70,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,10,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text81</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>8</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text81>
+            <Text78 Ref="51" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>625,530,75,60</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text78</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>Сумма НДС</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+              <VertAlignment>Center</VertAlignment>
+            </Text78>
+            <Text79 Ref="52" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>625,590,75,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,10,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text79</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>7</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text79>
+            <Text76 Ref="53" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>550,530,75,60</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text76</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>Ставка НДС</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+              <VertAlignment>Center</VertAlignment>
+            </Text76>
+            <Text77 Ref="54" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>550,590,75,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,10,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text77</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>6</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text77>
+            <Text65 Ref="55" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>14,610,756,25</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text65</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <Text>Оплата по заказу №  {w_Invoice_4.TaskAccountNum}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+              <VertAlignment>Center</VertAlignment>
+            </Text65>
+            <StartPointPrimitive19 Ref="56" type="Stimulsoft.Report.Components.StiStartPointPrimitive" isKey="true">
+              <ClientRectangle>14.23,105.91,0,0</ClientRectangle>
+              <Name>StartPointPrimitive19</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <ReferenceToGuid>10114e45f598483da3a3318ee0282a4e</ReferenceToGuid>
+            </StartPointPrimitive19>
+            <EndPointPrimitive18 Ref="57" type="Stimulsoft.Report.Components.StiEndPointPrimitive" isKey="true">
+              <ClientRectangle>770.69,280.22,0,0</ClientRectangle>
+              <Name>EndPointPrimitive18</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <ReferenceToGuid>10114e45f598483da3a3318ee0282a4e</ReferenceToGuid>
+            </EndPointPrimitive18>
+            <StartPointPrimitive2 Ref="58" type="Stimulsoft.Report.Components.StiStartPointPrimitive" isKey="true">
+              <ClientRectangle>14.23,315.91,0,0</ClientRectangle>
+              <Name>StartPointPrimitive2</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <ReferenceToGuid>1436d4cdd6174e29bfae720e3efcea90</ReferenceToGuid>
+            </StartPointPrimitive2>
+            <EndPointPrimitive3 Ref="59" type="Stimulsoft.Report.Components.StiEndPointPrimitive" isKey="true">
+              <ClientRectangle>770.69,500.22,0,0</ClientRectangle>
+              <Name>EndPointPrimitive3</Name>
+              <Page isRef="4" />
+              <Parent isRef="8" />
+              <ReferenceToGuid>1436d4cdd6174e29bfae720e3efcea90</ReferenceToGuid>
+            </EndPointPrimitive3>
+          </Components>
+          <Condition>{w_Invoice_4.idTask}</Condition>
+          <Conditions isList="true" count="0" />
+          <Name>GroupHeader1</Name>
+          <Page isRef="4" />
+          <Parent isRef="4" />
+        </GroupHeader1>
+        <Details1 Ref="60" type="DataBand" isKey="true">
+          <Brush>White</Brush>
+          <BusinessObjectGuid isNull="true" />
+          <BeforePrintEvent>bool isDelivery = w_Invoice_4.ProductType == 3;
+DeliveryNameCell.Enabled = isDelivery;
+DeliveryUnitCell.Enabled = isDelivery;
+DeliveryCountCell.Enabled = isDelivery;
+DeliveryUnitPriceCell.Enabled = isDelivery;
+naim1.Enabled = !isDelivery;
+UnitName1.Enabled = !isDelivery;
+kvo1.Enabled = !isDelivery;
+PriceOfUnit1.Enabled = !isDelivery;</BeforePrintEvent>
+          <ClientRectangle>0,779.09,777,20</ClientRectangle>
+          <Components isList="true" count="12">
+            <naim1 Ref="61" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <CanGrow>True</CanGrow>
+              <ClientRectangle>14,0,256,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9</Font>
+              <GrowToHeight>True</GrowToHeight>
+              <Margins>0,0,0,0</Margins>
+              <Name>naim1</Name>
+              <Page isRef="4" />
+              <Parent isRef="60" />
+              <Text>{w_Invoice_4.GPNameStr}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </naim1>
+            <UnitName1 Ref="62" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>270,0,80,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9</Font>
+              <GrowToHeight>True</GrowToHeight>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>UnitName1</Name>
+              <Page isRef="4" />
+              <Parent isRef="60" />
+              <Text>кв. м</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </UnitName1>
+            <kvo1 Ref="63" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>350,0,60,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9</Font>
+              <GrowToHeight>True</GrowToHeight>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>kvo1</Name>
+              <Page isRef="4" />
+              <Parent isRef="60" />
+              <Text>{w_Invoice_4.AreaSum}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextFormat Ref="64" type="NumberFormat" isKey="true">
+                <DecimalDigits>3</DecimalDigits>
+                <DecimalSeparator>,</DecimalSeparator>
+                <GroupSeparator> </GroupSeparator>
+                <NegativePattern>1</NegativePattern>
+                <UseLocalSetting>False</UseLocalSetting>
+              </TextFormat>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </kvo1>
+            <PriceAll1 Ref="65" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>480,0,70,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9</Font>
+              <GrowToHeight>True</GrowToHeight>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>PriceAll1</Name>
+              <Page isRef="4" />
+              <Parent isRef="60" />
+              <Text>{w_Invoice_4.PriceAll}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextFormat Ref="66" type="NumberFormat" isKey="true">
+                <DecimalSeparator>,</DecimalSeparator>
+                <GroupSeparator> </GroupSeparator>
+                <NegativePattern>1</NegativePattern>
+              </TextFormat>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </PriceAll1>
+            <PriceOfUnit1 Ref="67" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>410,0,70,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9</Font>
+              <GrowToHeight>True</GrowToHeight>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>PriceOfUnit1</Name>
+              <Page isRef="4" />
+              <Parent isRef="60" />
+              <Text>{w_Invoice_4.PriceNoNDS_M2}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextFormat Ref="68" type="NumberFormat" isKey="true">
+                <DecimalSeparator>,</DecimalSeparator>
+                <GroupSeparator> </GroupSeparator>
+                <NegativePattern>1</NegativePattern>
+              </TextFormat>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </PriceOfUnit1>
+            <taxrate1 Ref="69" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>550,0,75,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9</Font>
+              <GrowToHeight>True</GrowToHeight>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>taxrate1</Name>
+              <Page isRef="4" />
+              <Parent isRef="60" />
+              <Text>{w_Invoice_4.tax_rate}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </taxrate1>
+            <NDS1 Ref="70" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>625,0,75,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9</Font>
+              <GrowToHeight>True</GrowToHeight>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>NDS1</Name>
+              <Page isRef="4" />
+              <Parent isRef="60" />
+              <Text>{w_Invoice_4.NDS}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextFormat Ref="71" type="NumberFormat" isKey="true">
+                <DecimalSeparator>,</DecimalSeparator>
+                <GroupSeparator> </GroupSeparator>
+                <NegativePattern>1</NegativePattern>
+              </TextFormat>
+              <VertAlignment>Center</VertAlignment>
+            </NDS1>
+            <PriceWithNDS1 Ref="72" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>700,0,70,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9</Font>
+              <GrowToHeight>True</GrowToHeight>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>PriceWithNDS1</Name>
+              <Page isRef="4" />
+              <Parent isRef="60" />
+              <Text>{w_Invoice_4.PriceWithNDS}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextFormat Ref="73" type="NumberFormat" isKey="true">
+                <DecimalSeparator>,</DecimalSeparator>
+                <GroupSeparator> </GroupSeparator>
+                <NegativePattern>1</NegativePattern>
+              </TextFormat>
+              <VertAlignment>Center</VertAlignment>
+            </PriceWithNDS1>
+            <DeliveryNameCell Ref="99" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <CanGrow>True</CanGrow>
+              <ClientRectangle>14,0,256,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9</Font>
+              <GrowToHeight>True</GrowToHeight>
+              <Margins>0,0,0,0</Margins>
+              <Name>DeliveryNameCell</Name>
+              <Page isRef="4" />
+              <Parent isRef="60" />
+              <Text>{w_Invoice_4.Name}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </DeliveryNameCell>
+            <DeliveryUnitCell Ref="100" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <CanGrow>True</CanGrow>
+              <ClientRectangle>270,0,80,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9</Font>
+              <GrowToHeight>True</GrowToHeight>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>DeliveryUnitCell</Name>
+              <Page isRef="4" />
+              <Parent isRef="60" />
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </DeliveryUnitCell>
+            <DeliveryCountCell Ref="101" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <CanGrow>True</CanGrow>
+              <ClientRectangle>350,0,60,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9</Font>
+              <GrowToHeight>True</GrowToHeight>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>DeliveryCountCell</Name>
+              <Page isRef="4" />
+              <Parent isRef="60" />
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </DeliveryCountCell>
+            <DeliveryUnitPriceCell Ref="102" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <CanGrow>True</CanGrow>
+              <ClientRectangle>410,0,70,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9</Font>
+              <GrowToHeight>True</GrowToHeight>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>DeliveryUnitPriceCell</Name>
+              <Page isRef="4" />
+              <Parent isRef="60" />
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </DeliveryUnitPriceCell>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <DataRelationName isNull="true" />
+          <DataSourceName>w_Invoice_4</DataSourceName>
+          <Filters isList="true" count="0" />
+          <Name>Details1</Name>
+          <Page isRef="4" />
+          <Parent isRef="4" />
+          <Sort isList="true" count="4">
+            <value>ASC</value>
+            <value>ProductType</value>
+            <value>ASC</value>
+            <value>Num</value>
+          </Sort>
+        </Details1>
+        <GroupFooter1 Ref="74" type="GroupFooterBand" isKey="true">
+          <Brush>White</Brush>
+          <ClientRectangle>0,839.09,777,30</ClientRectangle>
+          <Components isList="true" count="8">
+            <Text32 Ref="75" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>14,0,256,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9,Bold</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text32</Name>
+              <Page isRef="4" />
+              <Parent isRef="74" />
+              <Text>Всего к оплате :</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+              <VertAlignment>Center</VertAlignment>
+            </Text32>
+            <SumPriceWithNDS1 Ref="76" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>700,0,70,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>SumPriceWithNDS1</Name>
+              <Page isRef="4" />
+              <Parent isRef="74" />
+              <Text>{Sum(w_Invoice_4.PriceWithNDS)}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextFormat Ref="77" type="NumberFormat" isKey="true">
+                <DecimalSeparator>,</DecimalSeparator>
+                <GroupSeparator> </GroupSeparator>
+                <NegativePattern>1</NegativePattern>
+              </TextFormat>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </SumPriceWithNDS1>
+            <SumNDSR1 Ref="78" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>625,0,75,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>SumNDSR1</Name>
+              <Page isRef="4" />
+              <Parent isRef="74" />
+              <Text>{Sum(w_Invoice_4.NDS)}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextFormat Ref="79" type="NumberFormat" isKey="true">
+                <DecimalSeparator>,</DecimalSeparator>
+                <GroupSeparator> </GroupSeparator>
+                <NegativePattern>1</NegativePattern>
+              </TextFormat>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </SumNDSR1>
+            <SumPriceAllR1 Ref="80" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>480,0,70,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>SumPriceAllR1</Name>
+              <Page isRef="4" />
+              <Parent isRef="74" />
+              <Text>{Sum(w_Invoice_4.PriceAll)}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextFormat Ref="81" type="NumberFormat" isKey="true">
+                <DecimalSeparator>,</DecimalSeparator>
+                <GroupSeparator> </GroupSeparator>
+                <NegativePattern>1</NegativePattern>
+              </TextFormat>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </SumPriceAllR1>
+            <Text12 Ref="82" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>550,0,75,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9</Font>
+              <Guid>efafb7c053fb442286842dafa68245d1</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text12</Name>
+              <Page isRef="4" />
+              <Parent isRef="74" />
+              <TextBrush>Black</TextBrush>
+              <TextFormat Ref="83" type="NumberFormat" isKey="true">
+                <DecimalSeparator>,</DecimalSeparator>
+                <GroupSeparator> </GroupSeparator>
+                <NegativePattern>1</NegativePattern>
+              </TextFormat>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text12>
+            <Text14 Ref="84" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>270,0,80,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9</Font>
+              <Guid>52e3ee64ea634c1880a2b020edfca54e</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text14</Name>
+              <Page isRef="4" />
+              <Parent isRef="74" />
+              <TextBrush>Black</TextBrush>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text14>
+            <Text15 Ref="85" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>350,0,60,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9</Font>
+              <Guid>7cbe2d37cbc844e8b9aacbb8cfede662</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text15</Name>
+              <Page isRef="4" />
+              <Parent isRef="74" />
+              <TextBrush>Black</TextBrush>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text15>
+            <Text16 Ref="86" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>410,0,70,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9</Font>
+              <Guid>5fc7f3f04dcd4edd9f57adadaa58cc53</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text16</Name>
+              <Page isRef="4" />
+              <Parent isRef="74" />
+              <TextBrush>Black</TextBrush>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text16>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <Name>GroupFooter1</Name>
+          <Page isRef="4" />
+          <Parent isRef="4" />
+        </GroupFooter1>
+        <ChildBand1 Ref="87" type="ChildBand" isKey="true">
+          <Brush>White</Brush>
+          <CanBreak>True</CanBreak>
+          <ClientRectangle>0,909.09,777,120</ClientRectangle>
+          <Components isList="true" count="6">
+            <Text33 Ref="88" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>24.79,2.29,150.21,14.17</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9,Bold</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text33</Name>
+              <Page isRef="4" />
+              <Parent isRef="87" />
+              <Text>ВСЕГО К ОПЛАТЕ :</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text33>
+            <StrSumSumWithNDS1 Ref="89" type="Text" isKey="true">
+              <BeforePrintEvent>double NUM = w_Invoice_4.PriceTask; //поле или переменная которую будем делать строкой
+string  STR,
+	COP,
+	RUB,
+	STRRUB  = "",
+		UNITRUB = "";
+
+if ( NUM.ToString().Length &gt; 0 )
+{ 
+	//--------------------------КОПЕЙКИ-----------------------------------------------------
+	if ( NUM.ToString().IndexOf(",") &gt;= 0 )
+	{
+		COP = NUM.ToString().Substring(NUM.ToString().IndexOf(",") + 1);
+		if ( COP.Substring(0, 1) != "1" &amp;&amp; COP.Length != 1 )
+		{
+			switch ( COP.Substring(1,1) )
+			{
+				case "1":
+					COP = COP.Substring(0,2) + " копейка";
+					break;
+				case "2":case "3":case "4":
+					COP = COP.Substring(0,2) + " копейки";
+					break;
+				default:
+					COP = COP.Substring(0,2) + " копеек";
+					break;
+			}
+		}
+		else
+			if (COP.Length == 1)
+			COP = COP.Substring(0,1) + "0 копеек";
+		else
+			COP = COP.Substring(0,2) + " копеек";
+			
+		RUB = NUM.ToString().Substring(0, NUM.ToString().IndexOf(","));
+	}
+	else
+	{
+		COP = "00 копеек";
+		RUB = NUM.ToString();
+	}
+	//--------------------------РУБЛИ-----------------------------------------------------	
+	if ( RUB != "0" )
+	{
+
+		string	UNITNAME	 = "",
+		UNITNAME_1   = "",
+		UNITNAME_234 = "";
+		int nSIGN;
+		int x = (RUB.Length - 1)/3; 
+		
+		switch ( RUB.Substring(RUB.Length - 1, 1) )
+		{
+			case "0":case "5":case "6":case "7":case "8":case "9":
+				UNITRUB = "рублей ";
+				break;
+			case "1":
+				UNITRUB = "рубль ";
+				break;
+			case "2":case "3":case "4":
+				UNITRUB = "рубля ";
+				break;
+		}	
+		
+		for ( int i = 0; i &lt;= x; i++ )
+		{
+			switch ( i )
+			{
+				case 0:
+					UNITNAME 	 = "";
+					UNITNAME_1   = "";
+					UNITNAME_234 = "";
+					break;
+				case 1:
+					UNITNAME     = "тысяч ";
+					UNITNAME_1   = "тысяча ";
+					UNITNAME_234 = "тысячи ";
+					break;
+				case 2:
+					UNITNAME     = "миллионов ";
+					UNITNAME_1   = "миллион ";
+					UNITNAME_234 = "миллиона ";
+					break;
+				case 3:
+					UNITNAME 	 = "миллиардов ";
+					UNITNAME_1   = "миллиард ";
+					UNITNAME_234 = "миллиарда ";
+					break;
+				case 4:
+					UNITNAME 	 = "триллионов ";
+					UNITNAME_1   = "триллион ";
+					UNITNAME_234 = "триллиона ";
+					break;
+			}
+
+			string 	UNIT    	 = "",
+			TEN	    	 = "",
+			HUNDRED      = "";
+			
+			for ( nSIGN = 1; nSIGN &lt;= (RUB.Length - i*3); nSIGN++ )
+			{
+				switch ( nSIGN )
+				{
+					case 1:
+						if ( (RUB.Length - x*3) &gt; 1 &amp;&amp; RUB.Substring(RUB.Length - nSIGN - 1 - i*3,1) == "1")
+							break;
+						switch ( RUB.Substring(RUB.Length - nSIGN - i*3, 1) )
+						{
+							case "0":
+								UNIT = ((i == x ? UNITNAME : "") );
+								break;
+							case "1":
+								if(i == 1)
+									UNIT = "одна "  + UNITNAME_1;
+								else
+									UNIT = "один "  + UNITNAME_1;
+								break;
+							case "2":
+								if(i == 1)
+									UNIT = "две "   + UNITNAME_234;
+								else
+									UNIT = "два " 	+ UNITNAME_234;
+								break;
+							case "3":
+								UNIT = "три "    	+ UNITNAME_234;
+								break;
+							case "4":
+								UNIT = "четыре " 	+ UNITNAME_234;
+								break;
+							case "5":
+								UNIT = "пять "   	+ UNITNAME;
+								break;
+							case "6":
+								UNIT = "шесть "  	+ UNITNAME;
+								break;
+							case "7":
+								UNIT = "семь "   	+ UNITNAME;
+								break;
+							case "8":
+								UNIT = "восемь " 	+ UNITNAME;
+								break;
+							case "9":
+								UNIT = "девять " 	+ UNITNAME;
+								break;
+							default:
+								UNIT = "";
+								break;
+						}
+						break;
+					case 2:
+						switch ( RUB.Substring(RUB.Length - nSIGN - i*3, 2) )
+						{
+							case "10":
+								TEN = "десять "       + UNITNAME;UNIT = "";
+								break;
+							case "11":
+								TEN = "одинадцать "   + UNITNAME;UNIT = "";
+								break;
+							case "12":
+								TEN = "двенадцать "   + UNITNAME;UNIT = "";
+								break;
+							case "13":
+								TEN = "тринадцать "   + UNITNAME;UNIT = "";
+								break;
+							case "14":
+								TEN = "четырнадцать " + UNITNAME;UNIT = "";
+								break;
+							case "15":
+								TEN = "пятнадцать "   + UNITNAME;UNIT = "";
+								break;
+							case "16":
+								TEN = "шестнадцать "  + UNITNAME;UNIT = "";
+								break;
+							case "17":
+								TEN = "семнадцать "   + UNITNAME;UNIT = "";
+								break;
+							case "18":
+								TEN = "восемнадцать " + UNITNAME;UNIT = "";
+								break;
+							case "19":
+								TEN = "девятнадцать " + UNITNAME;UNIT = "";
+								break;
+							default:
+								TEN = "";
+								break;
+						}
+						switch ( RUB.Substring(RUB.Length - nSIGN - i*3, 1) )
+						{
+							case "0":
+								TEN = ((i == x ? UNITNAME : "") );
+								break;
+							case "1":
+								break;	
+							case "2":
+								TEN = "двадцать ";
+								break;
+							case "3":
+								TEN = "тридцать ";
+								break;
+							case "4":
+								TEN = "сорок ";
+								break;
+							case "5":
+								TEN = "пятьдесят ";
+								break;
+							case "6":
+								TEN = "шестьдесят ";
+								break;
+							case "7":
+								TEN = "семьдесят ";
+								break;
+							case "8":
+								TEN = "восемдесят ";
+								break;
+							case "9":
+								TEN = "девяносто ";
+								break;
+						}
+						break;
+					case 3:
+						switch ( RUB.Substring(RUB.Length - nSIGN - i*3, 1) )
+						{
+							case "1":
+								HUNDRED = "сто ";
+								break;
+							case "2":
+								HUNDRED = "двести ";
+								break;
+							case "3":
+								HUNDRED = "триста ";
+								break;
+							case "4":
+								HUNDRED = "четыреста ";
+								break;
+							case "5":
+								HUNDRED = "пятьсот ";
+								break;
+							case "6":
+								HUNDRED = "шестьсот ";
+								break;
+							case "7":
+								HUNDRED = "семьсот ";
+								break;
+							case "8":
+								HUNDRED = "восемсот ";
+								break;
+							case "9":
+								HUNDRED = "девятьсот ";
+								break;
+							default:
+								HUNDRED = "";
+								break;
+						}
+						break;
+				}
+			}
+			STRRUB = HUNDRED + TEN + UNIT + STRRUB;
+		}
+	}
+	else
+		STRRUB = "Ноль рублей ";
+	
+	STR = STRRUB + UNITRUB + COP;
+	StrSumPriceWithNDS = STR.Substring(0, 1).ToUpper() + STR.Remove(0, 1); //Передаем строку в переменную для вывода в отчете
+}</BeforePrintEvent>
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>275,3.68,495.83,40.14</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9,Bold</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>StrSumSumWithNDS1</Name>
+              <Page isRef="4" />
+              <Parent isRef="87" />
+              <Text>{StrSumPriceWithNDS}</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+            </StrSumSumWithNDS1>
+            <Text35 Ref="90" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>24.79,33.12,560,14.17</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9,Bold</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text35</Name>
+              <Page isRef="4" />
+              <Parent isRef="87" />
+              <Text>Оплата счёта означает согласие "Покупателя" с его условиями.</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text35>
+            <Text36 Ref="91" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>24.79,59.1,130,14.17</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9,Bold</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text36</Name>
+              <Page isRef="4" />
+              <Parent isRef="87" />
+              <Text>ПОСТАВЩИК</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text36>
+            <Text37 Ref="92" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>24.79,81.53,560,14.17</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9,Bold</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text37</Name>
+              <Page isRef="4" />
+              <Parent isRef="87" />
+              <Text>Генеральный Директор                      {w_Invoice_4.SellerChiefName}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text37>
+            <Text38 Ref="93" type="Text" isKey="true">
+              <Brush>[0:255:255:255]</Brush>
+              <ClientRectangle>24.79,103.96,560,14.17</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Times New Roman,9,Bold</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text38</Name>
+              <Page isRef="4" />
+              <Parent isRef="87" />
+              <Text>Гл. бухгалтер                                        {w_Invoice_4.SellerAccountantName}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+            </Text38>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <Name>ChildBand1</Name>
+          <Page isRef="4" />
+          <Parent isRef="4" />
+        </ChildBand1>
+        <ReportFooter1 Ref="94" type="ReportSummaryBand" isKey="true">
+          <Brush>HatchBrush,BackwardDiagonal,DarkGray,White</Brush>
+          <ClientRectangle>0,1069.09,777,2.08</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Conditions isList="true" count="0" />
+          <Enabled>False</Enabled>
+          <Name>ReportFooter1</Name>
+          <Page isRef="4" />
+          <Parent isRef="4" />
+        </ReportFooter1>
+        <RectanglePrimitive1 Ref="95" type="RectanglePrimitive" isKey="true">
+          <ClientRectangle>14.23,210,756.46,174.31</ClientRectangle>
+          <Color>Black</Color>
+          <Guid>10114e45f598483da3a3318ee0282a4e</Guid>
+          <Name>RectanglePrimitive1</Name>
+          <Page isRef="4" />
+          <Parent isRef="4" />
+        </RectanglePrimitive1>
+        <RectanglePrimitive2 Ref="96" type="RectanglePrimitive" isKey="true">
+          <ClientRectangle>14.23,420,756.46,184.31</ClientRectangle>
+          <Color>Black</Color>
+          <Guid>1436d4cdd6174e29bfae720e3efcea90</Guid>
+          <Name>RectanglePrimitive2</Name>
+          <Page isRef="4" />
+          <Parent isRef="4" />
+        </RectanglePrimitive2>
+      </Components>
+      <Conditions isList="true" count="0" />
+      <Guid>f9fce7c5297e47308dfa00a541e148a3</Guid>
+      <LargeHeight>True</LargeHeight>
+      <LargeHeightFactor>2</LargeHeightFactor>
+      <Margins>25,25,25,25</Margins>
+      <Name>Page1</Name>
+      <Report isRef="0" />
+      <TitleBeforeHeader>True</TitleBeforeHeader>
+      <Watermark Ref="97" type="Stimulsoft.Report.Components.StiWatermark" isKey="true">
+        <Font>Arial,100</Font>
+        <TextBrush>[50:0:0:0]</TextBrush>
+      </Watermark>
+    </Page1>
+  </Pages>
+  <PrinterSettings Ref="98" type="Stimulsoft.Report.Print.StiPrinterSettings" isKey="true" />
+  <ReferencedAssemblies isList="true" count="8">
+    <value>System.Dll</value>
+    <value>System.Drawing.Dll</value>
+    <value>System.Windows.Forms.Dll</value>
+    <value>System.Data.Dll</value>
+    <value>System.Xml.Dll</value>
+    <value>Stimulsoft.Controls.Dll</value>
+    <value>Stimulsoft.Base.Dll</value>
+    <value>Stimulsoft.Report.Dll</value>
+  </ReferencedAssemblies>
+  <ReportAlias>Report</ReportAlias>
+  <ReportAuthor isNull="true" />
+  <ReportChanged>10/21/2025 12:42:57 PM</ReportChanged>
+  <ReportCreated>9/9/2024 2:22:50 PM</ReportCreated>
+  <ReportDescription isNull="true" />
+  <ReportFile>D:\Develop\Dev5Old\Design\Bin\Debug\Я работаю\Task_Agreement_IZO.mrt</ReportFile>
+  <ReportGuid>5f1255e3b00b4031a549758b67769c56</ReportGuid>
+  <ReportName>Report</ReportName>
+  <ReportUnit>HundredthsOfInch</ReportUnit>
+  <ReportVersion>2013.1.1600</ReportVersion>
+  <Script>using System;
+using System.Drawing;
+using System.Windows.Forms;
+using System.Data;
+using Stimulsoft.Controls;
+using Stimulsoft.Base.Drawing;
+using Stimulsoft.Report;
+using Stimulsoft.Report.Dialogs;
+using Stimulsoft.Report.Components;
+
+namespace Reports
+{
+    public class Report : Stimulsoft.Report.StiReport
+    {
+        public Report()        {
+            this.InitializeComponent();
+        }
+
+		private string ToText(string x) { return x; }
+		private string ToText(double x) { return x.ToString(); }
+		private string ToText(double x, int y) { return x.ToString("F" + y.ToString()); }
+		private string ToText(DateTime x, string y) { return x.ToString(y); }
+		private string Trim(string st) { return st.Trim(); }
+		private string TrimRight(string st) { return st.TrimEnd(); }
+		private string TrimLeft(string st) { return st.TrimStart(); }
+		private string UpperCase(string st) { return st.ToUpper(); }
+		private string LowerCase(string st) { return st.ToLower(); }
+		private bool IsNull1(object obj) { return obj == null || obj == DBNull.Value; }
+		private DateTime DateValue(object obj) { return (DateTime)Stimulsoft.Base.StiConvert.ChangeType(obj, typeof(DateTime), true); }
+
+        #region StiReport Designer generated code - do not modify
+		#endregion StiReport Designer generated code - do not modify
+    }
+}
+</Script>
+  <ScriptLanguage>CSharp</ScriptLanguage>
+  <Styles isList="true" count="0" />
+</StiSerializer>

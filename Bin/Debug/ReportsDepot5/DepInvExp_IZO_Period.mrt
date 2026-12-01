@@ -5,64 +5,34 @@
     <Databases isList="true" count="1">
       <PrimeSoft Ref="2" type="Stimulsoft.Report.Dictionary.StiOleDbDatabase" isKey="true">
         <Alias>PrimeSoft</Alias>
-        <ConnectionStringEncrypted>4BDB60UIo8h6FX0cZBgll8J6u6FhUXMZaRj52HcE4I/jxGksYkxx3UVEpQR6AfIv/Hiz61cYQ1VDdLWAavTrv406i4lPWUsd82rNjfFx4RfZbnXjYlHZxe1kuYD/AWmL41rhaVBM893sSaHJYlQvRsZo9U5IBaNZ7F3NzE7s</ConnectionStringEncrypted>
+        <ConnectionStringEncrypted>4NbN68UW0+3iR72caAn2m8I634hhA0L1RWfNgGBM4D/0evfPZ3FRmelr5fDuCeAT0XLNYFdKQ/lrXKTU+3jjm8NUd2hPWXntQ2z98XHAJRffxMGjSE4ByMNbTb3DBOAqxVrVAlVd+5lvYdmlTXHnZ8MaZePGa9MJywg=</ConnectionStringEncrypted>
         <Name>PrimeSoft</Name>
       </PrimeSoft>
     </Databases>
     <DataSources isList="true" count="2">
       <w_TaskMaterComing Ref="3" type="Stimulsoft.Report.Dictionary.StiOleDbSource" isKey="true">
         <Alias>w_TaskMaterComing</Alias>
-        <Columns isList="true" count="50">
-          <value>forCount,System.Int32</value>
-          <value>ID,System.Int32</value>
+        <Columns isList="true" count="20">
           <value>DocDate,System.DateTime</value>
           <value>idDepDocType,System.Int32</value>
           <value>NumInvoice,System.String</value>
-          <value>DateInvoice,System.DateTime</value>
-          <value>NumWayBill,System.String</value>
-          <value>DateWayBill,System.DateTime</value>
           <value>Commentary,System.String</value>
-          <value>is1,System.Boolean</value>
-          <value>is2,System.Boolean</value>
-          <value>is3,System.Boolean</value>
           <value>bNumInvoiceSet,System.Int32</value>
           <value>TaskAccountNum,System.String</value>
-          <value>idDepName_Debet,System.Int32</value>
-          <value>idDepName_Credit,System.Int32</value>
-          <value>Name,System.String</value>
           <value>DepNameDebet,System.String</value>
-          <value>DepNameCredit,System.String</value>
-          <value>DepNameCommon_Debet,System.String</value>
-          <value>DepNameCommon_Credit,System.String</value>
-          <value>DepName,System.String</value>
           <value>idClient,System.Int32</value>
-          <value>ClientName,System.String</value>
-          <value>SellerName,System.String</value>
           <value>SellerNameLong,System.String</value>
-          <value>FolderName,System.String</value>
           <value>MaterName,System.String</value>
           <value>MaterArt,System.String</value>
-          <value>Art,System.String</value>
           <value>UnitName,System.String</value>
-          <value>idDepTransMater,System.Int32</value>
-          <value>idMaterial,System.Int32</value>
           <value>dCount,System.Decimal</value>
           <value>PriceUnit,System.Decimal</value>
           <value>PriceSum,System.Decimal</value>
-          <value>NDSUnit,System.Decimal</value>
-          <value>NDSSum,System.Decimal</value>
-          <value>PriceNDSUnit,System.Decimal</value>
-          <value>PriceNDSSum,System.Decimal</value>
           <value>Price_Sum,System.Decimal</value>
-          <value>Price_NDSSum,System.Decimal</value>
-          <value>Price_NDS,System.Decimal</value>
           <value>GPCount,System.Int32</value>
           <value>GPArea,System.Decimal</value>
-          <value>SDName,System.String</value>
-          <value>ManagerName,System.String</value>
-          <value>TaskClientName,System.String</value>
-          <value>NumCalcFact,System.String</value>
           <value>ClientNameResult,System.String</value>
+          <value>nTypeDepot,System.Int32</value>
         </Columns>
         <CommandTimeout>30</CommandTimeout>
         <ConnectOnStart>False</ConnectOnStart>
@@ -71,9 +41,23 @@
         <NameInSource>PrimeSoft</NameInSource>
         <Parameters isList="true" count="0" />
         <SqlCommand>set dateformat dmy
-select * from w_TaskMaterComing where DocDate &gt;= {sDateBeg} and DocDate &lt;= {sDateEnd} and idDepDocType = 2 and
-	({idClient} = 0  or ({idClient} &lt;&gt; 0 and idClient = {idClient}))
-order by MaterName</SqlCommand>
+
+select *
+	from w_TaskMaterComing_IZO
+	where
+	DocDate &gt;= {sDateBeg} and
+	DocDate &lt;= {sDateEnd} and
+	idDepDocType = 2 and
+	(
+	lower(ltrim(isnull(TaskAccountNum, ''))) like 'с%' or -- кириллическая
+	lower(ltrim(isnull(TaskAccountNum, ''))) like 'c%'    -- латинская
+	) and
+	(
+	{idClient} = 0 or
+	({idClient} &lt;&gt; 0 and idClient = {idClient})
+	)
+	order by
+	MaterName</SqlCommand>
       </w_TaskMaterComing>
       <Client Ref="4" type="Stimulsoft.Report.Dictionary.StiOleDbSource" isKey="true">
         <Alias>Client</Alias>
@@ -403,7 +387,7 @@ order by nOrder, Name</SqlCommand>
               <Type>Expression</Type>
             </Text27>
           </Components>
-          <Condition>{w_TaskMaterComing.ID}</Condition>
+          <Condition>{w_TaskMaterComing.NumInvoice}</Condition>
           <Conditions isList="true" count="0" />
           <Name>GroupHeaderBand1</Name>
           <Page isRef="5" />
@@ -703,8 +687,8 @@ order by nOrder, Name</SqlCommand>
           <DataRelationName isNull="true" />
           <DataSourceName>w_TaskMaterComing</DataSourceName>
           <Filters isList="true" count="2">
-            <value>is1,EqualTo,_x0031_,,Numeric</value>
             <value>bNumInvoiceSet,EqualTo,_x0031_,,Numeric</value>
+            <value>nTypeDepot,EqualTo,_x0030_,,String</value>
           </Filters>
           <Name>Data1</Name>
           <Page isRef="5" />
@@ -1182,6 +1166,21 @@ if ( NUM.ToString().Length &gt; 0 )
           <ClickEvent>sDateBeg = "'" + DateTimePickerControl1.Value.ToString("dd.MM.yyyy") + "'";
 sDateEnd = "'" + DateTimePickerControl2.Value.ToString("dd.MM.yyyy") + "'";
 
+try
+{
+  using (RegistryKey key = Registry.CurrentUser.CreateSubKey(@"Software\PrimeSoft\IzoGlass\Reports"))
+  {
+    if (key != null)
+    {
+      key.SetValue("DepInvExpIZO_DateBeg", DateTimePickerControl1.Value.ToString("yyyy-MM-dd"));
+      key.SetValue("DepInvExpIZO_DateEnd", DateTimePickerControl2.Value.ToString("yyyy-MM-dd"));
+    }
+  }
+}
+catch
+{
+}
+
 //if (cbDepot.SelectedIndex &gt; 0)
 	idClient = (int)cbClient.SelectedKey;
 
@@ -1259,6 +1258,34 @@ w_TaskMaterComing.Connect();
       </Components>
       <Font>Microsoft Sans Serif,8</Font>
       <Guid>29ae027b64f0473d8942537ce2e9ac03</Guid>
+      <LoadFormEvent>DateTimePickerControl1.Value = DateTime.Now;
+DateTimePickerControl2.Value = DateTime.Now;
+
+try
+{
+  using (RegistryKey key = Registry.CurrentUser.OpenSubKey(@"Software\PrimeSoft\IzoGlass\Reports"))
+  {
+    if (key != null)
+    {
+      DateTime savedDate;
+      object dateBeg = key.GetValue("DepInvExpIZO_DateBeg");
+      object dateEnd = key.GetValue("DepInvExpIZO_DateEnd");
+
+      if (dateBeg != null &amp;&amp; DateTime.TryParseExact(dateBeg.ToString(), "yyyy-MM-dd",
+          System.Globalization.CultureInfo.InvariantCulture,
+          System.Globalization.DateTimeStyles.None, out savedDate))
+        DateTimePickerControl1.Value = savedDate;
+
+      if (dateEnd != null &amp;&amp; DateTime.TryParseExact(dateEnd.ToString(), "yyyy-MM-dd",
+          System.Globalization.CultureInfo.InvariantCulture,
+          System.Globalization.DateTimeStyles.None, out savedDate))
+        DateTimePickerControl2.Value = savedDate;
+    }
+  }
+}
+catch
+{
+}</LoadFormEvent>
       <Location>0, 0</Location>
       <Name>Выберите клиента и период</Name>
       <Report isRef="0" />
@@ -1278,10 +1305,10 @@ w_TaskMaterComing.Connect();
     <value>Stimulsoft.Report.Dll</value>
   </ReferencedAssemblies>
   <ReportAlias>Report</ReportAlias>
-  <ReportChanged>6/11/2026 2:26:11 PM</ReportChanged>
+  <ReportChanged>9/4/2026 12:56:05 PM</ReportChanged>
   <ReportCreated>5/16/2013 11:49:17 PM</ReportCreated>
-  <ReportFile>F:\DEVELOP\Dev5\Bin\Debug\ReportsDepot5\DepInvExp_IZO_Period.mrt</ReportFile>
-  <ReportGuid>804a20e1238f453790165855181eb9c4</ReportGuid>
+  <ReportFile>D:\App\Dev5_1\Plugin\Glass_Plugin\Reports\ReportsDepot5\DepInvExp_IZO_Period.mrt</ReportFile>
+  <ReportGuid>d620daec2d78425ea9f26247c6b4938f</ReportGuid>
   <ReportName>Report</ReportName>
   <ReportUnit>Centimeters</ReportUnit>
   <ReportVersion>2013.1.1600</ReportVersion>
@@ -1294,6 +1321,7 @@ using Stimulsoft.Base.Drawing;
 using Stimulsoft.Report;
 using Stimulsoft.Report.Dialogs;
 using Stimulsoft.Report.Components;
+using Microsoft.Win32;
 
 namespace Reports
 {

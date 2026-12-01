@@ -1,0 +1,525 @@
+{
+  "ReportVersion": "2024.1.2.0",
+  "ReportGuid": "d1ec7c07c9ff4419a7289a1f8a836588",
+  "ReportName": "Report",
+  "ReportAlias": "Report",
+  "ReportCreated": "/Date(1727093575000+0300)/",
+  "ReportChanged": "/Date(1792755988377+0300)/",
+  "EngineVersion": "EngineV2",
+  "ReportUnit": "Millimeters",
+  "Script": "using System;\r\nusing System.Drawing;\r\nusing System.Windows.Forms;\r\nusing System.Data;\r\nusing Stimulsoft.Controls;\r\nusing Stimulsoft.Base.Drawing;\r\nusing Stimulsoft.Report;\r\nusing Stimulsoft.Report.Dialogs;\r\nusing Stimulsoft.Report.Components;\r\n\r\nnamespace Reports\r\n{\r\n    public class Report : Stimulsoft.Report.StiReport\r\n    {\r\n        public Report()        {\r\n            this.InitializeComponent();\r\n        }\r\n\r\n\t\tprivate string ToText(string x) { return x; }\r\n\t\tprivate string ToText(double x) { return x.ToString(); }\r\n\t\tprivate string ToText(double x, int y) { return x.ToString(\"F\" + y.ToString()); }\r\n\t\tprivate string ToText(DateTime x, string y) { return x.ToString(y); }\r\n\t\tprivate string Trim(string st) { return st.Trim(); }\r\n\t\tprivate string TrimRight(string st) { return st.TrimEnd(); }\r\n\t\tprivate string TrimLeft(string st) { return st.TrimStart(); }\r\n\t\tprivate string UpperCase(string st) { return st.ToUpper(); }\r\n\t\tprivate string LowerCase(string st) { return st.ToLower(); }\r\n\t\tprivate bool IsNull1(object obj) { return obj == null || obj == DBNull.Value; }\r\n\t\tprivate DateTime DateValue(object obj) { return (DateTime)Stimulsoft.Base.StiConvert.ChangeType(obj, typeof(DateTime), true); }\r\n\r\n        #region StiReport Designer generated code - do not modify\r\n\t\t#endregion StiReport Designer generated code - do not modify\r\n    }\r\n}\r\n",
+  "MetaTags": {
+    "0": {
+      "Name": "InternalVersion",
+      "Tag": "2017.1.11.0"
+    }
+  },
+  "ReferencedAssemblies": {
+    "0": "System.Dll",
+    "1": "System.Drawing.Dll",
+    "2": "System.Windows.Forms.Dll",
+    "3": "System.Data.Dll",
+    "4": "System.Xml.Dll",
+    "5": "Stimulsoft.Controls.Dll",
+    "6": "Stimulsoft.Base.Dll",
+    "7": "Stimulsoft.Report.Dll"
+  },
+  "Dictionary": {
+    "DataSources": {
+      "0": {
+        "Ident": "StiOleDbSource",
+        "Name": "w_GPEtiketRam",
+        "Alias": "w_GPEtiketRam",
+        "Key": "fd17d0b839f14ce3aabb9c4ecdb85f14",
+        "Columns": {
+          "0": {
+            "Name": "ID",
+            "Index": -1,
+            "NameInSource": "ID",
+            "Alias": "ID",
+            "Type": "System.Int32"
+          },
+          "1": {
+            "Name": "Width",
+            "Index": -1,
+            "NameInSource": "Width",
+            "Alias": "Width",
+            "Type": "System.Double"
+          },
+          "2": {
+            "Name": "Height",
+            "Index": -1,
+            "NameInSource": "Height",
+            "Alias": "Height",
+            "Type": "System.Double"
+          },
+          "3": {
+            "Name": "idProduct_Glass",
+            "Index": -1,
+            "NameInSource": "idProduct_Glass",
+            "Alias": "idProduct_Glass",
+            "Type": "System.Int32"
+          },
+          "4": {
+            "Name": "idCutting_Source",
+            "Index": -1,
+            "NameInSource": "idCutting_Source",
+            "Alias": "idCutting_Source",
+            "Type": "System.Int32"
+          },
+          "5": {
+            "Name": "idCutting_Used",
+            "Index": -1,
+            "NameInSource": "idCutting_Used",
+            "Alias": "idCutting_Used",
+            "Type": "System.Int32"
+          },
+          "6": {
+            "Name": "GUID",
+            "Index": -1,
+            "NameInSource": "GUID",
+            "Alias": "GUID",
+            "Type": "System.Guid"
+          },
+          "7": {
+            "Name": "idSawTaskMain_Source",
+            "Index": -1,
+            "NameInSource": "idSawTaskMain_Source",
+            "Alias": "idSawTaskMain_Source",
+            "Type": "System.Int32"
+          },
+          "8": {
+            "Name": "idSawTaskMain_Used",
+            "Index": -1,
+            "NameInSource": "idSawTaskMain_Used",
+            "Alias": "idSawTaskMain_Used",
+            "Type": "System.Int32"
+          },
+          "9": {
+            "Name": "nCount",
+            "Index": -1,
+            "NameInSource": "nCount",
+            "Alias": "nCount",
+            "Type": "System.Int32"
+          },
+          "10": {
+            "Name": "idDepotSubDivision",
+            "Index": -1,
+            "NameInSource": "idDepotSubDivision",
+            "Alias": "idDepotSubDivision",
+            "Type": "System.Int32"
+          },
+          "11": {
+            "Name": "Commentary",
+            "Index": -1,
+            "NameInSource": "Commentary",
+            "Alias": "Commentary",
+            "Type": "System.String"
+          },
+          "12": {
+            "Name": "idSawTaskMain_For",
+            "Index": -1,
+            "NameInSource": "idSawTaskMain_For",
+            "Alias": "idSawTaskMain_For",
+            "Type": "System.Int32"
+          },
+          "13": {
+            "Name": "idPyramidWasteProduct",
+            "Index": -1,
+            "NameInSource": "idPyramidWasteProduct",
+            "Alias": "idPyramidWasteProduct",
+            "Type": "System.Int32"
+          },
+          "14": {
+            "Name": "idDecor",
+            "Index": -1,
+            "NameInSource": "idDecor",
+            "Alias": "idDecor",
+            "Type": "System.Int32"
+          },
+          "15": {
+            "Name": "nSemitone",
+            "Index": -1,
+            "NameInSource": "nSemitone",
+            "Alias": "nSemitone",
+            "Type": "System.Int32"
+          },
+          "16": {
+            "Name": "idDepTransMater_Credit",
+            "Index": -1,
+            "NameInSource": "idDepTransMater_Credit",
+            "Alias": "idDepTransMater_Credit",
+            "Type": "System.Int32"
+          },
+          "17": {
+            "Name": "idDepTransMater_Debet",
+            "Index": -1,
+            "NameInSource": "idDepTransMater_Debet",
+            "Alias": "idDepTransMater_Debet",
+            "Type": "System.Int32"
+          },
+          "18": {
+            "Name": "bUsed_ByScan",
+            "Index": -1,
+            "NameInSource": "bUsed_ByScan",
+            "Alias": "bUsed_ByScan",
+            "Type": "System.Boolean"
+          },
+          "19": {
+            "Name": "bAdd_ByScan",
+            "Index": -1,
+            "NameInSource": "bAdd_ByScan",
+            "Alias": "bAdd_ByScan",
+            "Type": "System.Boolean"
+          },
+          "20": {
+            "Name": "bCrash_ByScan",
+            "Index": -1,
+            "NameInSource": "bCrash_ByScan",
+            "Alias": "bCrash_ByScan",
+            "Type": "System.Boolean"
+          },
+          "21": {
+            "Name": "idBillet",
+            "Index": -1,
+            "NameInSource": "idBillet",
+            "Alias": "idBillet",
+            "Type": "System.Int32"
+          },
+          "22": {
+            "Name": "idBilletRest",
+            "Index": -1,
+            "NameInSource": "idBilletRest",
+            "Alias": "idBilletRest",
+            "Type": "System.Int32"
+          },
+          "23": {
+            "Name": "bInv_ByScan",
+            "Index": -1,
+            "NameInSource": "bInv_ByScan",
+            "Alias": "bInv_ByScan",
+            "Type": "System.Boolean"
+          },
+          "24": {
+            "Name": "bExp_ByInv",
+            "Index": -1,
+            "NameInSource": "bExp_ByInv",
+            "Alias": "bExp_ByInv",
+            "Type": "System.Boolean"
+          },
+          "25": {
+            "Name": "NumSheet",
+            "Index": -1,
+            "NameInSource": "NumSheet",
+            "Alias": "NumSheet",
+            "Type": "System.Int32"
+          },
+          "26": {
+            "Name": "DateCreate",
+            "Index": -1,
+            "NameInSource": "DateCreate",
+            "Alias": "DateCreate",
+            "Type": "System.DateTime"
+          },
+          "27": {
+            "Name": "FactWidth",
+            "Index": -1,
+            "NameInSource": "FactWidth",
+            "Alias": "FactWidth",
+            "Type": "System.Double"
+          },
+          "28": {
+            "Name": "FactHeight",
+            "Index": -1,
+            "NameInSource": "FactHeight",
+            "Alias": "FactHeight",
+            "Type": "System.Double"
+          },
+          "29": {
+            "Name": "idMaterial",
+            "Index": -1,
+            "NameInSource": "idMaterial",
+            "Alias": "idMaterial",
+            "Type": "System.Int32"
+          },
+          "30": {
+            "Name": "BarCode_BilletRest",
+            "Index": -1,
+            "NameInSource": "BarCode_BilletRest",
+            "Alias": "BarCode_BilletRest",
+            "Type": "System.String"
+          },
+          "31": {
+            "Name": "ProductName",
+            "Index": -1,
+            "NameInSource": "ProductName",
+            "Alias": "ProductName",
+            "Type": "System.String"
+          },
+          "32": {
+            "Name": "MaterialName",
+            "Index": -1,
+            "NameInSource": "MaterialName",
+            "Alias": "MaterialName",
+            "Type": "System.String"
+          },
+          "33": {
+            "Name": "DecorName",
+            "Index": -1,
+            "NameInSource": "DecorName",
+            "Alias": "DecorName",
+            "Type": "System.String"
+          },
+          "34": {
+            "Name": "DecorCode",
+            "Index": -1,
+            "NameInSource": "DecorCode",
+            "Alias": "DecorCode",
+            "Type": "System.Int32"
+          },
+          "35": {
+            "Name": "BilletName",
+            "Index": -1,
+            "NameInSource": "BilletName",
+            "Alias": "BilletName",
+            "Type": "System.String"
+          },
+          "36": {
+            "Name": "BilletName_Size",
+            "Index": -1,
+            "NameInSource": "BilletName_Size",
+            "Alias": "BilletName_Size",
+            "Type": "System.String"
+          },
+          "37": {
+            "Name": "Billet_Size",
+            "Index": -1,
+            "NameInSource": "Billet_Size",
+            "Alias": "Billet_Size",
+            "Type": "System.String"
+          },
+          "38": {
+            "Name": "Thickness",
+            "Index": -1,
+            "NameInSource": "Thickness",
+            "Alias": "Thickness",
+            "Type": "System.Double"
+          },
+          "39": {
+            "Name": "STM_Source_Name",
+            "Index": -1,
+            "NameInSource": "STM_Source_Name",
+            "Alias": "STM_Source_Name",
+            "Type": "System.String"
+          }
+        },
+        "NameInSource": "sql2012",
+        "SqlCommand": "select * from v_BilletRestInfo where ID in (15283,15284)"
+      }
+    },
+    "Databases": {
+      "0": {
+        "Ident": "StiOleDbDatabase",
+        "Name": "sql2012",
+        "Alias": "sql2012",
+        "ConnectionStringEncrypted": "4NbN68UW0+3iR72caAn2m8I634hhA0L1RWfNgGBM4D/0evfPZ3FRmelr5fDuCeAT0XLNYFdKQ/lrXKTU+3jjm8NUd2hPWXntQ2z98XHAJRffxMGjSE4ByMNbTb3DBOAqxVrVAlVd+5lvYdmlTXHnZ8MaZePGa9MJywg="
+      }
+    }
+  },
+  "Pages": {
+    "0": {
+      "Ident": "StiPage",
+      "Name": "Page1",
+      "Guid": "fcac2aa2c2424ed697dbf247de61dffd",
+      "Interaction": {
+        "Ident": "StiInteraction"
+      },
+      "Border": ";;2;;;;;solid:Black",
+      "Brush": "solid:",
+      "Components": {
+        "0": {
+          "Ident": "StiGroupHeaderBand",
+          "Name": "GroupHeaderBand1",
+          "ClientRectangle": "0,4,80.3,0",
+          "Interaction": {
+            "Ident": "StiBandInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:"
+        },
+        "1": {
+          "Ident": "StiDataBand",
+          "Name": "DataBand1",
+          "ClientRectangle": "0,12,80.3,118",
+          "Interaction": {
+            "Ident": "StiBandInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "Text6",
+              "ClientRectangle": "26,107,21,10",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:dd.MM.yyyy}\", w_GPEtiketRam.DateCreate)}"
+              },
+              "Font": "Times New Roman;11;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "Text15",
+              "Guid": "b652144ad4af41af9dda6ea06422ad9d",
+              "ClientRectangle": "25,13,53,9",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Деловой отход"
+              },
+              "HorAlignment": "Center",
+              "Font": "Times New Roman;18;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "Text17",
+              "Guid": "f3691f1e1d5a46d0897cef5838c6cc8c",
+              "ClientRectangle": "25,38,53,24",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "X: {w_GPEtiketRam.Height}\r\n\r\nY: {w_GPEtiketRam.Width}"
+              },
+              "HorAlignment": "Center",
+              "Font": "Times New Roman;18;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "3": {
+              "Ident": "StiText",
+              "Name": "Text1",
+              "ClientRectangle": "25,24,53,12",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{w_GPEtiketRam.ProductName}"
+              },
+              "HorAlignment": "Center",
+              "Font": "Times New Roman;18;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "4": {
+              "Ident": "StiText",
+              "Name": "Text3",
+              "ClientRectangle": "25,64,53,28",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Коммент.: {w_GPEtiketRam.Commentary}"
+              },
+              "HorAlignment": "Center",
+              "Font": "Times New Roman;18;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "5": {
+              "Ident": "StiText",
+              "Name": "Text4",
+              "Guid": "2c3a92ab22a5443d8092c7f73168a16d",
+              "ClientRectangle": "51,107,27,11",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Из раскроя: {w_GPEtiketRam.STM_Source_Name}"
+              },
+              "HorAlignment": "Right",
+              "Font": "Times New Roman;11;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            }
+          },
+          "DataSourceName": "w_GPEtiketRam",
+          "Sort": {
+            "0": "ASC",
+            "1": "PiramidNumCell",
+            "2": "ASC",
+            "3": "PosNum"
+          }
+        },
+        "2": {
+          "Ident": "StiGroupFooterBand",
+          "Name": "GroupFooterBand1",
+          "ClientRectangle": "0,138,80.3,0",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:"
+        },
+        "3": {
+          "Ident": "StiEndPointPrimitive",
+          "Name": "EndPointPrimitive2",
+          "ClientRectangle": "165.1,161.36,0,0",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "ReferenceToGuid": "67ae3646f9884d29b865e68d994fc314"
+        }
+      },
+      "TitleBeforeHeader": true,
+      "PageWidth": 93.0,
+      "PageHeight": 143.0,
+      "Watermark": {
+        "TextBrush": "solid:50,0,0,0"
+      },
+      "Margins": {
+        "Left": 6.35,
+        "Right": 6.35,
+        "Top": 6.35,
+        "Bottom": 6.35
+      },
+      "ReportUnit": {
+        "Ident": "StiMillimetersUnit"
+      }
+    }
+  }
+}

@@ -44,7 +44,9 @@
         <NameInSource>SEVEN2005</NameInSource>
         <Parameters isList="true" count="0" />
         <SqlCommand>set dateformat dmy
-exec sp_PaymentClientCardType 2, {sIdClient}, {sDateBeg}, {sDateEnd}, 0, 0, {DateSelect.SelectedKey}
+declare @ReportClientID int = -1;
+if exists (select 1 from Client C where C.ID = {sIdClient} and exists (select 1 from Users CurrentUser where LTrim(RTrim(Lower(CurrentUser.Name))) = LTrim(RTrim(Lower(System_User))) and (IsNull(CurrentUser.bShowAnotherTask, 1) = 1 or C.idUsers_PrimaryManager = CurrentUser.ID))) set @ReportClientID = {sIdClient};
+exec sp_PaymentClientCardType 2, @ReportClientID, {sDateBeg}, {sDateEnd}, 0, 0, {DateSelect.SelectedKey}
 </SqlCommand>
       </sp_PaymentClientCard_1>
       <Client Ref="4" type="Stimulsoft.Report.Dictionary.StiOleDbSource" isKey="true">
@@ -62,7 +64,7 @@ exec sp_PaymentClientCardType 2, {sIdClient}, {sDateBeg}, {sDateEnd}, 0, 0, {Dat
         <SqlCommand>select ID, Name, 1 as nOrder
 	from Client
 	where Len(IsNull(Name, '')) &gt; 0
-	and Name like '%{sName}%'
+	and Name like '%{sName}%' and exists (select 1 from Users CurrentUser where LTrim(RTrim(Lower(CurrentUser.Name))) = LTrim(RTrim(Lower(System_User))) and (IsNull(CurrentUser.bShowAnotherTask, 1) = 1 or Client.idUsers_PrimaryManager = CurrentUser.ID))
 	order by nOrder, Name</SqlCommand>
       </Client>
       <DateType Ref="5" type="Stimulsoft.Report.Dictionary.StiOleDbSource" isKey="true">

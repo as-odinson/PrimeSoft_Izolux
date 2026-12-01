@@ -1,0 +1,780 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<StiSerializer version="1.02" type="Net" application="StiReport">
+  <Dictionary Ref="1" type="Dictionary" isKey="true">
+    <BusinessObjects isList="true" count="0" />
+    <Databases isList="true" count="1">
+      <PrimeSoft Ref="2" type="Stimulsoft.Report.Dictionary.StiOleDbDatabase" isKey="true">
+        <Alias>PrimeSoft</Alias>
+        <ConnectionStringEncrypted>4BDB604IS8jMGKwcZEkll8J6u6FhUXPwaRn52GcE4I/jxGksYkxR3UVEpZx6ATIv3HizCVcYQ1VDdLWAanTrv41ai89PWUud82rNjfFx4RfZbpvjT1HZvO1kuYDvAWlu41rhaVBM84zsSaH0YlQnRsZo9cJIBaNZ7F3NzE7s</ConnectionStringEncrypted>
+        <Name>PrimeSoft</Name>
+      </PrimeSoft>
+    </Databases>
+    <DataSources isList="true" count="5">
+      <v_GlassConfigReport Ref="3" type="Stimulsoft.Report.Dictionary.StiOleDbSource" isKey="true">
+        <Alias>v_GlassConfigReport</Alias>
+        <Columns isList="true" count="12">
+          <value>GPName,System.String</value>
+          <value>ClientName,System.String</value>
+          <value>ManagerName,System.String</value>
+          <value>Date,System.DateTime</value>
+          <value>TotalCount,System.Int32</value>
+          <value>TotalArea,System.Decimal</value>
+          <value>TotalPrice,System.Decimal</value>
+          <value>ManagerID,System.Int32</value>
+          <value>ClientID,System.Int32</value>
+          <value>DepotName,System.String</value>
+          <value>idDepotSubDivision,System.Int32</value>
+          <value>DateComplite,System.DateTime</value>
+        </Columns>
+        <CommandTimeout>30</CommandTimeout>
+        <Dictionary isRef="1" />
+        <Name>v_GlassConfigReport</Name>
+        <NameInSource>PrimeSoft</NameInSource>
+        <Parameters isList="true" count="0" />
+        <SqlCommand>set dateformat dmy
+select * from v_GlassConfigReport where DateComplite &gt;= {sDateBeg} and DateComplite &lt;= {sDateEnd} {sManager} {whereDepotSubDivision} {sClient} and exists (select 1 from Users CurrentUser where LTrim(RTrim(Lower(CurrentUser.Name))) = LTrim(RTrim(Lower(System_User))) and (IsNull(CurrentUser.bShowAnotherTask, 1) = 1 or v_GlassConfigReport.ManagerID = CurrentUser.ID))</SqlCommand>
+      </v_GlassConfigReport>
+      <Manager Ref="4" type="Stimulsoft.Report.Dictionary.StiOleDbSource" isKey="true">
+        <Alias>Manager</Alias>
+        <Columns isList="true" count="3">
+          <value>ID,System.Int32</value>
+          <value>ManagerName,System.String</value>
+          <value>nOrder,System.Int32</value>
+        </Columns>
+        <CommandTimeout>30</CommandTimeout>
+        <Dictionary isRef="1" />
+        <Name>Manager</Name>
+        <NameInSource>PrimeSoft</NameInSource>
+        <Parameters isList="true" count="0" />
+        <SqlCommand>select 0 as ID, 'Все' as ManagerName, 0 as nOrder
+union
+Select ID, ManagerName, 1 as nOrder from Users
+	where ManagerName is not Null
+order by nOrder
+</SqlCommand>
+      </Manager>
+      <Client Ref="5" type="Stimulsoft.Report.Dictionary.StiOleDbSource" isKey="true">
+        <Alias>Client</Alias>
+        <Columns isList="true" count="3">
+          <value>ID,System.Int32</value>
+          <value>Name,System.String</value>
+          <value>nOrder,System.Int32</value>
+        </Columns>
+        <CommandTimeout>30</CommandTimeout>
+        <Dictionary isRef="1" />
+        <Name>Client</Name>
+        <NameInSource>PrimeSoft</NameInSource>
+        <Parameters isList="true" count="0" />
+        <SqlCommand>select 0 as ID, 'Все клиенты' as Name, 0 as nOrder
+union
+select ID, Name, 1 as nOrder from Client
+	where Len(IsNull(Name, '')) &gt; 0 and Name like '{sName}' and exists (select 1 from Users CurrentUser where LTrim(RTrim(Lower(CurrentUser.Name))) = LTrim(RTrim(Lower(System_User))) and (IsNull(CurrentUser.bShowAnotherTask, 1) = 1 or Client.idUsers_PrimaryManager = CurrentUser.ID))
+
+order by nOrder, Name
+
+</SqlCommand>
+      </Client>
+      <ClientFinal Ref="6" type="Stimulsoft.Report.Dictionary.StiOleDbSource" isKey="true">
+        <Alias>ClientFinal</Alias>
+        <Columns isList="true" count="3">
+          <value>ID,System.Int32</value>
+          <value>Name,System.String</value>
+          <value>nOrder,System.Int32</value>
+        </Columns>
+        <CommandTimeout>30</CommandTimeout>
+        <Dictionary isRef="1" />
+        <Name>ClientFinal</Name>
+        <NameInSource>PrimeSoft</NameInSource>
+        <Parameters isList="true" count="0" />
+        <SqlCommand>select ID, Name, 1 as nOrder from Client
+	where Len(IsNull(Name, '')) &gt; 0 and Name like '{sName}' and exists (select 1 from Users CurrentUser where LTrim(RTrim(Lower(CurrentUser.Name))) = LTrim(RTrim(Lower(System_User))) and (IsNull(CurrentUser.bShowAnotherTask, 1) = 1 or Client.idUsers_PrimaryManager = CurrentUser.ID))
+
+	order by nOrder, Name
+</SqlCommand>
+      </ClientFinal>
+      <DepotSubDivision Ref="7" type="Stimulsoft.Report.Dictionary.StiOleDbSource" isKey="true">
+        <Alias>DepotSubDivision</Alias>
+        <Columns isList="true" count="3">
+          <value>ID,System.Int32</value>
+          <value>Name,System.String</value>
+          <value>nOrder,System.Int32</value>
+        </Columns>
+        <CommandTimeout>30</CommandTimeout>
+        <Dictionary isRef="1" />
+        <Name>DepotSubDivision</Name>
+        <NameInSource>PrimeSoft</NameInSource>
+        <Parameters isList="true" count="0" />
+        <SqlCommand>select 0 as ID, 'Все' as Name, 0 as nOrder
+union
+select ID, Name, 1 as nOrder from DepotSubDivision
+	order by nOrder</SqlCommand>
+      </DepotSubDivision>
+    </DataSources>
+    <Relations isList="true" count="0" />
+    <Report isRef="0" />
+    <Variables isList="true" count="7">
+      <value>,sDateBeg,sDateBeg,System.String,_x0027_01-01-2025_x0027_,False,False</value>
+      <value>,sDateEnd,sDateEnd,System.String,_x0027_01-01-2025_x0027_,False,False</value>
+      <value>,sManager,sManager,System.String,,False,False</value>
+      <value>,sName,sName,System.String,,False,False</value>
+      <value>,sClient,sClient,System.String,,False,False</value>
+      <value>,sDepotSubDivision,sDepotSubDivision,System.String,,False,False</value>
+      <value>,whereDepotSubDivision,whereDepotSubDivision,System.String,,False,False</value>
+    </Variables>
+  </Dictionary>
+  <EngineVersion>EngineV2</EngineVersion>
+  <GlobalizationStrings isList="true" count="0" />
+  <MetaTags isList="true" count="0" />
+  <Pages isList="true" count="2">
+    <Page1 Ref="8" type="Page" isKey="true">
+      <Border>None;Black;2;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Components isList="true" count="6">
+        <PageHeaderBand1 Ref="9" type="PageHeaderBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0,0.4,19,1.1</ClientRectangle>
+          <Components isList="true" count="1">
+            <Text1 Ref="10" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0,0,19,1.1</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,14,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text1</Name>
+              <Page isRef="8" />
+              <Parent isRef="9" />
+              <Text>Продажи по конфигурациям с {sDateBeg} по {sDateEnd}
+Менеджер: {cbUser.SelectedItem}; Подразделение: {cbDepotSubDivision.SelectedItem}; Клиент: {IIF(ClientFinal.ID == 0, "Все", ClientFinal.Name)}.</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text1>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <Name>PageHeaderBand1</Name>
+          <Page isRef="8" />
+          <Parent isRef="8" />
+        </PageHeaderBand1>
+        <GroupHeaderBand1 Ref="11" type="GroupHeaderBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0,2.3,19,0.8</ClientRectangle>
+          <Components isList="true" count="4">
+            <Text2 Ref="12" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0,0.3,8,0.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text2</Name>
+              <Page isRef="8" />
+              <Parent isRef="11" />
+              <Text>Конфигурация</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text2>
+            <Text3 Ref="13" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>8,0.3,3.5,0.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10,Bold</Font>
+              <Guid>17e4fcb349be4177bb8cd67744b731e9</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text3</Name>
+              <Page isRef="8" />
+              <Parent isRef="11" />
+              <Text>Кол-во, шт
+</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text3>
+            <Text4 Ref="14" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>11.5,0.3,3.5,0.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10,Bold</Font>
+              <Guid>4e69538836654129a571165d85291157</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text4</Name>
+              <Page isRef="8" />
+              <Parent isRef="11" />
+              <Text>Площадь, м2
+</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text4>
+            <Text5 Ref="15" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>15,0.3,4,0.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10,Bold</Font>
+              <Guid>27e5b0b2d4b243d59003b70501d679da</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text5</Name>
+              <Page isRef="8" />
+              <Parent isRef="11" />
+              <Text>Сумма, руб</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text5>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <Name>GroupHeaderBand1</Name>
+          <Page isRef="8" />
+          <Parent isRef="8" />
+        </GroupHeaderBand1>
+        <GroupHeaderBand2 Ref="16" type="GroupHeaderBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0,3.9,19,0</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Condition>{v_GlassConfigReport.GPName}</Condition>
+          <Conditions isList="true" count="0" />
+          <Name>GroupHeaderBand2</Name>
+          <Page isRef="8" />
+          <Parent isRef="8" />
+        </GroupHeaderBand2>
+        <DataBand1 Ref="17" type="DataBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <BusinessObjectGuid isNull="true" />
+          <ClientRectangle>0,4.7,19,0</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Conditions isList="true" count="0" />
+          <DataRelationName isNull="true" />
+          <DataSourceName>v_GlassConfigReport</DataSourceName>
+          <Filters isList="true" count="0" />
+          <Name>DataBand1</Name>
+          <Page isRef="8" />
+          <Parent isRef="8" />
+          <Sort isList="true" count="0" />
+        </DataBand1>
+        <GroupFooterBand2 Ref="18" type="GroupFooterBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0,5.5,19,0.5</ClientRectangle>
+          <Components isList="true" count="4">
+            <Text6 Ref="19" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <CanGrow>True</CanGrow>
+              <ClientRectangle>0,0,8,0.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10</Font>
+              <GrowToHeight>True</GrowToHeight>
+              <Guid>3c84e27bbd26488b83c997ba788d13bf</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text6</Name>
+              <Page isRef="8" />
+              <Parent isRef="18" />
+              <Text>{v_GlassConfigReport.GPName}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text6>
+            <Text7 Ref="20" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <CanGrow>True</CanGrow>
+              <ClientRectangle>8,0,3.5,0.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10</Font>
+              <GrowToHeight>True</GrowToHeight>
+              <Guid>97c9ee3be7ce40bda8143fd983677571</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text7</Name>
+              <Page isRef="8" />
+              <Parent isRef="18" />
+              <Text>{Sum(v_GlassConfigReport.TotalCount)}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text7>
+            <Text8 Ref="21" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <CanGrow>True</CanGrow>
+              <ClientRectangle>11.5,0,3.5,0.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10</Font>
+              <GrowToHeight>True</GrowToHeight>
+              <Guid>c17bf481104548f4be56c39ea7baa98e</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text8</Name>
+              <Page isRef="8" />
+              <Parent isRef="18" />
+              <Text>{Sum(v_GlassConfigReport.TotalArea)}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextFormat Ref="22" type="NumberFormat" isKey="true">
+                <DecimalDigits>3</DecimalDigits>
+                <DecimalSeparator>,</DecimalSeparator>
+                <GroupSeparator> </GroupSeparator>
+                <NegativePattern>1</NegativePattern>
+                <UseLocalSetting>False</UseLocalSetting>
+              </TextFormat>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text8>
+            <Text9 Ref="23" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <CanGrow>True</CanGrow>
+              <ClientRectangle>15,0,4,0.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10</Font>
+              <GrowToHeight>True</GrowToHeight>
+              <Guid>1ff1fe1680154fbd995c0f5cbcb89738</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text9</Name>
+              <Page isRef="8" />
+              <Parent isRef="18" />
+              <Text>{Sum(v_GlassConfigReport.TotalPrice)}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextFormat Ref="24" type="NumberFormat" isKey="true">
+                <DecimalSeparator>,</DecimalSeparator>
+                <GroupSeparator> </GroupSeparator>
+                <NegativePattern>1</NegativePattern>
+              </TextFormat>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text9>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <Name>GroupFooterBand2</Name>
+          <Page isRef="8" />
+          <Parent isRef="8" />
+        </GroupFooterBand2>
+        <GroupFooterBand1 Ref="25" type="GroupFooterBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0,6.8,19,0.7</ClientRectangle>
+          <Components isList="true" count="4">
+            <Text10 Ref="26" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>8,0,3.5,0.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10,Bold</Font>
+              <Guid>0b450445332e4518a11c69b7d85fb845</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text10</Name>
+              <Page isRef="8" />
+              <Parent isRef="25" />
+              <Text>{Sum(v_GlassConfigReport.TotalCount)}</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text10>
+            <Text11 Ref="27" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>11.5,0,3.5,0.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10,Bold</Font>
+              <Guid>fa1025ea0a314a0599a653a88d8d47db</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text11</Name>
+              <Page isRef="8" />
+              <Parent isRef="25" />
+              <Text>{Sum(v_GlassConfigReport.TotalArea)}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextFormat Ref="28" type="NumberFormat" isKey="true">
+                <DecimalDigits>3</DecimalDigits>
+                <DecimalSeparator>,</DecimalSeparator>
+                <GroupSeparator> </GroupSeparator>
+                <NegativePattern>1</NegativePattern>
+                <UseLocalSetting>False</UseLocalSetting>
+              </TextFormat>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text11>
+            <Text12 Ref="29" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>15,0,4,0.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10,Bold</Font>
+              <Guid>bd7e9110c10a4f36a4587d523c6921be</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text12</Name>
+              <Page isRef="8" />
+              <Parent isRef="25" />
+              <Text>{Sum(v_GlassConfigReport.TotalPrice)}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextFormat Ref="30" type="NumberFormat" isKey="true">
+                <DecimalSeparator>,</DecimalSeparator>
+                <GroupSeparator> </GroupSeparator>
+                <NegativePattern>1</NegativePattern>
+              </TextFormat>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text12>
+            <Text13 Ref="31" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0,0,8,0.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,10</Font>
+              <Guid>2efdcc53c871423ca5ecd27ffebb5491</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text13</Name>
+              <Page isRef="8" />
+              <Parent isRef="25" />
+              <Text>Всего:</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text13>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <Name>GroupFooterBand1</Name>
+          <Page isRef="8" />
+          <Parent isRef="8" />
+        </GroupFooterBand1>
+      </Components>
+      <Conditions isList="true" count="0" />
+      <Guid>6a487afd00d14cd7b7fad09aebcc8d95</Guid>
+      <Margins>1,1,1,1</Margins>
+      <Name>Page1</Name>
+      <PageHeight>29.7</PageHeight>
+      <PageWidth>21</PageWidth>
+      <Report isRef="0" />
+      <Watermark Ref="32" type="Stimulsoft.Report.Components.StiWatermark" isKey="true">
+        <Font>Arial,100</Font>
+        <TextBrush>[50:0:0:0]</TextBrush>
+      </Watermark>
+    </Page1>
+    <Form1 Ref="33" type="Stimulsoft.Report.Dialogs.StiForm" isKey="true">
+      <BackColor>Control</BackColor>
+      <Components isList="true" count="14">
+        <DateTimePickerControl1 Ref="34" type="Stimulsoft.Report.Dialogs.StiDateTimePickerControl" isKey="true">
+          <BackColor>Window</BackColor>
+          <ClientRectangle>24,16,104,20</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Format>Short</Format>
+          <Location>24, 16</Location>
+          <MaxDate>12/31/2100 12:00:00 AM</MaxDate>
+          <MinDate>1/1/2000 12:00:00 AM</MinDate>
+          <Name>DateTimePickerControl1</Name>
+          <Page isRef="33" />
+          <Parent isRef="33" />
+          <Size>104, 20</Size>
+          <Value>2/10/2021 12:00:00 AM</Value>
+        </DateTimePickerControl1>
+        <DateTimePickerControl2 Ref="35" type="Stimulsoft.Report.Dialogs.StiDateTimePickerControl" isKey="true">
+          <BackColor>Window</BackColor>
+          <ClientRectangle>160,16,104,20</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Format>Short</Format>
+          <Guid>043048a751214c7a8c73216c8d13ee65</Guid>
+          <Location>160, 16</Location>
+          <MaxDate>12/31/2100 12:00:00 AM</MaxDate>
+          <MinDate>1/1/2000 12:00:00 AM</MinDate>
+          <Name>DateTimePickerControl2</Name>
+          <Page isRef="33" />
+          <Parent isRef="33" />
+          <Size>104, 20</Size>
+          <Value>2/10/2021 12:00:00 AM</Value>
+        </DateTimePickerControl2>
+        <LabelControl2 Ref="36" type="Stimulsoft.Report.Dialogs.StiLabelControl" isKey="true">
+          <BackColor>Control</BackColor>
+          <ClientRectangle>8,16,16,16</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Location>8, 16</Location>
+          <Name>LabelControl2</Name>
+          <Page isRef="33" />
+          <Parent isRef="33" />
+          <Size>16, 16</Size>
+          <Text>С</Text>
+        </LabelControl2>
+        <LabelControl1 Ref="37" type="Stimulsoft.Report.Dialogs.StiLabelControl" isKey="true">
+          <BackColor>Control</BackColor>
+          <ClientRectangle>136,16,24,16</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Guid>28ce3e93a0894d17a7d3ea0339035d43</Guid>
+          <Location>136, 16</Location>
+          <Name>LabelControl1</Name>
+          <Page isRef="33" />
+          <Parent isRef="33" />
+          <Size>24, 16</Size>
+          <Text>По</Text>
+        </LabelControl1>
+        <ButtonControl1 Ref="38" type="Stimulsoft.Report.Dialogs.StiButtonControl" isKey="true">
+          <ClickEvent>sDateBeg = "'" + DateTimePickerControl1.Value.ToString("dd.MM.yyyy") + "'";
+sDateEnd = "'" + DateTimePickerControl2.Value.ToString("dd.MM.yyyy") + "'";
+
+if (cbUser.SelectedIndex &gt; 0)
+	sManager += "and ManagerID = " + cbUser.SelectedKey + "\n";
+
+sDepotSubDivision = "";
+whereDepotSubDivision = "";
+
+if (cbDepotSubDivision.SelectedIndex &gt; 0) {
+	sDepotSubDivision = (string)cbDepotSubDivision.SelectedKey;
+	whereDepotSubDivision = "and DepotName = '" + (string)cbDepotSubDivision.SelectedKey + "'";
+	}
+
+
+Client.Disconnect();
+sName = ClientList.SelectedItem.ToString();
+Client.Connect();
+
+if(sName != "Все клиенты")
+	{
+		ClientFinal.Disconnect();
+		ClientFinal.Connect();
+		sClient = "and ClientID = " + ClientFinal.ID;
+	}
+
+v_GlassConfigReport.ConnectOnStart = true;
+v_GlassConfigReport.Disconnect();
+v_GlassConfigReport.Connect();</ClickEvent>
+          <ClientRectangle>8,400,120,24</ClientRectangle>
+          <Components isList="true" count="0" />
+          <ComponentStyle>Style1</ComponentStyle>
+          <DialogResult>OK</DialogResult>
+          <Font>Microsoft Sans Serif,8,Bold</Font>
+          <ForeColor>Black</ForeColor>
+          <Location>8, 400</Location>
+          <Name>ButtonControl1</Name>
+          <Page isRef="33" />
+          <Parent isRef="33" />
+          <Size>120, 24</Size>
+          <Text>ОК</Text>
+        </ButtonControl1>
+        <ButtonControl2 Ref="39" type="Stimulsoft.Report.Dialogs.StiButtonControl" isKey="true">
+          <Cancel>True</Cancel>
+          <ClientRectangle>136,400,128,24</ClientRectangle>
+          <Components isList="true" count="0" />
+          <ComponentStyle>Style3</ComponentStyle>
+          <Font>Microsoft Sans Serif,8,Bold</Font>
+          <ForeColor>Black</ForeColor>
+          <Guid>dd009faf8ea64c269ba877e55d9a9b64</Guid>
+          <Location>136, 400</Location>
+          <Name>ButtonControl2</Name>
+          <Page isRef="33" />
+          <Parent isRef="33" />
+          <Size>128, 24</Size>
+          <Text>Отмена</Text>
+        </ButtonControl2>
+        <LabelControl3 Ref="40" type="Stimulsoft.Report.Dialogs.StiLabelControl" isKey="true">
+          <BackColor>Control</BackColor>
+          <ClientRectangle>8,48,256,16</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Guid>66d01ec3e2e64cae9701f9c47839e51d</Guid>
+          <Location>8, 48</Location>
+          <Name>LabelControl3</Name>
+          <Page isRef="33" />
+          <Parent isRef="33" />
+          <Size>256, 16</Size>
+          <Text>Менеджер</Text>
+          <TextAlign>MiddleLeft</TextAlign>
+        </LabelControl3>
+        <cbUser Ref="41" type="Stimulsoft.Report.Dialogs.StiLookUpBoxControl" isKey="true">
+          <BackColor>Window</BackColor>
+          <ClientRectangle>8,72,256,20</ClientRectangle>
+          <Components isList="true" count="0" />
+          <DropDownStyle>DropDownList</DropDownStyle>
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Guid>47436b15a6d14d88b832b96c11b4108e</Guid>
+          <Items isList="true" count="0" />
+          <ItemsBinding>Manager.ManagerName</ItemsBinding>
+          <Keys isList="true" count="0" />
+          <KeysBinding>Manager.ID</KeysBinding>
+          <Location>8, 72</Location>
+          <Name>cbUser</Name>
+          <Page isRef="33" />
+          <Parent isRef="33" />
+          <SelectedItemBinding>Manager.ManagerName</SelectedItemBinding>
+          <SelectedKeyBinding>Manager.ID</SelectedKeyBinding>
+          <Size>256, 20</Size>
+          <Text>LookUpBox</Text>
+        </cbUser>
+        <LabelControl6 Ref="42" type="Stimulsoft.Report.Dialogs.StiLabelControl" isKey="true">
+          <BackColor>Control</BackColor>
+          <ClientRectangle>8,144,256,16</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Guid>c8186490d31d4c01bdb842ec3d61d2f7</Guid>
+          <Location>8, 144</Location>
+          <Name>LabelControl6</Name>
+          <Page isRef="33" />
+          <Parent isRef="33" />
+          <Size>256, 16</Size>
+          <Text>Клиент</Text>
+          <TextAlign>MiddleLeft</TextAlign>
+        </LabelControl6>
+        <ButtonControl3 Ref="43" type="Stimulsoft.Report.Dialogs.StiButtonControl" isKey="true">
+          <ClientRectangle>8,192,256,24</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Guid>142c784ae083490f869732947d5cfbe4</Guid>
+          <Location>8, 192</Location>
+          <Name>ButtonControl3</Name>
+          <Page isRef="33" />
+          <Parent isRef="33" />
+          <Size>256, 24</Size>
+          <Text>Обновить</Text>
+        </ButtonControl3>
+        <TextBoxControl1 Ref="44" type="Stimulsoft.Report.Dialogs.StiTextBoxControl" isKey="true">
+          <BackColor>Window</BackColor>
+          <ClientRectangle>8,168,256,20</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Guid>750454ec10124b70a21e4a3988ae6031</Guid>
+          <LeaveEvent>Client.Disconnect();
+sName = "%" + TextBoxControl1.Text + "%";
+Client.Connect();
+
+ClientList.Control.Items.Clear();
+
+while ( !Client.IsEof )
+{
+  ClientList.Control.Items.Add(Client.Name);
+  Client.Next();
+}
+</LeaveEvent>
+          <Location>8, 168</Location>
+          <Name>TextBoxControl1</Name>
+          <Page isRef="33" />
+          <Parent isRef="33" />
+          <Size>256, 20</Size>
+          <Text />
+        </TextBoxControl1>
+        <ClientList Ref="45" type="Stimulsoft.Report.Dialogs.StiListBoxControl" isKey="true">
+          <BackColor>Window</BackColor>
+          <ClientRectangle>8,224,256,168</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <Guid>a04a789d01c040c78b8e7e1b8be74034</Guid>
+          <Items isList="true" count="0" />
+          <ItemsBinding>Client.Name</ItemsBinding>
+          <Location>8, 224</Location>
+          <Name>ClientList</Name>
+          <Page isRef="33" />
+          <Parent isRef="33" />
+          <Size>256, 168</Size>
+        </ClientList>
+        <LabelControl4 Ref="46" type="Stimulsoft.Report.Dialogs.StiLabelControl" isKey="true">
+          <BackColor>Control</BackColor>
+          <ClientRectangle>8,96,256,16</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Guid>dfa77054dac7434ba5aee0a87d6abd29</Guid>
+          <Location>8, 96</Location>
+          <Name>LabelControl4</Name>
+          <Page isRef="33" />
+          <Parent isRef="33" />
+          <Size>256, 16</Size>
+          <Text>Подразделение</Text>
+          <TextAlign>MiddleLeft</TextAlign>
+        </LabelControl4>
+        <cbDepotSubDivision Ref="47" type="Stimulsoft.Report.Dialogs.StiLookUpBoxControl" isKey="true">
+          <BackColor>Window</BackColor>
+          <ClientRectangle>8,120,256,20</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Guid>7a229a1fcfd845d48ed961eab32decb3</Guid>
+          <Items isList="true" count="0" />
+          <ItemsBinding>DepotSubDivision.Name</ItemsBinding>
+          <Keys isList="true" count="0" />
+          <KeysBinding>DepotSubDivision.Name</KeysBinding>
+          <Location>8, 120</Location>
+          <Name>cbDepotSubDivision</Name>
+          <Page isRef="33" />
+          <Parent isRef="33" />
+          <SelectedItemBinding>DepotSubDivision.Name</SelectedItemBinding>
+          <SelectedKeyBinding>DepotSubDivision.Name</SelectedKeyBinding>
+          <Size>256, 20</Size>
+          <Text>LookUpBox</Text>
+        </cbDepotSubDivision>
+      </Components>
+      <Font>Microsoft Sans Serif,8</Font>
+      <Guid>90057f411f624538ab63e34a95d34231</Guid>
+      <Location>0, 0</Location>
+      <Name>Form1</Name>
+      <Report isRef="0" />
+      <Size>280, 456</Size>
+      <Text>Выберите временной интервал</Text>
+    </Form1>
+  </Pages>
+  <PrinterSettings Ref="48" type="Stimulsoft.Report.Print.StiPrinterSettings" isKey="true" />
+  <ReferencedAssemblies isList="true" count="8">
+    <value>System.Dll</value>
+    <value>System.Drawing.Dll</value>
+    <value>System.Windows.Forms.Dll</value>
+    <value>System.Data.Dll</value>
+    <value>System.Xml.Dll</value>
+    <value>Stimulsoft.Controls.Dll</value>
+    <value>Stimulsoft.Base.Dll</value>
+    <value>Stimulsoft.Report.Dll</value>
+  </ReferencedAssemblies>
+  <ReportAlias>Report</ReportAlias>
+  <ReportChanged>4/3/2026 2:03:39 PM</ReportChanged>
+  <ReportCreated>7/17/2025 5:03:30 PM</ReportCreated>
+  <ReportFile>D:\Develop\Dev5Old\Design\Bin\Debug\ReportsGlass\GlassConfigSales_IZO.mrt</ReportFile>
+  <ReportGuid>93c9493403bb4b95977ac68489ee027a</ReportGuid>
+  <ReportName>Report</ReportName>
+  <ReportUnit>Centimeters</ReportUnit>
+  <ReportVersion>2013.1.1600</ReportVersion>
+  <Script>using System;
+using System.Drawing;
+using System.Windows.Forms;
+using System.Data;
+using Stimulsoft.Controls;
+using Stimulsoft.Base.Drawing;
+using Stimulsoft.Report;
+using Stimulsoft.Report.Dialogs;
+using Stimulsoft.Report.Components;
+
+namespace Reports
+{
+    public class Report : Stimulsoft.Report.StiReport
+    {
+        public Report()        {
+            this.InitializeComponent();
+        }
+
+        #region StiReport Designer generated code - do not modify
+		#endregion StiReport Designer generated code - do not modify
+    }
+}
+</Script>
+  <ScriptLanguage>CSharp</ScriptLanguage>
+  <Styles isList="true" count="0" />
+</StiSerializer>

@@ -1,0 +1,858 @@
+{
+  "ReportVersion": "2024.1.2.0",
+  "ReportGuid": "d5a1989b422649e886f03450640828c9",
+  "ReportName": "Report",
+  "ReportAlias": "Report",
+  "ReportCreated": "/Date(1316414648000+0300)/",
+  "ReportChanged": "/Date(1791545528000+0300)/",
+  "EngineVersion": "EngineV2",
+  "NumberOfPass": "DoublePass",
+  "Script": "using System;\r\nusing System.Drawing;\r\nusing System.Windows.Forms;\r\nusing System.Data;\r\nusing Stimulsoft.Controls;\r\nusing Stimulsoft.Base.Drawing;\r\nusing Stimulsoft.Report;\r\nusing Stimulsoft.Report.Dialogs;\r\nusing Stimulsoft.Report.Components;\r\n\r\nnamespace Reports\r\n{\r\n    public class Report : Stimulsoft.Report.StiReport\r\n    {\r\n        public Report()        {\r\n            this.InitializeComponent();\r\n        }\r\n\r\n        #region StiReport Designer generated code - do not modify\r\n\t\t#endregion StiReport Designer generated code - do not modify\r\n    }\r\n}\r\n",
+  "ReferencedAssemblies": {
+    "0": "System.Dll",
+    "1": "System.Drawing.Dll",
+    "2": "System.Windows.Forms.Dll",
+    "3": "System.Data.Dll",
+    "4": "System.Xml.Dll",
+    "5": "Stimulsoft.Controls.Dll",
+    "6": "Stimulsoft.Base.Dll",
+    "7": "Stimulsoft.Report.Dll"
+  },
+  "Dictionary": {
+    "Variables": {
+      "0": {
+        "Value": "'01.01.2010'",
+        "Name": "sDateBeg",
+        "Alias": "sDateBeg",
+        "Type": "System.String"
+      },
+      "1": {
+        "Value": "'01.01.2010'",
+        "Name": "sDateEnd",
+        "Alias": "sDateEnd",
+        "Type": "System.String"
+      },
+      "2": {
+        "Value": "Date",
+        "Name": "sDateType",
+        "Alias": "sDateType",
+        "Type": "System.String"
+      }
+    },
+    "DataSources": {
+      "0": {
+        "Ident": "StiOleDbSource",
+        "Name": "qwe",
+        "Alias": "qwe",
+        "Key": "d81cc8cc9d6d4bf8bb397b4247631fca",
+        "Columns": {
+          "0": {
+            "Name": "Name",
+            "Index": -1,
+            "NameInSource": "Name",
+            "Alias": "Name",
+            "Type": "System.String",
+            "Key": "1a20268a0e974d51836e0d94b76b1652"
+          },
+          "1": {
+            "Name": "NameShort",
+            "Index": -1,
+            "NameInSource": "NameShort",
+            "Alias": "NameShort",
+            "Type": "System.String",
+            "Key": "33d238e5c97341eb8d3667103cb2265e"
+          },
+          "2": {
+            "Name": "DateGiveManufact",
+            "Index": -1,
+            "NameInSource": "DateGiveManufact",
+            "Alias": "DateGiveManufact",
+            "Type": "System.DateTime",
+            "Key": "23e7935f9c8243d0a83d1439bd4805a2"
+          },
+          "3": {
+            "Name": "Area",
+            "Index": -1,
+            "NameInSource": "Area",
+            "Alias": "Area",
+            "Type": "System.Double",
+            "Key": "8b031ff39fc14ccd9f3f2ba89ccc7677"
+          },
+          "4": {
+            "Name": "ID",
+            "Index": -1,
+            "NameInSource": "ID",
+            "Alias": "ID",
+            "Type": "System.Int32",
+            "Key": "3923cc8638324db2a24aa5751d2a16a4"
+          }
+        },
+        "NameInSource": "PrimeSoft",
+        "ConnectOnStart": false,
+        "SqlCommand": "set dateformat dmy;\r\nselect\r\n\tClient.ID,\r\n\tClient.Name,\r\n\tIsNull(Client.NameShort, '')      as NameShort,\r\n\tdbo.f_TruncDate(Task.{sDateType}) as DateGiveManufact,\r\n\tsum(Task.Area) as Area\r\nfrom Client\r\n\tleft join Task on Client.ID = Task.idClient\r\nwhere\r\n\tTask.nState & 2 = 2\r\n\tand dbo.f_TruncDate(Task.{sDateType}) >= {sDateBeg} \r\n\tand dbo.f_TruncDate(Task.{sDateType}) <= {sDateEnd}\r\ngroup by \r\n\tClient.ID,\r\n\tClient.Name,\r\n\tClient.NameShort,\r\n\tdbo.f_TruncDate(Task.{sDateType})\r\n"
+      },
+      "1": {
+        "Ident": "StiOleDbSource",
+        "Name": "DataSource1",
+        "Alias": "DataSource1",
+        "Key": "fb3cc5f31120470dbb3af374c5cc1324",
+        "Columns": {
+          "0": {
+            "Name": "ID",
+            "Index": -1,
+            "NameInSource": "ID",
+            "Alias": "ID",
+            "Type": "System.Int32"
+          },
+          "1": {
+            "Name": "Name",
+            "Index": -1,
+            "NameInSource": "Name",
+            "Alias": "Name",
+            "Type": "System.String"
+          },
+          "2": {
+            "Name": "NameShort",
+            "Index": -1,
+            "NameInSource": "NameShort",
+            "Alias": "NameShort",
+            "Type": "System.String"
+          },
+          "3": {
+            "Name": "DateGiveManufact",
+            "Index": -1,
+            "NameInSource": "DateGiveManufact",
+            "Alias": "DateGiveManufact",
+            "Type": "System.DateTime"
+          },
+          "4": {
+            "Name": "Area",
+            "Index": -1,
+            "NameInSource": "Area",
+            "Alias": "Area",
+            "Type": "System.Double"
+          },
+          "5": {
+            "Name": "AccountNum",
+            "Index": -1,
+            "NameInSource": "AccountNum",
+            "Alias": "AccountNum",
+            "Type": "System.String"
+          },
+          "6": {
+            "Name": "GPName",
+            "Index": -1,
+            "NameInSource": "GPName",
+            "Alias": "GPName",
+            "Type": "System.String"
+          },
+          "7": {
+            "Name": "idGlass1",
+            "Index": -1,
+            "NameInSource": "idGlass1",
+            "Alias": "idGlass1",
+            "Type": "System.Int32"
+          },
+          "8": {
+            "Name": "idGlass2",
+            "Index": -1,
+            "NameInSource": "idGlass2",
+            "Alias": "idGlass2",
+            "Type": "System.Int32"
+          },
+          "9": {
+            "Name": "idGlass3",
+            "Index": -1,
+            "NameInSource": "idGlass3",
+            "Alias": "idGlass3",
+            "Type": "System.Int32"
+          },
+          "10": {
+            "Name": "TypeSP",
+            "Index": -1,
+            "NameInSource": "TypeSP",
+            "Alias": "TypeSP",
+            "Type": "System.String"
+          },
+          "11": {
+            "Name": "nCount",
+            "Index": -1,
+            "NameInSource": "nCount",
+            "Alias": "nCount",
+            "Type": "System.Int32"
+          },
+          "12": {
+            "Name": "UsersName",
+            "Index": -1,
+            "NameInSource": "UsersName",
+            "Alias": "UsersName",
+            "Type": "System.String"
+          },
+          "13": {
+            "Name": "Price",
+            "Index": -1,
+            "NameInSource": "Price",
+            "Alias": "Price",
+            "Type": "System.Decimal"
+          }
+        },
+        "NameInSource": "PrimeSoft",
+        "SqlCommand": "set dateformat dmy;\r\nselect\r\n\tClient.ID,\r\n\tClient.Name,\r\n\tClient.NameShort,\r\n\tUsers.ManagerName as UsersName,\r\n\tdbo.f_TruncDate(Task.{sDateType}) as DateGiveManufact,\r\n\ttask.AccountNum,\r\n\tsum(Project.Area * Project.nCount) as Area,\r\n\tsum(Project.nCount) as nCount,\r\n\tsum(Project.Price * Project.nCount) as Price,\r\n\tProject.GPName,\r\n\tProject.idGlass1,\r\n\tProject.idGlass2,\r\n\tProject.idGlass3,\r\n\tcase \r\n\twhen isnull(Project.idGlass3,0) = 0 and isnull(Project.idGlass2,0) = 0  then 'Стекло'\r\n\twhen isnull(Project.idGlass3,0) = 0 and isnull(Project.idGlass2,0)<>0  then 'Однокамерные'\r\n\twhen isnull(Project.idGlass3,0)<>0 then 'Двухкамерные'\r\n\tend as TypeSP\r\nfrom Client\r\n\tleft join Task on Client.ID = Task.idClient\r\n    left join Project on Project.idTask = Task.ID\r\n\tleft  join Users on Users.ID   = Client.idUsers_PrimaryManager\r\nwhere\r\n    Task.nState & 2 = 2\r\n\tand dbo.f_TruncDate(Task.{sDateType}) >= {sDateBeg} \r\n\tand dbo.f_TruncDate(Task.{sDateType}) <= {sDateEnd}\r\n\tand GPName is not null\r\ngroup by \r\n\tClient.ID,\r\n\tClient.Name,\r\n\tClient.NameShort,\r\n\tUsers.ManagerName,\r\n\tdbo.f_TruncDate(Task.{sDateType}),\r\n\ttask.AccountNum,\r\n\tProject.GPName,\r\n\tProject.idGlass1,\r\n    Project.idGlass2,\r\n    Project.idGlass3\r\norder by Users.ManagerName, Client.Name, GPName"
+      }
+    },
+    "Databases": {
+      "0": {
+        "Ident": "StiOleDbDatabase",
+        "Name": "PrimeSoft",
+        "Alias": "PrimeSoft",
+        "ConnectionStringEncrypted": "4FTPYMVUk6zLXLXJaknkbtka28tGA6P1aXhZ8OWcZevDWucoSG2S8OFP7fDhcOCzwsR3CcZ5k5liHmVoynTiF9/EgQLnUXMV7BWczGoYYpfecGkJ72ij3WtL/YBORCVj0TrRr2J5E7xoW9GQYkRiKt9490tGVHP1c0kl9GfA4GPEatXPxl3rXWlH0ZhmSaAbi1Zpg8Zce81vCP1QZGwsYtYU9WBiBUsZy02cmMOcqCrFbtGMRWzz9WsYyczxRPUvkMT1ocdK2YHLTc29+1Sxa8RwT8LZWbv1f1GpzOkZYT/HOpHqzlRRgWscbfRnCaozxcj3yNUFk4hpCITsYwR1e5BYwahdXZP5cgihiWFcJZvcVM/rSFgBvMtb/czxGA=="
+      }
+    }
+  },
+  "Pages": {
+    "0": {
+      "Ident": "StiPage",
+      "Name": "Page1",
+      "Guid": "5ade07d8be6648cfbf47d49d51cc4e02",
+      "Interaction": {
+        "Ident": "StiInteraction"
+      },
+      "Border": ";;2;;;;;solid:Black",
+      "Brush": "solid:",
+      "Components": {
+        "0": {
+          "Ident": "StiPageFooterBand",
+          "Name": "PageFooterBand1",
+          "Guid": "63220f24eed04825aeccef9789f1f1ee",
+          "ClientRectangle": "0,19.5,28.2,0.5",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": "Top;;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "Text41",
+              "Guid": "51cd084ea0db458790a55dd554726f61",
+              "ClientRectangle": "0,0,5.2,0.5",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Дата: {Time}"
+              },
+              "Font": "Microsoft Sans Serif;9.75;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextFormat": {
+                "Ident": "StiDateFormatService"
+              },
+              "Type": "Expression"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "Text70",
+              "Guid": "a302024d74d8478bace8963d777f4d84",
+              "ClientRectangle": "5.2,0,18.9,0.5",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Объем производства с {DateTimePickerControl1.Value.ToString(\"dd.MM.yyyy\")} по {DateTimePickerControl2.Value.ToString(\"dd.MM.yyyy\")}"
+              },
+              "HorAlignment": "Center",
+              "Font": ";9.75;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "Text2",
+              "Guid": "8e3cf1735708498ead134de2d8acedb4",
+              "ClientRectangle": "24.1,0,4.1,0.5",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Страница {PageNumberThrough} из {TotalPageCount}"
+              },
+              "HorAlignment": "Right",
+              "Font": ";9.75;;",
+              "Border": ";216,216,216;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            }
+          }
+        },
+        "1": {
+          "Ident": "StiReportTitleBand",
+          "Name": "ReportTitleBand1",
+          "ClientRectangle": "0,0.4,28.2,0.8",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "Text1",
+              "DockStyle": "Top",
+              "ClientRectangle": "0,0,28.2,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Объем производства по дате {cbDateType.Text} с {DateTimePickerControl1.Value.ToString(\"dd.MM.yyyy\")} по {DateTimePickerControl2.Value.ToString(\"dd.MM.yyyy\")}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";20;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            }
+          }
+        },
+        "2": {
+          "Ident": "StiDataBand",
+          "Name": "DataBand1",
+          "ClientRectangle": "0,2,28.2,5.2",
+          "Interaction": {
+            "Ident": "StiBandInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiCrossTab",
+              "Name": "CrossTab1",
+              "ClientRectangle": "0,0,7.8,5",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "CanBreak": true,
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "Components": {
+                "0": {
+                  "Ident": "StiCrossColumnTotal",
+                  "Name": "CrossTab1_ColTotal1",
+                  "Guid": "910cc344d18643e8b49de0ad6b4dd415",
+                  "ClientRectangle": "6.25,0.25,1,0.8",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiInteraction"
+                  },
+                  "Text": {
+                    "Value": "Итого"
+                  },
+                  "Border": "All;;;;;;;solid:Black",
+                  "Brush": "solid:255,255,255",
+                  "TextBrush": "solid:Black"
+                },
+                "1": {
+                  "Ident": "StiCrossColumnTotal",
+                  "Name": "CrossTab1_ColTotal2",
+                  "Guid": "7d0a865620cb4681b0690a0ac407348e",
+                  "ClientRectangle": "5.05,0.65,1.2,0.4",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiInteraction"
+                  },
+                  "Text": {
+                    "Value": "Итого"
+                  },
+                  "Border": "All;;;;;;;solid:Black",
+                  "Brush": "solid:255,255,255",
+                  "TextBrush": "solid:Black",
+                  "Type": "Expression"
+                },
+                "2": {
+                  "Ident": "StiCrossSummaryHeader",
+                  "Name": "CrossTab1_SumHeader1",
+                  "Guid": "419ba668afb541b7a9f179fb8d4980f5",
+                  "ClientRectangle": "2.6,1.1,1,0.4",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiInteraction"
+                  },
+                  "Text": {
+                    "Value": "кв. м"
+                  },
+                  "Border": "All;;;;;;;solid:Black",
+                  "Brush": "solid:",
+                  "TextBrush": "solid:Black"
+                },
+                "3": {
+                  "Ident": "StiCrossSummaryHeader",
+                  "Name": "CrossTab1_SumHeader2",
+                  "Guid": "5c5095b73114441987da981e1a000de6",
+                  "ClientRectangle": "2.6,1.5,1,0.4",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiInteraction"
+                  },
+                  "Text": {
+                    "Value": "кол-во"
+                  },
+                  "Border": "All;;;;;;;solid:Black",
+                  "Brush": "solid:",
+                  "TextBrush": "solid:Black"
+                },
+                "4": {
+                  "Ident": "StiCrossRowTotal",
+                  "Name": "CrossTab1_RowTotal1",
+                  "Guid": "dc9e707f1dcd453ca7e6d85f809a2812",
+                  "ClientRectangle": "0,3.5,2.6,1.2",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiInteraction"
+                  },
+                  "Text": {
+                    "Value": "Итого"
+                  },
+                  "Border": "All;;;;;;;solid:Black",
+                  "Brush": "solid:255,255,255",
+                  "TextBrush": "solid:Black"
+                },
+                "5": {
+                  "Ident": "StiCrossTitle",
+                  "Name": "CrossTab1_Row1_Title",
+                  "Guid": "b188d52ddf924e87be3ecacfb4af429e",
+                  "ClientRectangle": "0,0.25,1.6,0.8",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiInteraction"
+                  },
+                  "Text": {
+                    "Value": "Менеджер"
+                  },
+                  "Border": "All;;;;;;;solid:Black",
+                  "Brush": "solid:255,255,255",
+                  "TextBrush": "solid:Black",
+                  "Type": "Expression",
+                  "TypeOfComponent": "Row:CrossTab1_Row1"
+                },
+                "6": {
+                  "Ident": "StiCrossTitle",
+                  "Name": "CrossTab1_LeftTitle",
+                  "Guid": "990cf96b4f5941c28d9b8938217b6aa9",
+                  "ClientRectangle": "0,0,3.6,0.2",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Enabled": false,
+                  "Interaction": {
+                    "Ident": "StiInteraction"
+                  },
+                  "Border": "All;;;;;;;solid:Black",
+                  "Brush": "solid:255,255,255",
+                  "TextBrush": "solid:Black",
+                  "TypeOfComponent": "LeftTitle"
+                },
+                "7": {
+                  "Ident": "StiCrossRowTotal",
+                  "Name": "CrossTab1_RowTotal2",
+                  "Guid": "73475c180c13406c85df8241d868b0e3",
+                  "ClientRectangle": "1.6,2.3,1,1.2",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiInteraction"
+                  },
+                  "Text": {
+                    "Value": "Итого"
+                  },
+                  "Border": "All;;;;;;;solid:Black",
+                  "Brush": "solid:255,255,255",
+                  "TextBrush": "solid:Black"
+                },
+                "8": {
+                  "Ident": "StiCrossTitle",
+                  "Name": "CrossTab1_Row2_Title",
+                  "Guid": "8092a225cf614b0da2f1c871c8ad5cec",
+                  "ClientRectangle": "1.6,0.25,2,0.8",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiInteraction"
+                  },
+                  "Text": {
+                    "Value": "Контрагент"
+                  },
+                  "Border": "All;;;;;;;solid:Black",
+                  "Brush": "solid:255,255,255",
+                  "TextBrush": "solid:Black",
+                  "Type": "Expression",
+                  "TypeOfComponent": "Row:CrossTab1_Row2"
+                },
+                "9": {
+                  "Ident": "StiCrossSummaryHeader",
+                  "Name": "CrossTab1_SumHeader3",
+                  "Guid": "8db4dada694a4af983340a1c0363046d",
+                  "ClientRectangle": "2.6,1.9,1,0.4",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiInteraction"
+                  },
+                  "Text": {
+                    "Value": "руб."
+                  },
+                  "Border": "All;;;;;;;solid:Black",
+                  "Brush": "solid:",
+                  "TextBrush": "solid:Black"
+                },
+                "10": {
+                  "Ident": "StiCrossTitle",
+                  "Name": "CrossTab1_RightTitle",
+                  "Guid": "800b3d54b8404d9ba9b1e4b779c00e9a",
+                  "ClientRectangle": "3.65,0,3.6,0.2",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Enabled": false,
+                  "Interaction": {
+                    "Ident": "StiInteraction"
+                  },
+                  "Border": "All;;;;;;;solid:Black",
+                  "Brush": "solid:255,255,255",
+                  "TextBrush": "solid:Black",
+                  "TypeOfComponent": "RightTitle"
+                },
+                "11": {
+                  "Ident": "StiCrossRow",
+                  "Name": "CrossTab1_Row1",
+                  "Guid": "62b5dcd236c646a28f7f477965eb6601",
+                  "ClientRectangle": "0,1.1,1.6,2.4",
+                  "Alias": "UsersName",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiCrossHeaderInteraction"
+                  },
+                  "Text": {
+                    "Value": "UsersName"
+                  },
+                  "Border": "All;;;;;;;solid:Black",
+                  "Brush": "solid:255,255,255",
+                  "TextBrush": "solid:Black",
+                  "Value": {
+                    "Value": "{DataSource1.UsersName}"
+                  },
+                  "DisplayValue": {
+                    "Value": "{DataSource1.UsersName}"
+                  },
+                  "TotalGuid": "dc9e707f1dcd453ca7e6d85f809a2812"
+                },
+                "12": {
+                  "Ident": "StiCrossRow",
+                  "Name": "CrossTab1_Row2",
+                  "Guid": "5a5e8c4302a840d08619166ddcfd25ba",
+                  "ClientRectangle": "1.6,1.1,1,1.2",
+                  "Alias": "Name",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiCrossHeaderInteraction"
+                  },
+                  "Text": {
+                    "Value": "Name"
+                  },
+                  "Border": "All;;;;;;;solid:Black",
+                  "Brush": "solid:255,255,255",
+                  "TextBrush": "solid:Black",
+                  "Value": {
+                    "Value": "{DataSource1.Name}"
+                  },
+                  "DisplayValue": {
+                    "Value": "{DataSource1.Name}"
+                  },
+                  "TotalGuid": "73475c180c13406c85df8241d868b0e3"
+                },
+                "13": {
+                  "Ident": "StiCrossColumn",
+                  "Name": "CrossTab1_Column1",
+                  "Guid": "5546205cd0144464a3fb9ce29650d4a0",
+                  "ClientRectangle": "3.65,0.25,2.6,0.4",
+                  "Alias": "DateGiveManufact",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiCrossHeaderInteraction"
+                  },
+                  "Text": {
+                    "Value": "DateGiveManufact"
+                  },
+                  "Border": "All;;;;;;;solid:Black",
+                  "Brush": "solid:255,255,255",
+                  "TextBrush": "solid:Black",
+                  "Value": {
+                    "Value": "{DataSource1.DateGiveManufact}"
+                  },
+                  "DisplayValue": {
+                    "Value": "{DataSource1.DateGiveManufact}"
+                  },
+                  "TotalGuid": "910cc344d18643e8b49de0ad6b4dd415"
+                },
+                "14": {
+                  "Ident": "StiCrossColumn",
+                  "Name": "CrossTab1_Column2",
+                  "Guid": "45c8556dc76a4f94966eb5a1247cd851",
+                  "ClientRectangle": "3.65,0.65,1.4,0.4",
+                  "Alias": "TypeSP",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiCrossHeaderInteraction"
+                  },
+                  "Text": {
+                    "Value": "TypeSP"
+                  },
+                  "Border": "All;;;;;;;solid:Black",
+                  "Brush": "solid:255,255,255",
+                  "TextBrush": "solid:Black",
+                  "Value": {
+                    "Value": "{DataSource1.TypeSP}"
+                  },
+                  "DisplayValue": {
+                    "Value": "{DataSource1.TypeSP}"
+                  },
+                  "TotalGuid": "7d0a865620cb4681b0690a0ac407348e"
+                },
+                "15": {
+                  "Ident": "StiCrossSummary",
+                  "Name": "CrossTab1_Sum1",
+                  "Guid": "581ff7c4b6e34eed94ec62e02d6cb1f9",
+                  "ClientRectangle": "3.65,1.1,1.4,0.4",
+                  "Alias": "Area",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiInteraction"
+                  },
+                  "Text": {
+                    "Value": "0"
+                  },
+                  "Border": "All;;;;;;;solid:Black",
+                  "Brush": "solid:",
+                  "TextBrush": "solid:Black",
+                  "Value": {
+                    "Value": "{DataSource1.Area}"
+                  }
+                },
+                "16": {
+                  "Ident": "StiCrossSummary",
+                  "Name": "CrossTab1_Sum2",
+                  "Guid": "de1a9c91c0ff4bf7b3a299ce053535ac",
+                  "ClientRectangle": "3.65,1.5,1.4,0.4",
+                  "Alias": "nCount",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiInteraction"
+                  },
+                  "Text": {
+                    "Value": "0"
+                  },
+                  "Border": "All;;;;;;;solid:Black",
+                  "Brush": "solid:",
+                  "TextBrush": "solid:Black",
+                  "Value": {
+                    "Value": "{DataSource1.nCount}"
+                  }
+                },
+                "17": {
+                  "Ident": "StiCrossSummary",
+                  "Name": "CrossTab1_Sum3",
+                  "Guid": "7c1201192347470789d00716c99f5242",
+                  "ClientRectangle": "3.65,1.9,1.4,0.4",
+                  "Alias": "Price",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiInteraction"
+                  },
+                  "Text": {
+                    "Value": "0"
+                  },
+                  "Border": "All;;;;;;;solid:Black",
+                  "Brush": "solid:",
+                  "TextBrush": "solid:Black",
+                  "Value": {
+                    "Value": "{DataSource1.Price}"
+                  }
+                }
+              },
+              "DataSourceName": "DataSource1",
+              "WrapGap": 0.0
+            }
+          },
+          "DataSourceName": "DataSource1"
+        }
+      },
+      "UnlimitedBreakable": false,
+      "Orientation": "Landscape",
+      "PageWidth": 29.7,
+      "PageHeight": 21.0,
+      "Watermark": {
+        "TextBrush": "solid:50,0,0,0"
+      },
+      "Margins": {
+        "Left": 0.5,
+        "Right": 1.0,
+        "Top": 0.5,
+        "Bottom": 0.5
+      }
+    },
+    "1": {
+      "Ident": "StiForm",
+      "Name": "Form1",
+      "Guid": "4c39a77937b2437eb960276a50dbe1ec",
+      "Brush": "solid:",
+      "Components": {
+        "0": {
+          "Ident": "StiLabelControl",
+          "Name": "LabelControl1",
+          "Guid": "8937db0b98064eee9db6051067dac530",
+          "ClientRectangle": "20,72,52,20",
+          "Size": {
+            "Width": 52,
+            "Height": 20
+          },
+          "Location": {
+            "X": "20",
+            "Y": "72"
+          },
+          "Text": "С",
+          "TextAlign": "MiddleRight"
+        },
+        "1": {
+          "Ident": "StiLabelControl",
+          "Name": "LabelControl2",
+          "Guid": "e14579d4c4384576bac61179ddb046b4",
+          "ClientRectangle": "20,104,52,20",
+          "Size": {
+            "Width": 52,
+            "Height": 20
+          },
+          "Location": {
+            "X": "20",
+            "Y": "104"
+          },
+          "Text": "По",
+          "TextAlign": "MiddleRight"
+        },
+        "2": {
+          "Ident": "StiDateTimePickerControl",
+          "Name": "DateTimePickerControl1",
+          "Guid": "64b300c19fbe4f22bc79d9f7e195282b",
+          "ClientRectangle": "80,70,136,20",
+          "Size": {
+            "Width": 136,
+            "Height": 20
+          },
+          "Location": {
+            "X": "80",
+            "Y": "70"
+          },
+          "BackColor": "Window",
+          "RightToLeft": "Inherit",
+          "Format": "Short",
+          "MaxDate": "/Date(253339218000000+0300)/",
+          "MinDate": "/Date(1262296800000+0200)/",
+          "Value": "/Date(1316638800000+0300)/"
+        },
+        "3": {
+          "Ident": "StiDateTimePickerControl",
+          "Name": "DateTimePickerControl2",
+          "Guid": "b080d0333dd54eb591e8fcf5615879a8",
+          "ClientRectangle": "80,102,136,20",
+          "Size": {
+            "Width": 136,
+            "Height": 20
+          },
+          "Location": {
+            "X": "80",
+            "Y": "102"
+          },
+          "BackColor": "Window",
+          "Format": "Short",
+          "MaxDate": "/Date(253339218000000+0300)/",
+          "MinDate": "/Date(1262296800000+0200)/",
+          "Value": "/Date(1284584400000+0300)/"
+        },
+        "4": {
+          "Ident": "StiButtonControl",
+          "Name": "ButtonControl1",
+          "Guid": "883449e5875b4e5fb08378a57440f062",
+          "ClientRectangle": "20,152,80,30",
+          "ClickEvent": {
+            "Script": "sDateBeg = \"'\" + DateTimePickerControl1.Value.ToString(\"dd.MM.yyyy\") + \"'\";\r\nsDateEnd = \"'\" + DateTimePickerControl2.Value.ToString(\"dd.MM.yyyy\") + \"'\";\r\n\r\nif ( cbDateType.Text == \"Приема\" )\r\n\tsDateType = \"Date\";\r\nelse if ( cbDateType.Text == \"Производства\" )\r\n\tsDateType = \"DateGiveManufact\";\r\nelse if ( cbDateType.Text == \"Произведено\" )\r\n\tsDateType = \"DateCompliteGP\";\r\nelse\r\n\tsDateType = \"DateComplite\";\r\n\r\nqwe.Connect();\r\nDataSource1.Connect();"
+          },
+          "Size": {
+            "Width": 80,
+            "Height": 30
+          },
+          "Location": {
+            "X": "20",
+            "Y": "152"
+          },
+          "Default": true,
+          "DialogResult": "OK",
+          "Text": "Готово"
+        },
+        "5": {
+          "Ident": "StiButtonControl",
+          "Name": "ButtonControl2",
+          "Guid": "ef3d52f49d1947659421652f111261c9",
+          "ClientRectangle": "136,152,80,30",
+          "Size": {
+            "Width": 80,
+            "Height": 30
+          },
+          "Location": {
+            "X": "136",
+            "Y": "152"
+          },
+          "DialogResult": "Cancel",
+          "Cancel": true,
+          "Text": "Отмена"
+        },
+        "6": {
+          "Ident": "StiLabelControl",
+          "Name": "LabelControl3",
+          "ClientRectangle": "16,18,56,20",
+          "Size": {
+            "Width": 56,
+            "Height": 20
+          },
+          "Location": {
+            "X": "16",
+            "Y": "18"
+          },
+          "Text": "Дата",
+          "TextAlign": "MiddleRight"
+        },
+        "7": {
+          "Ident": "StiComboBoxControl",
+          "Name": "cbDateType",
+          "ClientRectangle": "80,16,136,20",
+          "Size": {
+            "Width": 136,
+            "Height": 20
+          },
+          "Location": {
+            "X": "80",
+            "Y": "16"
+          },
+          "BackColor": "Window",
+          "Text": "",
+          "DropDownStyle": "DropDownList"
+        }
+      },
+      "Size": {
+        "Width": 248,
+        "Height": 224
+      },
+      "Location": {
+        "X": "0",
+        "Y": "0"
+      },
+      "Text": "Выбор диапазона дат"
+    }
+  }
+}

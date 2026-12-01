@@ -1,0 +1,742 @@
+{
+  "ReportVersion": "2024.1.2.0",
+  "ReportGuid": "368801cc12ca4d7ebaa265cfd6d2970e",
+  "ReportName": "Report",
+  "ReportAlias": "Выработка линий сборки",
+  "ReportCreated": "/Date(1792440000000+0300)/",
+  "ReportChanged": "/Date(1792489958564+0300)/",
+  "EngineVersion": "EngineV2",
+  "Script": "using System;\r\nusing System.Drawing;\r\nusing System.Windows.Forms;\r\nusing System.Data;\r\nusing Stimulsoft.Controls;\r\nusing Stimulsoft.Base.Drawing;\r\nusing Stimulsoft.Report;\r\nusing Stimulsoft.Report.Dialogs;\r\nusing Stimulsoft.Report.Components;\r\n\r\nnamespace Reports\r\n{\r\n    public class Report : Stimulsoft.Report.StiReport\r\n    {\r\n        public Report()        {\r\n            this.InitializeComponent();\r\n        }\r\n\r\n        #region StiReport Designer generated code - do not modify\r\n\t\t#endregion StiReport Designer generated code - do not modify\r\n    }\r\n}\r\n",
+  "ReferencedAssemblies": {
+    "0": "System.Dll",
+    "1": "System.Drawing.Dll",
+    "2": "System.Windows.Forms.Dll",
+    "3": "System.Data.Dll",
+    "4": "System.Xml.Dll",
+    "5": "Stimulsoft.Controls.Dll",
+    "6": "Stimulsoft.Base.Dll",
+    "7": "Stimulsoft.Report.Dll"
+  },
+  "Dictionary": {
+    "Variables": {
+      "0": {
+        "Value": "'01.09.2026'",
+        "Name": "sDateBeg",
+        "Alias": "sDateBeg",
+        "Type": "System.String"
+      },
+      "1": {
+        "Value": "'30.09.2026'",
+        "Name": "sDateEnd",
+        "Alias": "sDateEnd",
+        "Type": "System.String"
+      },
+      "2": {
+        "Value": "0",
+        "Name": "nAssemblyLineID",
+        "Alias": "nAssemblyLineID",
+        "Type": "System.Int32"
+      }
+    },
+    "DataSources": {
+      "0": {
+        "Ident": "StiOleDbSource",
+        "Name": "AssemblyWork",
+        "Alias": "AssemblyWork",
+        "Key": "3c8b56973b6d438ca34ac9200a76f502",
+        "Columns": {
+          "0": {
+            "Name": "idAssemblyLine",
+            "Index": -1,
+            "NameInSource": "idAssemblyLine",
+            "Alias": "idAssemblyLine",
+            "Type": "System.Int32"
+          },
+          "1": {
+            "Name": "AssemblyLineName",
+            "Index": -1,
+            "NameInSource": "AssemblyLineName",
+            "Alias": "AssemblyLineName",
+            "Type": "System.String"
+          },
+          "2": {
+            "Name": "WorkDate",
+            "Index": -1,
+            "NameInSource": "WorkDate",
+            "Alias": "WorkDate",
+            "Type": "System.DateTime"
+          },
+          "3": {
+            "Name": "PackageCount",
+            "Index": -1,
+            "NameInSource": "PackageCount",
+            "Alias": "PackageCount",
+            "Type": "System.Int32"
+          },
+          "4": {
+            "Name": "Area",
+            "Index": -1,
+            "NameInSource": "Area",
+            "Alias": "Area",
+            "Type": "System.Decimal"
+          },
+          "5": {
+            "Name": "TotalPackageCount",
+            "Index": -1,
+            "NameInSource": "TotalPackageCount",
+            "Alias": "TotalPackageCount",
+            "Type": "System.Int32"
+          },
+          "6": {
+            "Name": "TotalArea",
+            "Index": -1,
+            "NameInSource": "TotalArea",
+            "Alias": "TotalArea",
+            "Type": "System.Decimal"
+          },
+          "7": {
+            "Name": "WorkDayCount",
+            "Index": -1,
+            "NameInSource": "WorkDayCount",
+            "Alias": "WorkDayCount",
+            "Type": "System.Int32"
+          },
+          "8": {
+            "Name": "AverageAreaPerWorkDay",
+            "Index": -1,
+            "NameInSource": "AverageAreaPerWorkDay",
+            "Alias": "AverageAreaPerWorkDay",
+            "Type": "System.Decimal"
+          }
+        },
+        "NameInSource": "Соединение",
+        "ConnectOnStart": false,
+        "SqlCommand": "set dateformat dmy;\n\nwith AssemblyFactRanked as\n(\n  select\n    B.ID as idBarCode,\n    cast(GP.TimeMarkManufact as date) as WorkDate,\n    isnull(nullif(STM.idAssemblyLine, 0), 0) as idAssemblyLine,\n    cast\n    (\n      isnull(nullif(AL.Name, ''), 'Линия не указана')\n      as nvarchar(200)\n    ) as AssemblyLineName,\n    cast(isnull(P.Area, 0) as decimal(24, 6)) as Area,\n    row_number() over\n    (\n      partition by B.ID\n      order by GP.TimeMarkManufact desc, GP.ID desc\n    ) as RowNum\n  from GlassProcessing GP\n  inner join GlassDetails GD on GD.ID = GP.idGlassDetails\n  inner join BarCode B on B.ID = GD.idBarCode\n  inner join Project P on P.ID = B.idProject\n  left join SawTaskMain STM on STM.ID =\n    coalesce(nullif(GD.idSawTaskMain, 0), nullif(GP.idSawTaskMain, 0))\n  left join AssemblyLine AL on AL.ID = STM.idAssemblyLine\n  where GP.idSectorManufact = 6\n    and isnull(GP.bFinished, 0) = 1\n    and GP.TimeMarkManufact >= {sDateBeg}\n    and GP.TimeMarkManufact < dateadd(day, 1, {sDateEnd})\n),\nAssemblyFact as\n(\n  select\n    AFR.idBarCode,\n    AFR.WorkDate,\n    AFR.idAssemblyLine,\n    AFR.AssemblyLineName,\n    AFR.Area\n  from AssemblyFactRanked AFR\n  where AFR.RowNum = 1\n    and ({nAssemblyLineID} = 0 or AFR.idAssemblyLine = {nAssemblyLineID})\n),\nDailyWork as\n(\n  select\n    AF.idAssemblyLine,\n    AF.AssemblyLineName,\n    AF.WorkDate,\n    count(1) as PackageCount,\n    cast(sum(AF.Area) as decimal(24, 6)) as Area\n  from AssemblyFact AF\n  group by\n    AF.idAssemblyLine,\n    AF.AssemblyLineName,\n    AF.WorkDate\n)\nselect\n  DW.idAssemblyLine,\n  DW.AssemblyLineName,\n  DW.WorkDate,\n  DW.PackageCount,\n  DW.Area,\n  sum(DW.PackageCount) over\n  (\n    partition by DW.idAssemblyLine, DW.AssemblyLineName\n  ) as TotalPackageCount,\n  cast\n  (\n    sum(DW.Area) over\n    (\n      partition by DW.idAssemblyLine, DW.AssemblyLineName\n    )\n    as decimal(24, 6)\n  ) as TotalArea,\n  count(1) over\n  (\n    partition by DW.idAssemblyLine, DW.AssemblyLineName\n  ) as WorkDayCount,\n  cast\n  (\n    sum(DW.Area) over\n    (\n      partition by DW.idAssemblyLine, DW.AssemblyLineName\n    ) /\n    nullif\n    (\n      count(1) over\n      (\n        partition by DW.idAssemblyLine, DW.AssemblyLineName\n      ),\n      0\n    )\n    as decimal(24, 6)\n  ) as AverageAreaPerWorkDay\nfrom DailyWork DW\norder by\n  case when DW.idAssemblyLine = 0 then 1 else 0 end,\n  DW.idAssemblyLine,\n  DW.WorkDate;"
+      },
+      "1": {
+        "Ident": "StiOleDbSource",
+        "Name": "AssemblyLineList",
+        "Alias": "AssemblyLineList",
+        "Key": "81e80720be7f4519977c8a421f84bb9d",
+        "Columns": {
+          "0": {
+            "Name": "ID",
+            "Index": -1,
+            "NameInSource": "ID",
+            "Alias": "ID",
+            "Type": "System.Int32"
+          },
+          "1": {
+            "Name": "Name",
+            "Index": -1,
+            "NameInSource": "Name",
+            "Alias": "Name",
+            "Type": "System.String"
+          }
+        },
+        "NameInSource": "Соединение",
+        "SqlCommand": "select\r\n  L.ID,\r\n  L.Name\r\nfrom\r\n(\r\n  select 0 as ID, cast('Все линии' as nvarchar(200)) as Name\r\n  union all\r\n  select ID, Name from AssemblyLine\r\n) L\r\norder by\r\n  case when L.ID = 2 then 0 when L.ID = 0 then 1 else 2 end,\r\n  L.ID"
+      }
+    },
+    "Databases": {
+      "0": {
+        "Ident": "StiOleDbDatabase",
+        "Name": "Соединение",
+        "Alias": "Соединение",
+        "ConnectionStringEncrypted": "4FTPYMVUk6zLXLXJaknkbtka28tGA6P1aXhZ8OWcZevDWucoSG2S8OFP7fDhcOCzwsR3CcZ5k5liHmVoynTiF9/EgQLnUXMV7BWczGoYYpfecGkJ72ij3WtL/YBORCVj0TrRr2J5E7xoW9GQYkRiKt9490tGVHP1c0kl9GfA4GPEatXPxl3rXWlH0ZhmSaAbi1Zpg8Zce81vCP1QZGwsYtYU9WBiBUsZy02cmMOcqCrFbtGMRWzz9WsYyczxRPUvkMT1ocdK2YHLTc29+1Sxa8RwT8LZWbv1f1GpzOkZYT/HOpHqzlRRgWscbfRnCaozxcj3yNUFk4hpCITsYwR1e5BYwahdXZP5cgihiWFcJZvcVM/rSFgBvMtb/czxGA=="
+      }
+    }
+  },
+  "Pages": {
+    "0": {
+      "Ident": "StiPage",
+      "Name": "Page1",
+      "Guid": "6ccf9b52576440b3e2c801ec22a1f168",
+      "Interaction": {
+        "Ident": "StiInteraction"
+      },
+      "Border": ";;2;;;;;solid:Black",
+      "Brush": "solid:",
+      "Components": {
+        "0": {
+          "Ident": "StiPageFooterBand",
+          "Name": "PageFooterBand1",
+          "Guid": "9254059835cec47063bf6e40f65de166",
+          "ClientRectangle": "0,18.5,27.7,0.5",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "PageNumberText",
+              "Guid": "b91bd83661f6b0a81598791914b43005",
+              "ClientRectangle": "0,0,27.7,0.5",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Страница {PageNumberThrough} из {TotalPageCount}"
+              },
+              "HorAlignment": "Right",
+              "VertAlignment": "Center",
+              "Font": ";9;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            }
+          }
+        },
+        "1": {
+          "Ident": "StiReportTitleBand",
+          "Name": "ReportTitleBand1",
+          "Guid": "3f3d85ee1cf2142885f37aed9c0775b7",
+          "ClientRectangle": "0,0.4,27.7,1.6",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "ReportTitleText",
+              "Guid": "454062e8c12dba62e87e52aca1b444b5",
+              "ClientRectangle": "0,0,27.7,0.9",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Выработка линий сборки"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";16;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "ReportFilterText",
+              "Guid": "cfec32279168c35c0d3d626bc88ade52",
+              "ClientRectangle": "0,0.9,27.7,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Линия: {AssemblyLineControl.SelectedItem}    Период: {DateBegPicker.Value.ToString(\"dd.MM.yyyy\")} - {DateEndPicker.Value.ToString(\"dd.MM.yyyy\")}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";10;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            }
+          }
+        },
+        "2": {
+          "Ident": "StiGroupHeaderBand",
+          "Name": "LineGroupHeader",
+          "Guid": "e47bd00140ed2aecf88a9f6478002c46",
+          "ClientRectangle": "0,2.8,27.7,1.35",
+          "Interaction": {
+            "Ident": "StiBandInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "LineNameText",
+              "Guid": "8c14e6ffaf6a8115cacc99d79a63c30b",
+              "ClientRectangle": "0,0,27.7,0.55",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Линия: {AssemblyWork.AssemblyLineName}"
+              },
+              "VertAlignment": "Center",
+              "Font": ";10;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:217,226,240",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "WorkDateHeader",
+              "Guid": "47290840422dcf0ca33bc8c1c222f39b",
+              "ClientRectangle": "0,0.55,7.5,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Дата"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "PackageCountHeader",
+              "Guid": "ea39871157ba2dbbd660faa302a8a43f",
+              "ClientRectangle": "7.5,0.55,9,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Собрано стеклопакетов, шт."
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "3": {
+              "Ident": "StiText",
+              "Name": "AreaHeader",
+              "Guid": "b67af81914290077c0e77689837acece",
+              "ClientRectangle": "16.5,0.55,11.2,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Собрано, м²"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            }
+          },
+          "PrintOnAllPages": true,
+          "Condition": {
+            "Value": "{AssemblyWork.idAssemblyLine}"
+          }
+        },
+        "3": {
+          "Ident": "StiDataBand",
+          "Name": "AssemblyWorkData",
+          "Guid": "8c62d3f3528c500936030ccb1949f82a",
+          "ClientRectangle": "0,4.95,27.7,0.68",
+          "Interaction": {
+            "Ident": "StiBandInteraction"
+          },
+          "CanBreak": true,
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "WorkDateValue",
+              "Guid": "10bf160ff843acf0995acbc2e417a513",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "0,0,7.5,0.68",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{AssemblyWork.WorkDate.ToString(\"dd.MM.yyyy\")}"
+              },
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "PackageCountValue",
+              "Guid": "26952030c9fddec5073a15c163336a3c",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "7.5,0,9,0.68",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{AssemblyWork.PackageCount}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "AreaValue",
+              "Guid": "e52688d94e25fd64f9ef3d7ec3b88c58",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "16.5,0,11.2,0.68",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", AssemblyWork.Area)}"
+              },
+              "HorAlignment": "Right",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            }
+          },
+          "DataSourceName": "AssemblyWork",
+          "Sort": {
+            "0": "ASC",
+            "1": "idAssemblyLine",
+            "2": "ASC",
+            "3": "WorkDate"
+          }
+        },
+        "4": {
+          "Ident": "StiGroupFooterBand",
+          "Name": "LineGroupFooter",
+          "Guid": "50e5b605944c5eede3fe601f88570f98",
+          "ClientRectangle": "0,6.43,27.7,1.4",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "LineTotalLabel",
+              "Guid": "09c3c2d08b5ba066dee4e79d8fdadf87",
+              "ClientRectangle": "0,0,7.5,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Итого по линии"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "LineTotalPackageCount",
+              "Guid": "c4268254d9ce06e92667abdb849d295e",
+              "ClientRectangle": "7.5,0,9,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{AssemblyWork.TotalPackageCount}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "LineTotalArea",
+              "Guid": "5def104ddb1e055f8822c0383937569d",
+              "ClientRectangle": "16.5,0,11.2,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", AssemblyWork.TotalArea)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "3": {
+              "Ident": "StiText",
+              "Name": "AverageLabel",
+              "Guid": "6366c6a8d1393a6a5d4eb8e0292ce151",
+              "ClientRectangle": "0,0.7,16.5,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Среднее за день"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "4": {
+              "Ident": "StiText",
+              "Name": "AverageAreaValue",
+              "Guid": "a867f83d81db7383a5a4c48137b74b7a",
+              "ClientRectangle": "16.5,0.7,11.2,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", AssemblyWork.AverageAreaPerWorkDay)} м²"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            }
+          }
+        }
+      },
+      "PaperSize": "A4",
+      "Orientation": "Landscape",
+      "PageWidth": 29.7,
+      "PageHeight": 21.0,
+      "Watermark": {
+        "TextBrush": "solid:50,0,0,0"
+      },
+      "Margins": {
+        "Left": 1.0,
+        "Right": 1.0,
+        "Top": 1.0,
+        "Bottom": 1.0
+      }
+    },
+    "1": {
+      "Ident": "StiForm",
+      "Name": "Form1",
+      "Guid": "181b062cc77c1b5e1a73bfd3b0354732",
+      "Brush": "solid:",
+      "Components": {
+        "0": {
+          "Ident": "StiLabelControl",
+          "Name": "DateBegLabel",
+          "Guid": "c53d7dc158fd1f75ece82457b3a691af",
+          "ClientRectangle": "16,16,104,20",
+          "Size": {
+            "Width": 104,
+            "Height": 20
+          },
+          "Location": {
+            "X": "16",
+            "Y": "16"
+          },
+          "Text": "Дата начала",
+          "TextAlign": "MiddleLeft"
+        },
+        "1": {
+          "Ident": "StiDateTimePickerControl",
+          "Name": "DateBegPicker",
+          "Guid": "fcf82f998e1c752d3313259bbe68b9e9",
+          "ClientRectangle": "128,16,192,20",
+          "Size": {
+            "Width": 192,
+            "Height": 20
+          },
+          "Location": {
+            "X": "128",
+            "Y": "16"
+          },
+          "BackColor": "Window",
+          "Format": "Short",
+          "MaxDate": "/Date(253339218000000+0300)/",
+          "MinDate": "/Date(1262296800000+0200)/",
+          "Value": "/Date(1788210000000+0300)/"
+        },
+        "2": {
+          "Ident": "StiLabelControl",
+          "Name": "DateEndLabel",
+          "Guid": "b188f0664485610d9bacd4fc6b6db5a9",
+          "ClientRectangle": "16,48,104,20",
+          "Size": {
+            "Width": 104,
+            "Height": 20
+          },
+          "Location": {
+            "X": "16",
+            "Y": "48"
+          },
+          "Text": "Дата окончания",
+          "TextAlign": "MiddleLeft"
+        },
+        "3": {
+          "Ident": "StiDateTimePickerControl",
+          "Name": "DateEndPicker",
+          "Guid": "c0070775007bff0dc05984b82aa5fb88",
+          "ClientRectangle": "128,48,192,20",
+          "Size": {
+            "Width": 192,
+            "Height": 20
+          },
+          "Location": {
+            "X": "128",
+            "Y": "48"
+          },
+          "BackColor": "Window",
+          "Format": "Short",
+          "MaxDate": "/Date(253339218000000+0300)/",
+          "MinDate": "/Date(1262296800000+0200)/",
+          "Value": "/Date(1788210000000+0300)/"
+        },
+        "4": {
+          "Ident": "StiLabelControl",
+          "Name": "AssemblyLineLabel",
+          "Guid": "f164fc0780adecf533078948233334f5",
+          "ClientRectangle": "16,80,104,20",
+          "Size": {
+            "Width": 104,
+            "Height": 20
+          },
+          "Location": {
+            "X": "16",
+            "Y": "80"
+          },
+          "Text": "Линия",
+          "TextAlign": "MiddleLeft"
+        },
+        "5": {
+          "Ident": "StiLookUpBoxControl",
+          "Name": "AssemblyLineControl",
+          "Guid": "b3f917dcfdb41943f8e6ad252f3ad360",
+          "ClientRectangle": "128,80,192,20",
+          "Size": {
+            "Width": 192,
+            "Height": 20
+          },
+          "Location": {
+            "X": "128",
+            "Y": "80"
+          },
+          "BackColor": "Window",
+          "SelectedItemBinding": "AssemblyLineList.Name",
+          "ItemsBinding": "AssemblyLineList.Name",
+          "Text": "LookUpBox",
+          "DropDownStyle": "DropDownList",
+          "MaxDropDownItems": 16,
+          "KeysBinding": "AssemblyLineList.ID",
+          "SelectedKeyBinding": "AssemblyLineList.ID"
+        },
+        "6": {
+          "Ident": "StiButtonControl",
+          "Name": "BuildReportButton",
+          "Guid": "e2ae68c6f1e360397ea1da0c1d90102a",
+          "ClientRectangle": "16,124,144,32",
+          "ClickEvent": {
+            "Script": "DateTime dateBeg = DateBegPicker.Value.Date;\r\nDateTime dateEnd = DateEndPicker.Value.Date;\r\n\r\nif (dateBeg > dateEnd)\r\n{\r\n  DateTime dateTemp = dateBeg;\r\n  dateBeg = dateEnd;\r\n  dateEnd = dateTemp;\r\n}\r\n\r\nsDateBeg = \"'\" + dateBeg.ToString(\"dd.MM.yyyy\") + \"'\";\r\nsDateEnd = \"'\" + dateEnd.ToString(\"dd.MM.yyyy\") + \"'\";\r\nnAssemblyLineID = System.Convert.ToInt32(AssemblyLineControl.SelectedKey);\r\n\r\nAssemblyWork.ConnectOnStart = true;\r\nAssemblyWork.Disconnect();\r\nAssemblyWork.Connect();"
+          },
+          "Size": {
+            "Width": 144,
+            "Height": 32
+          },
+          "Location": {
+            "X": "16",
+            "Y": "124"
+          },
+          "Default": true,
+          "DialogResult": "OK",
+          "Text": "Сформировать"
+        },
+        "7": {
+          "Ident": "StiButtonControl",
+          "Name": "CancelReportButton",
+          "Guid": "e6e86996568455a2941314c5215ddd8f",
+          "ClientRectangle": "176,124,144,32",
+          "Size": {
+            "Width": 144,
+            "Height": 32
+          },
+          "Location": {
+            "X": "176",
+            "Y": "124"
+          },
+          "DialogResult": "Cancel",
+          "Cancel": true,
+          "Text": "Отмена"
+        }
+      },
+      "LoadFormEvent": {
+        "Script": "DateBegPicker.Value = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);\r\nDateEndPicker.Value = DateTime.Today;\r\n\r\nif (AssemblyLineControl.Control.Items.Count > 0)\r\n  AssemblyLineControl.SelectedIndex = 0;"
+      },
+      "Size": {
+        "Width": 344,
+        "Height": 212
+      },
+      "Location": {
+        "X": "0",
+        "Y": "0"
+      },
+      "Text": "Выбор периода и линии"
+    }
+  }
+}

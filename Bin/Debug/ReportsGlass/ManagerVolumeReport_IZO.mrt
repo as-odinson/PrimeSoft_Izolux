@@ -43,7 +43,31 @@
         <NameInSource>PrimeSoft</NameInSource>
         <Parameters isList="true" count="0" />
         <SqlCommand>set dateformat dmy
-select * from v_ManagerReport where nState &amp; 2 = 2 and DateComplite &gt;= {sDateBeg} and DateComplite &lt;= {sDateEnd} and bremake = 0 {whereDepotSubDivision}</SqlCommand>
+select MR.*
+from v_ManagerReport MR
+outer apply
+(
+  select top 1
+    U.ID,
+    IsNull(U.bShowAnotherTask, 1) as bShowAnotherTask
+  from Users U
+  where LTrim(RTrim(Lower(U.Name))) = LTrim(RTrim(Lower(System_User)))
+) CurrentUserInfo
+where MR.nState &amp; 2 = 2
+  {whereStatus}
+  and MR.DateComplite &gt;= {sDateBeg}
+  and MR.DateComplite &lt;= {sDateEnd}
+  and MR.bRemake = 0
+  and
+  (
+    CurrentUserInfo.ID is not null
+    and
+    (
+      IsNull(CurrentUserInfo.bShowAnotherTask, 1) = 1
+    or MR.ManagerID = CurrentUserInfo.ID
+    )
+  )
+  {whereDepotSubDivision}</SqlCommand>
       </v_ManagerReport>
       <DepotSubDivision Ref="4" type="Stimulsoft.Report.Dictionary.StiOleDbSource" isKey="true">
         <Alias>DepotSubDivision</Alias>
@@ -65,11 +89,12 @@ select ID, Name, 1 as nOrder from DepotSubDivision
     </DataSources>
     <Relations isList="true" count="0" />
     <Report isRef="0" />
-    <Variables isList="true" count="4">
+    <Variables isList="true" count="5">
       <value>,sDateBeg,sDateBeg,System.String,_x0027_01-01-2025_x0027_,False,False</value>
       <value>,sDateEnd,sDateEnd,System.String,_x0027_01-01-2025_x0027_,False,False</value>
       <value>,sDepotSubDivision,sDepotSubDivision,System.String,,False,False</value>
       <value>,whereDepotSubDivision,whereDepotSubDivision,System.String,,False,False</value>
+      <value>,whereStatus,whereStatus,System.String,,False,False</value>
     </Variables>
   </Dictionary>
   <EngineVersion>EngineV2</EngineVersion>
@@ -634,7 +659,7 @@ select ID, Name, 1 as nOrder from DepotSubDivision
     </Page1>
     <Form1 Ref="45" type="Stimulsoft.Report.Dialogs.StiForm" isKey="true">
       <BackColor>Control</BackColor>
-      <Components isList="true" count="8">
+      <Components isList="true" count="10">
         <DateTimePickerControl1 Ref="46" type="Stimulsoft.Report.Dialogs.StiDateTimePickerControl" isKey="true">
           <BackColor>Window</BackColor>
           <ClientRectangle>24,16,104,20</ClientRectangle>
@@ -700,6 +725,10 @@ select ID, Name, 1 as nOrder from DepotSubDivision
 sDateEnd = "'" + DateTimePickerControl2.Value.ToString("dd.MM.yyyy") + "'";
 sDepotSubDivision = "";
 whereDepotSubDivision = "";
+whereStatus = "";
+
+if (cbStatus.SelectedIndex == 1)
+    whereStatus = "and dbo.f_GetState_Number(MR.nState) &amp; 8 = 8";
 
 if (cbDepotSubDivision.SelectedIndex &gt; 0) {
 	sDepotSubDivision = (string)cbDepotSubDivision.SelectedKey;
@@ -709,13 +738,13 @@ if (cbDepotSubDivision.SelectedIndex &gt; 0) {
 v_ManagerReport.ConnectOnStart = true;
 v_ManagerReport.Disconnect();
 v_ManagerReport.Connect();</ClickEvent>
-          <ClientRectangle>8,72,120,24</ClientRectangle>
+          <ClientRectangle>8,104,120,24</ClientRectangle>
           <Components isList="true" count="0" />
           <ComponentStyle>Style1</ComponentStyle>
           <DialogResult>OK</DialogResult>
           <Font>Microsoft Sans Serif,8,Bold</Font>
           <ForeColor>Black</ForeColor>
-          <Location>8, 72</Location>
+          <Location>8, 104</Location>
           <Name>ButtonControl1</Name>
           <Page isRef="45" />
           <Parent isRef="45" />
@@ -724,13 +753,13 @@ v_ManagerReport.Connect();</ClickEvent>
         </ButtonControl1>
         <ButtonControl2 Ref="51" type="Stimulsoft.Report.Dialogs.StiButtonControl" isKey="true">
           <Cancel>True</Cancel>
-          <ClientRectangle>136,72,128,24</ClientRectangle>
+          <ClientRectangle>136,104,128,24</ClientRectangle>
           <Components isList="true" count="0" />
           <ComponentStyle>Style3</ComponentStyle>
           <Font>Microsoft Sans Serif,8,Bold</Font>
           <ForeColor>Black</ForeColor>
           <Guid>dd009faf8ea64c269ba877e55d9a9b64</Guid>
-          <Location>136, 72</Location>
+          <Location>136, 104</Location>
           <Name>ButtonControl2</Name>
           <Page isRef="45" />
           <Parent isRef="45" />
@@ -771,13 +800,45 @@ v_ManagerReport.Connect();</ClickEvent>
           <Size>160, 20</Size>
           <Text>LookUpBox</Text>
         </cbDepotSubDivision>
+        <LabelControl4 Ref="55" type="Stimulsoft.Report.Dialogs.StiLabelControl" isKey="true">
+          <BackColor>Control</BackColor>
+          <ClientRectangle>8,72,88,20</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Location>8, 72</Location>
+          <Name>LabelControl4</Name>
+          <Page isRef="45" />
+          <Parent isRef="45" />
+          <Size>88, 20</Size>
+          <Text>Статус заказа</Text>
+        </LabelControl4>
+        <cbStatus Ref="56" type="Stimulsoft.Report.Dialogs.StiComboBoxControl" isKey="true">
+          <BackColor>Window</BackColor>
+          <ClientRectangle>104,72,160,20</ClientRectangle>
+          <Components isList="true" count="0" />
+          <DropDownStyle>DropDownList</DropDownStyle>
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Items isList="true" count="2">
+            <value>Запущенные</value>
+            <value>Отгруженные</value>
+          </Items>
+          <Location>104, 72</Location>
+          <Name>cbStatus</Name>
+          <Page isRef="45" />
+          <Parent isRef="45" />
+          <SelectedIndex>0</SelectedIndex>
+          <Size>160, 20</Size>
+          <Text>Запущенные</Text>
+        </cbStatus>
       </Components>
       <Font>Microsoft Sans Serif,8</Font>
       <Guid>90057f411f624538ab63e34a95d34231</Guid>
       <Location>0, 0</Location>
       <Name>Form1</Name>
       <Report isRef="0" />
-      <Size>280, 128</Size>
+      <Size>280, 160</Size>
       <Text>Выберите временной интервал</Text>
     </Form1>
   </Pages>

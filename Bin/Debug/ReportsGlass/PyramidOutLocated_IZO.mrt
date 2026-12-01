@@ -1,0 +1,584 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<StiSerializer version="1.02" type="Net" application="StiReport">
+  <Dictionary Ref="1" type="Dictionary" isKey="true">
+    <BusinessObjects isList="true" count="0" />
+    <Databases isList="true" count="1">
+      <Connection Ref="2" type="Stimulsoft.Report.Dictionary.StiOleDbDatabase" isKey="true">
+        <Alias>Connection</Alias>
+        <ConnectionStringEncrypted>4GzRg+9U6qTLSeGA6kzgbtlW1UhGV9PRaU195GNc9iffbGmvTwyrjGtP/cnoFOGzjdLRr0ZNAaRiQ81MxBhj+41w30xGQfOZbFs18GpMsZvVyPkJxktryMtM/aVibCJj13hlSFVoMQXtCKGQ+QBij+PIU+vvXUKFfBO9hGdxog/EeMEJW0u7lfBthPBhRKAb1HjN62FXu/FpW81sw2zsL8I6mWlNS9nxwx5F8GcYYg/fWFOJW0tDiWlJLZzpbOTrkHBzSMhUm/VGXCX0ZwhiRp5guy1iaHq8chOh3OQAYWrCVn8JZ03j/GdF1b3rAOG7yvLLLUNsQQnhCNmY50k1e8Q05w/FFtnI4UqlgeottCfEVnVIxnRahcIQnORzGSUv3DhTAkts081rX3mJ8kSkE/Q=</ConnectionStringEncrypted>
+        <Name>Connection</Name>
+      </Connection>
+    </Databases>
+    <DataSources isList="true" count="3">
+      <Clients Ref="3" type="Stimulsoft.Report.Dictionary.StiOleDbSource" isKey="true">
+        <Alias>Clients</Alias>
+        <Columns isList="true" count="3">
+          <value>nOrder,System.Int32</value>
+          <value>GUID,System.Guid</value>
+          <value>Name,System.String</value>
+        </Columns>
+        <CommandTimeout>30</CommandTimeout>
+        <Dictionary isRef="1" />
+        <Key>4a82a285225f476b982fa22c225e5d1e</Key>
+        <Name>Clients</Name>
+        <NameInSource>Connection</NameInSource>
+        <Parameters isList="true" count="0" />
+        <SqlCommand>select 0 as nOrder, '00000000-0000-0000-0000-000000000000' as GUID, 'Все' as Name
+
+union all
+
+select 1 as nOrder, GUID, Name
+	from Client
+	where Type = 4
+	  and Len(Name) &gt; 0
+	order by nOrder, Name</SqlCommand>
+      </Clients>
+      <DepotSubDivision Ref="4" type="Stimulsoft.Report.Dictionary.StiOleDbSource" isKey="true">
+        <Alias>DepotSubDivision</Alias>
+        <Columns isList="true" count="3">
+          <value>ID,System.Int32</value>
+          <value>Name,System.String</value>
+          <value>nOrder,System.Int32</value>
+        </Columns>
+        <CommandTimeout>30</CommandTimeout>
+        <Dictionary isRef="1" />
+        <Key>ef2699f16e914214b0d820d0f9ed49af</Key>
+        <Name>DepotSubDivision</Name>
+        <NameInSource>Connection</NameInSource>
+        <Parameters isList="true" count="0" />
+        <SqlCommand>select -1 as ID, 'Все' as Name, -1 as nOrder
+union
+select 0  as ID, 'Без подразделения' as Name, 0 as nOrder
+union
+select ID, Name, 1 as nOrder from DepotSubDivision
+order by nOrder</SqlCommand>
+      </DepotSubDivision>
+      <v_PyramidReturn Ref="5" type="Stimulsoft.Report.Dictionary.StiOleDbSource" isKey="true">
+        <Alias>v_PyramidReturn</Alias>
+        <Columns isList="true" count="16">
+          <value>ID,System.Int32</value>
+          <value>PyramidName,System.String</value>
+          <value>bReturned,System.Boolean</value>
+          <value>idShip,System.Int32</value>
+          <value>guidShip,System.Guid</value>
+          <value>idClient,System.Int32</value>
+          <value>guidClient,System.Guid</value>
+          <value>ClientName,System.String</value>
+          <value>idClientParent,System.Int32</value>
+          <value>DepotSubDivisionName,System.String</value>
+          <value>DepotSubDivisionID,System.Int32</value>
+          <value>DateLastShip,System.DateTime</value>
+          <value>CountDayInClient,System.Int32</value>
+          <value>DateReturn,System.DateTime</value>
+          <value>Addresses,System.String</value>
+          <value>TimePyramid,System.DateTime</value>
+        </Columns>
+        <CommandTimeout>120</CommandTimeout>
+        <ConnectOnStart>False</ConnectOnStart>
+        <Dictionary isRef="1" />
+        <Key>8d427c2a7fcd4bcdad813d6658adf16a</Key>
+        <Name>v_PyramidReturn</Name>
+        <NameInSource>Connection</NameInSource>
+        <Parameters isList="true" count="0" />
+        <SqlCommand>select
+	subquery.*,
+  substring(( 
+select distinct ',' + case when Len(T.AddressDelivery) &gt; 0 then T.AddressDelivery else IsNull(DA.Name, '') end
+    from         PyramidCompleted PC
+      inner join BarCode         B  on B.idPyramidCompleted = PC.ID
+      inner join Project         P  on P.ID = B.idProject
+      inner join Task            T  on P.idTask = T.ID
+      left  join DeliveryAddress DA on DA.ID = T.idDeliveryAddress
+    where PC.guidClient   = subquery.guidClient
+      and PC.guidShip     = subquery.guidShip
+      and PC.idPyramidOut = subquery.ID
+    for xml path('')), 2, 1024) as Addresses
+from (
+select
+	PO.ID,
+	PO.BarCode as PyramidName,
+	IsNull(PO.bReturned, 1) as bReturned,
+	SH.ID as idShip,
+	SH.GUID as guidShip,
+	IsNull(CL.ID, 0) as idClient,
+	CL.GUID as guidClient,
+	case when IsNull(PO.bReturned, 0) = 1 then IsNull(DSD.Name, 'ООО "ИЗОЛЮКС"') else IsNull(dbo.f_GetClientsOnPyramid(PO.ID), '') end as ClientName,
+	IsNull(CLP.ID, 0) as idClientParent,
+	DSD.Name as DepotSubDivisionName,
+	case when IsNull(PO.bReturned, 0) = 1 then DSD.ID else 0 end as DepotSubDivisionID,
+	Max(SH.Date) as DateLastShip,
+	DateDiff(dd,Max(SH.Date), dbo.f_TruncDate(GetDate())) as CountDayInClient,
+    PO.DateReturn,
+    PC.TimePyramid
+  from        PyramidOut       PO
+    left join Ship             SH  on SH.GUID         = PO.guidShip_Last
+    left join PyramidCompleted PC  on PC.guidShip     = SH.GUID
+                and PC.idPyramidOut = PO.ID
+    left join Client           CL  on CL.GUID         = PC.guidClient
+    Left join Client           CLP on CLP.ID          = CL.idClient_Parent
+    left join DepotSubDivision DSD on DSD.GUID        = PO.guidDepotsubDivision
+  where IsNull(PO.bHide, 0) = 0 {sWhere}
+  group by
+    PO.ID,
+    PO.BarCode,
+    PO.bReturned,
+    SH.ID,
+    SH.GUID,
+    CL.ID,
+    CL.GUID,
+    CL.Name,
+    CLP.ID,
+    DSD.Name,
+    DSD.ID,
+    PO.DateReturn,
+    PC.TimePyramid
+  ) subquery</SqlCommand>
+      </v_PyramidReturn>
+    </DataSources>
+    <Relations isList="true" count="0" />
+    <Report isRef="0" />
+    <Resources isList="true" count="0" />
+    <UserFunctions isList="true" count="0" />
+    <Variables isList="true" count="1">
+      <value>,sWhere,sWhere,,System.String,,False,False,False,False</value>
+    </Variables>
+  </Dictionary>
+  <EngineVersion>EngineV2</EngineVersion>
+  <GlobalizationStrings isList="true" count="0" />
+  <Key>40a56f5f772448d19010fa2bdd0cc283</Key>
+  <MetaTags isList="true" count="0" />
+  <Pages isList="true" count="2">
+    <Page1 Ref="6" type="Page" isKey="true">
+      <Border>None;Black;2;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Components isList="true" count="5">
+        <ReportTitleBand1 Ref="7" type="ReportTitleBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0,0.4,20,2.4</ClientRectangle>
+          <Components isList="true" count="2">
+            <Text4 Ref="8" type="Text" isKey="true">
+              <Border>AdvBlack;2;None;Black;1;None;Black;1;None;Black;1;None;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0,1.2,19,1.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,14</Font>
+              <Guid>018944bb7434446e823c9be73cf7688a</Guid>
+              <HorAlignment>Width</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text4</Name>
+              <Page isRef="6" />
+              <Parent isRef="7" />
+              <Text>Отчёт
+Местонахождение пирамид на {Today.ToString("dd.MM.yyyy")}г.</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text4>
+            <Text20 Ref="9" type="Text" isKey="true">
+              <Brush>EmptyBrush</Brush>
+              <CanBreak>True</CanBreak>
+              <ClientRectangle>0,0,20,1</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,12</Font>
+              <Guid>3586d8c0697b4d7385b0ebe8c3c12166</Guid>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text20</Name>
+              <Page isRef="6" />
+              <Parent isRef="7" />
+              <Text>ООО "ИЗОЛЮКС" Общество с Ограниченной Ответственностью "ИЗОЛЮКС" 105066, г. Москва, Спартаковская ул., д.19, стр. 3А, этаж 1, пом. 118, офис 6Д</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>,,,,WordWrap=True,A=0</TextOptions>
+              <Type>Expression</Type>
+            </Text20>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <Expressions isList="true" count="0" />
+          <Name>ReportTitleBand1</Name>
+          <Page isRef="6" />
+          <Parent isRef="6" />
+        </ReportTitleBand1>
+        <GroupHeaderBand4 Ref="10" type="GroupHeaderBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0,3.6,20,1.6</ClientRectangle>
+          <Components isList="true" count="4">
+            <Text7 Ref="11" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0,0,3.6,0.8</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Times New Roman,12,Bold</Font>
+              <Guid>eb54da248b764e22a56747bf8c836687</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text7</Name>
+              <Page isRef="6" />
+              <Parent isRef="10" />
+              <Text>{v_PyramidReturn.DepotSubDivisionName}</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text7>
+            <Text21 Ref="12" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0,0.8,3.6,0.8</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Times New Roman,12,Bold</Font>
+              <Guid>994a847845a44f9e90117ce4a900c8ef</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text21</Name>
+              <Page isRef="6" />
+              <Parent isRef="10" />
+              <Text>Пир. №</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text21>
+            <Text22 Ref="13" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>3.6,0.8,13,0.8</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Times New Roman,12,Bold</Font>
+              <Guid>d9419f9c64b34ea8b2c1c6ec75221c98</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text22</Name>
+              <Page isRef="6" />
+              <Parent isRef="10" />
+              <Text>Текущее расположение</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text22>
+            <Text24 Ref="14" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>16.6,0.8,3.4,0.8</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Times New Roman,12,Bold</Font>
+              <Guid>1ef57ae35c6a43aa9f81e96efeeba311</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text24</Name>
+              <Page isRef="6" />
+              <Parent isRef="10" />
+              <Text>Дата</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text24>
+          </Components>
+          <Condition>{v_PyramidReturn.DepotSubDivisionID}</Condition>
+          <Conditions isList="true" count="0" />
+          <Expressions isList="true" count="0" />
+          <Guid>94050ca6aabb4b24911c59b9d5f58493</Guid>
+          <Name>GroupHeaderBand4</Name>
+          <Page isRef="6" />
+          <Parent isRef="6" />
+        </GroupHeaderBand4>
+        <DataBand1 Ref="15" type="DataBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0,6,20,0.4</ClientRectangle>
+          <Components isList="true" count="3">
+            <Text1 Ref="16" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <CanGrow>True</CanGrow>
+              <ClientRectangle>16.6,0,3.4,0.4</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,12</Font>
+              <GrowToHeight>True</GrowToHeight>
+              <Guid>f5dce4a8d0de42a8930170cf1bd0a525</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text1</Name>
+              <Page isRef="6" />
+              <Parent isRef="15" />
+              <Text>{IIF(v_PyramidReturn.bReturned, v_PyramidReturn.DateReturn.ToString("dd.MM.yyyy"), v_PyramidReturn.TimePyramid.ToString("dd.MM.yyyy"))}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>,,,,WordWrap=True,A=0</TextOptions>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text1>
+            <Text12 Ref="17" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <CanGrow>True</CanGrow>
+              <ClientRectangle>0,0,3.6,0.4</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,12</Font>
+              <GrowToHeight>True</GrowToHeight>
+              <Guid>d5d9fffc3b894cd7ac9f32ce4eae80cd</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text12</Name>
+              <Page isRef="6" />
+              <Parent isRef="15" />
+              <Text>{v_PyramidReturn.PyramidName}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>,,,,WordWrap=True,A=0</TextOptions>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text12>
+            <Text17 Ref="18" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <CanGrow>True</CanGrow>
+              <ClientRectangle>3.6,0,13,0.4</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,12</Font>
+              <GrowToHeight>True</GrowToHeight>
+              <Guid>4577035590e649d98867edcf1faf5b5b</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text17</Name>
+              <Page isRef="6" />
+              <Parent isRef="15" />
+              <Text>{v_PyramidReturn.ClientName}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>,,,,WordWrap=True,A=0</TextOptions>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text17>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <DataRelationName isNull="true" />
+          <DataSourceName>v_PyramidReturn</DataSourceName>
+          <Expressions isList="true" count="0" />
+          <Filters isList="true" count="0" />
+          <Name>DataBand1</Name>
+          <Page isRef="6" />
+          <Parent isRef="6" />
+          <Sort isList="true" count="6">
+            <value>ASC</value>
+            <value>PyramidName</value>
+            <value>ASC</value>
+            <value>ClientName</value>
+            <value>ASC</value>
+            <value>bReturned</value>
+          </Sort>
+        </DataBand1>
+        <GroupFooterBand1 Ref="19" type="GroupFooterBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0,7.2,20,0</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Conditions isList="true" count="0" />
+          <Expressions isList="true" count="0" />
+          <Name>GroupFooterBand1</Name>
+          <Page isRef="6" />
+          <Parent isRef="6" />
+        </GroupFooterBand1>
+        <ReportSummaryBand2 Ref="20" type="ReportSummaryBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0,8,20,1.6</ClientRectangle>
+          <Components isList="true" count="1">
+            <Text6 Ref="21" type="Text" isKey="true">
+              <Brush>EmptyBrush</Brush>
+              <ClientRectangle>0,0.6,29.2,1.4</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,12</Font>
+              <Guid>3552017278a94779956f82112e3954f4</Guid>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text6</Name>
+              <Page isRef="6" />
+              <Parent isRef="20" />
+              <Text>Контролер_____________________    ________________     ________________________________	
+                           должность                           подпись                            расшифровка подписи	
+
+</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+            </Text6>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <Expressions isList="true" count="0" />
+          <Guid>49d6da1af6484e4fb29bd5062cbd5f94</Guid>
+          <Name>ReportSummaryBand2</Name>
+          <Page isRef="6" />
+          <Parent isRef="6" />
+        </ReportSummaryBand2>
+      </Components>
+      <Conditions isList="true" count="0" />
+      <Expressions isList="true" count="0" />
+      <Guid>7f8a90505dfd446a911cb657a37e7005</Guid>
+      <Margins>0.5,0.5,0.5,1</Margins>
+      <Name>Page1</Name>
+      <PageHeight>29.7</PageHeight>
+      <PageWidth>21</PageWidth>
+      <Report isRef="0" />
+      <TitleBeforeHeader>True</TitleBeforeHeader>
+    </Page1>
+    <Form1 Ref="22" type="Stimulsoft.Report.Dialogs.StiForm" isKey="true">
+      <BackColor>Control</BackColor>
+      <Components isList="true" count="5">
+        <cbDepotSubDivision Ref="23" type="Stimulsoft.Report.Dialogs.StiLookUpBoxControl" isKey="true">
+          <BackColor>Window</BackColor>
+          <ClientRectangle>8,24,224,20</ClientRectangle>
+          <Components isList="true" count="0" />
+          <DropDownStyle>DropDownList</DropDownStyle>
+          <Expressions isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Guid>ef84aa44241d4f1c8381079ad9ee8b12</Guid>
+          <Items isList="true" count="0" />
+          <ItemsBinding>DepotSubDivision.Name</ItemsBinding>
+          <Keys isList="true" count="0" />
+          <KeysBinding>DepotSubDivision.ID</KeysBinding>
+          <Location>8, 24</Location>
+          <Name>cbDepotSubDivision</Name>
+          <Page isRef="22" />
+          <Parent isRef="22" />
+          <SelectedItemBinding>DepotSubDivision.Name</SelectedItemBinding>
+          <SelectedKeyBinding>DepotSubDivision.ID</SelectedKeyBinding>
+          <Size>224, 20</Size>
+          <Text>LookUpBox</Text>
+        </cbDepotSubDivision>
+        <ButtonControl1 Ref="24" type="Stimulsoft.Report.Dialogs.StiButtonControl" isKey="true">
+          <ClickEvent>if (cbDepotSubDivision.SelectedIndex &gt; 1)
+  sWhere = " and DSD.ID = " + cbDepotSubDivision.SelectedKey;
+
+if (cbClient.SelectedIndex &gt; 0)
+	sWhere += " and CL.GUID = '" + cbClient.SelectedKey + "' and bReturned = 0";
+
+v_PyramidReturn.ConnectOnStart = true;
+v_PyramidReturn.Disconnect();
+v_PyramidReturn.Connect();
+</ClickEvent>
+          <ClientRectangle>256,32,80,22</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Default>True</Default>
+          <DialogResult>OK</DialogResult>
+          <Expressions isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Guid>e598b077413845b495c0b6d32c53bacf</Guid>
+          <Location>256, 32</Location>
+          <Name>ButtonControl1</Name>
+          <Page isRef="22" />
+          <Parent isRef="22" />
+          <Size>80, 22</Size>
+          <Text>Показать</Text>
+        </ButtonControl1>
+        <LabelControl2 Ref="25" type="Stimulsoft.Report.Dialogs.StiLabelControl" isKey="true">
+          <BackColor>Control</BackColor>
+          <ClientRectangle>8,8,216,16</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Expressions isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Guid>acfe277cab9b4577ab55ef6261aac564</Guid>
+          <Location>8, 8</Location>
+          <Name>LabelControl2</Name>
+          <Page isRef="22" />
+          <Parent isRef="22" />
+          <Size>216, 16</Size>
+          <Text>Подразделение</Text>
+          <TextAlign>MiddleLeft</TextAlign>
+        </LabelControl2>
+        <LabelControl4 Ref="26" type="Stimulsoft.Report.Dialogs.StiLabelControl" isKey="true">
+          <BackColor>Control</BackColor>
+          <ClientRectangle>8,48,216,16</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Expressions isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Guid>17101cd84e52473695b1cd5ec44452d8</Guid>
+          <Location>8, 48</Location>
+          <Name>LabelControl4</Name>
+          <Page isRef="22" />
+          <Parent isRef="22" />
+          <Size>216, 16</Size>
+          <Text>Клиент</Text>
+          <TextAlign>MiddleLeft</TextAlign>
+        </LabelControl4>
+        <cbClient Ref="27" type="Stimulsoft.Report.Dialogs.StiLookUpBoxControl" isKey="true">
+          <BackColor>Window</BackColor>
+          <ClientRectangle>8,64,224,20</ClientRectangle>
+          <Components isList="true" count="0" />
+          <DropDownStyle>DropDownList</DropDownStyle>
+          <DropDownWidth>200</DropDownWidth>
+          <Expressions isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Guid>5111ed4afb7a457eba5eb6bb9f82cba2</Guid>
+          <Items isList="true" count="0" />
+          <ItemsBinding>Clients.Name</ItemsBinding>
+          <Keys isList="true" count="0" />
+          <KeysBinding>Clients.GUID</KeysBinding>
+          <Location>8, 64</Location>
+          <MaxDropDownItems>16</MaxDropDownItems>
+          <Name>cbClient</Name>
+          <Page isRef="22" />
+          <Parent isRef="22" />
+          <SelectedItemBinding>Clients.Name</SelectedItemBinding>
+          <SelectedKeyBinding>Clients.GUID</SelectedKeyBinding>
+          <Size>224, 20</Size>
+          <Text>LookUpBox</Text>
+        </cbClient>
+      </Components>
+      <Expressions isList="true" count="0" />
+      <Font>Microsoft Sans Serif,8</Font>
+      <Guid>65aaa932efa84a009c7a02d2cc4d7b72</Guid>
+      <Location>0, 0</Location>
+      <Name>Form1</Name>
+      <Report isRef="0" />
+      <Size>360, 120</Size>
+      <Text>Выберите подразделение</Text>
+    </Form1>
+  </Pages>
+  <ReferencedAssemblies isList="true" count="8">
+    <value>System.Dll</value>
+    <value>System.Drawing.Dll</value>
+    <value>System.Windows.Forms.Dll</value>
+    <value>System.Data.Dll</value>
+    <value>System.Xml.Dll</value>
+    <value>Stimulsoft.Controls.Dll</value>
+    <value>Stimulsoft.Base.Dll</value>
+    <value>Stimulsoft.Report.Dll</value>
+  </ReferencedAssemblies>
+  <ReportAlias>Report</ReportAlias>
+  <ReportChanged>8/21/2026 12:27:06 PM</ReportChanged>
+  <ReportCreated>12/20/2016 2:33:21 PM</ReportCreated>
+  <ReportFile>C:\Program Files\PrimeSoft\Glass\ReportsGlass\PyramidOutLocated_IZO.mrt</ReportFile>
+  <ReportGuid>384e4d105c49407eacf62a8a8795a8b0</ReportGuid>
+  <ReportName>Report</ReportName>
+  <ReportUnit>Centimeters</ReportUnit>
+  <ReportVersion>2024.1.2.0</ReportVersion>
+  <Script>using System;
+using System.Drawing;
+using System.Windows.Forms;
+using System.Data;
+using Stimulsoft.Controls;
+using Stimulsoft.Base.Drawing;
+using Stimulsoft.Report;
+using Stimulsoft.Report.Dialogs;
+using Stimulsoft.Report.Components;
+
+namespace Reports
+{
+    public class Report : Stimulsoft.Report.StiReport
+    {
+        public Report()        {
+            this.InitializeComponent();
+        }
+
+        #region StiReport Designer generated code - do not modify
+		#endregion StiReport Designer generated code - do not modify
+    }
+}
+</Script>
+  <ScriptLanguage>CSharp</ScriptLanguage>
+  <Styles isList="true" count="0" />
+</StiSerializer>

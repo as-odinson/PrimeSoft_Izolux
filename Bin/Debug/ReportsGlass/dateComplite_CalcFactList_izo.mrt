@@ -1,0 +1,1051 @@
+{
+  "ReportVersion": "2024.1.2.0",
+  "ReportGuid": "11fe45a9e3414f2c89067578416443f0",
+  "ReportName": "Report",
+  "ReportAlias": "Report",
+  "ReportCreated": "/Date(1725955981000+0300)/",
+  "ReportChanged": "/Date(1789558631756+0300)/",
+  "EngineVersion": "EngineV2",
+  "ReportUnit": "HundredthsOfInch",
+  "Script": "using System;\r\nusing System.Drawing;\r\nusing System.Windows.Forms;\r\nusing System.Data;\r\nusing Stimulsoft.Controls;\r\nusing Stimulsoft.Base.Drawing;\r\nusing Stimulsoft.Report;\r\nusing Stimulsoft.Report.Dialogs;\r\nusing Stimulsoft.Report.Components;\r\n\r\nnamespace Reports\r\n{\r\n    public class Report : Stimulsoft.Report.StiReport\r\n    {\r\n        public Report()        {\r\n            this.InitializeComponent();\r\n        }\r\n\r\n\t\tprivate string ToText(string x) { return x; }\r\n\t\tprivate string ToText(double x) { return x.ToString(); }\r\n\t\tprivate string ToText(double x, int y) { return x.ToString(\"F\" + y.ToString()); }\r\n\t\tprivate string ToText(DateTime x, string y) { return x.ToString(y); }\r\n\t\tprivate string Trim(string st) { return st.Trim(); }\r\n\t\tprivate string TrimRight(string st) { return st.TrimEnd(); }\r\n\t\tprivate string TrimLeft(string st) { return st.TrimStart(); }\r\n\t\tprivate string UpperCase(string st) { return st.ToUpper(); }\r\n\t\tprivate string LowerCase(string st) { return st.ToLower(); }\r\n\t\tprivate bool IsNull1(object obj) { return obj == null || obj == DBNull.Value; }\r\n\t\tprivate DateTime DateValue(object obj) { return (DateTime)Stimulsoft.Base.StiConvert.ChangeType(obj, typeof(DateTime), true); }\r\n\r\n        #region StiReport Designer generated code - do not modify\r\n\t\t#endregion StiReport Designer generated code - do not modify\r\n    }\r\n}\r\n",
+  "MetaTags": {
+    "0": {
+      "Name": "InternalVersion",
+      "Tag": "2017.1.11.0"
+    }
+  },
+  "ReferencedAssemblies": {
+    "0": "System.Dll",
+    "1": "System.Drawing.Dll",
+    "2": "System.Windows.Forms.Dll",
+    "3": "System.Data.Dll",
+    "4": "System.Xml.Dll",
+    "5": "Stimulsoft.Controls.Dll",
+    "6": "Stimulsoft.Base.Dll",
+    "7": "Stimulsoft.Report.Dll"
+  },
+  "Dictionary": {
+    "Variables": {
+      "0": {
+        "Value": "'01.01.2010'",
+        "Name": "sDateBeg",
+        "Alias": "sDateBeg",
+        "Type": "System.String"
+      },
+      "1": {
+        "Value": "'01.01.2010'",
+        "Name": "sDateEnd",
+        "Alias": "sDateEnd",
+        "Type": "System.String"
+      },
+      "2": {
+        "Name": "sDepotSubDivision",
+        "Alias": "sDepotSubDivision",
+        "Type": "System.String"
+      }
+    },
+    "DataSources": {
+      "0": {
+        "Ident": "StiOleDbSource",
+        "Name": "v_CalcFactList",
+        "Alias": "v_CalcFactList",
+        "Key": "25798fafc2324d6e967dce9e6f1a968b",
+        "Columns": {
+          "0": {
+            "Name": "NumCalcFact",
+            "Index": -1,
+            "NameInSource": "NumCalcFact",
+            "Alias": "NumCalcFact",
+            "Type": "System.String"
+          },
+          "1": {
+            "Name": "AccountNum",
+            "Index": -1,
+            "NameInSource": "AccountNum",
+            "Alias": "AccountNum",
+            "Type": "System.String"
+          },
+          "2": {
+            "Name": "iAccountNum",
+            "Index": -1,
+            "NameInSource": "iAccountNum",
+            "Alias": "iAccountNum",
+            "Type": "System.Int32"
+          },
+          "3": {
+            "Name": "Price",
+            "Index": -1,
+            "NameInSource": "Price",
+            "Alias": "Price",
+            "Type": "System.Double"
+          },
+          "4": {
+            "Name": "SumNoNDS",
+            "Index": -1,
+            "NameInSource": "SumNoNDS",
+            "Alias": "SumNoNDS",
+            "Type": "System.Decimal"
+          },
+          "5": {
+            "Name": "SumNDS",
+            "Index": -1,
+            "NameInSource": "SumNDS",
+            "Alias": "SumNDS",
+            "Type": "System.Decimal"
+          },
+          "6": {
+            "Name": "ClientName",
+            "Index": -1,
+            "NameInSource": "ClientName",
+            "Alias": "ClientName",
+            "Type": "System.String"
+          },
+          "7": {
+            "Name": "Date",
+            "Index": -1,
+            "NameInSource": "Date",
+            "Alias": "Date",
+            "Type": "System.DateTime"
+          },
+          "8": {
+            "Name": "DateComplite",
+            "Index": -1,
+            "NameInSource": "DateComplite",
+            "Alias": "DateComplite",
+            "Type": "System.DateTime"
+          },
+          "9": {
+            "Name": "idDepotSubDivision",
+            "Index": -1,
+            "NameInSource": "idDepotSubDivision",
+            "Alias": "idDepotSubDivision",
+            "Type": "System.Int32"
+          },
+          "10": {
+            "Name": "SubDivisionName",
+            "Index": -1,
+            "NameInSource": "SubDivisionName",
+            "Alias": "SubDivisionName",
+            "Type": "System.String"
+          },
+          "11": {
+            "Name": "DateShip",
+            "Index": -1,
+            "NameInSource": "DateShip",
+            "Alias": "DateShip",
+            "Type": "System.DateTime"
+          }
+        },
+        "NameInSource": "c157",
+        "ConnectOnStart": false,
+        "SqlCommand": "set dateformat dmy\r\nselect * from v_CalcFactList_izo where DateComplite >= {sDateBeg} and DateComplite < {sDateEnd} {sDepotSubDivision}"
+      },
+      "1": {
+        "Ident": "StiOleDbSource",
+        "Name": "DepotSubDivision",
+        "Alias": "DepotSubDivision",
+        "Key": "fb3070d1e061408096df97445ab79afc",
+        "Columns": {
+          "0": {
+            "Name": "ID",
+            "Index": -1,
+            "NameInSource": "ID",
+            "Alias": "ID",
+            "Type": "System.Int32"
+          },
+          "1": {
+            "Name": "Name",
+            "Index": -1,
+            "NameInSource": "Name",
+            "Alias": "Name",
+            "Type": "System.String"
+          },
+          "2": {
+            "Name": "nOrder",
+            "Index": -1,
+            "NameInSource": "nOrder",
+            "Alias": "nOrder",
+            "Type": "System.Int32"
+          }
+        },
+        "NameInSource": "c157",
+        "SqlCommand": "select 0 as ID, 'Все' as Name, 0 as nOrder\r\nunion\r\nselect ID, Name, 1 as nOrder from DepotSubDivision\r\n\torder by nOrder"
+      }
+    },
+    "Databases": {
+      "0": {
+        "Ident": "StiOleDbDatabase",
+        "Name": "c157",
+        "Alias": "c157",
+        "ConnectionStringEncrypted": "4FTRYMVUk4jLXLXJaknkbtka2ctGDqPRaXhZbOWcIkbDVMEoSG2j8GtP7fDhcOCzwtp3C8YDe81iEWVUykniM9/EgS3nUUukbGz9zE1ssZfDUmkJzWjqhWtL/czjCCVj3CDRoedLE7xoSdGQYkRir9laswtGA/OZcxUlwGfYImPVatWhxk3r+Wl/0eTqBKBG2GxpSMZcC81vWv3wZHBiJ5DyuaFiBXMZy0OceGEldyrxbNGM1RjD9eIbycxh2LG7xTj3g09Lo81pSSX0aBjka41q9wlnTNnt8xPVyWQ9tGPCcPevyUxRgeEa5fRjgKI/gHi7z0tP0pnMW83c5IQnZ9xgUwJda6nI4VGh9E7YtRPRWt3tTQXZmUVN/ezp"
+      }
+    }
+  },
+  "Pages": {
+    "0": {
+      "Ident": "StiPage",
+      "Name": "Page1",
+      "Guid": "7b9d41f8069e4d94b9b5b13a34872cb9",
+      "Interaction": {
+        "Ident": "StiInteraction"
+      },
+      "Border": ";;2;;;;;solid:Black",
+      "Brush": "solid:",
+      "Components": {
+        "0": {
+          "Ident": "StiReportTitleBand",
+          "Name": "ReportHeader1",
+          "ClientRectangle": "0,20,777,52.78",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:White",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "Text4",
+              "ClientRectangle": "0,21.67,774.72,29.17",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Книга учёта счетов-фактур"
+              },
+              "VertAlignment": "Center",
+              "Font": ";16;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            }
+          }
+        },
+        "1": {
+          "Ident": "StiPageFooterBand",
+          "Name": "PageFooter1",
+          "ClientRectangle": "0,1077.33,777,41.67",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:White",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "Field2",
+              "ClientRectangle": "511.39,9.72,252.78,20.14",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{PageNofM}"
+              },
+              "HorAlignment": "Right",
+              "Font": ";10;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "Text2",
+              "CanGrow": true,
+              "ClientRectangle": "7.78,11.67,259.17,16.53",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Дата распечатки:  {Today}"
+              },
+              "Font": ";10;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            }
+          }
+        },
+        "2": {
+          "Ident": "StiPageHeaderBand",
+          "Name": "PageHeader1",
+          "ClientRectangle": "0,112.78,777,33.19",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:Gainsboro",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "Text5",
+              "ClientRectangle": "0,10,80,15",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "СФ№"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";10;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "Text6",
+              "ClientRectangle": "80,10,70,15",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Заказ №"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";10;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "Text7",
+              "ClientRectangle": "150,10,230,15",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Клиент"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";10;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "3": {
+              "Ident": "StiText",
+              "Name": "Text8",
+              "ClientRectangle": "620,10,80,15",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Отгрузка"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";10;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "4": {
+              "Ident": "StiText",
+              "Name": "Text3",
+              "ClientRectangle": "700,10,75,15",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Цех"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";10;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "5": {
+              "Ident": "StiText",
+              "Name": "Text9",
+              "ClientRectangle": "540,10,80,15",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Сум.с НДС"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";10;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "6": {
+              "Ident": "StiText",
+              "Name": "Text12",
+              "ClientRectangle": "470,10,70,15",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "НДС"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";10;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "7": {
+              "Ident": "StiText",
+              "Name": "Text13",
+              "ClientRectangle": "380,10,90,15",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Сум.БезНДС"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            }
+          }
+        },
+        "3": {
+          "Ident": "StiGroupHeaderBand",
+          "Name": "GroupHeaderBand1",
+          "ClientRectangle": "0,185.97,777,30",
+          "Interaction": {
+            "Ident": "StiBandInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "Text1",
+              "Guid": "44b0a278154f4ccd9139b36e967933cc",
+              "ClientRectangle": "0,4.03,775,25.35",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Подразделение {v_CalcFactList.SubDivisionName}"
+              },
+              "VertAlignment": "Center",
+              "Font": ";12;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            }
+          },
+          "NewPageBefore": true,
+          "Condition": {
+            "Value": "{v_CalcFactList.SubDivisionName}"
+          }
+        },
+        "4": {
+          "Ident": "StiDataBand",
+          "Name": "Details1",
+          "ClientRectangle": "0,255.97,777,26.88",
+          "Interaction": {
+            "Ident": "StiBandInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:White",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "TLastYearsSales1",
+              "ClientRectangle": "80,4.03,70,15.35",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{v_CalcFactList.AccountNum}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";10;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "TPhone1",
+              "ClientRectangle": "620,4.03,80,15.35",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:dd.MM.yyyy}\", v_CalcFactList.DateComplite)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";10;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "ClientName1",
+              "ClientRectangle": "150,4.03,230,15.35",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{v_CalcFactList.ClientName}"
+              },
+              "VertAlignment": "Center",
+              "Font": ";10;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black"
+            },
+            "3": {
+              "Ident": "StiText",
+              "Name": "DepotSubDivisionName1",
+              "ClientRectangle": "700,4.03,75,15.35",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{v_CalcFactList.SubDivisionName}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";10;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "4": {
+              "Ident": "StiText",
+              "Name": "NumCalcFact1",
+              "ClientRectangle": "0,4.03,80,15.35",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{v_CalcFactList.NumCalcFact}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";10;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black"
+            },
+            "5": {
+              "Ident": "StiText",
+              "Name": "PriceSumNoNDS1",
+              "ClientRectangle": "380,4.03,90,15.35",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{v_CalcFactList.SumNoNDS}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";10;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black",
+              "TextFormat": {
+                "Ident": "StiNumberFormatService",
+                "NegativePattern": 1,
+                "DecimalSeparator": ",",
+                "DecimalDigits": 2,
+                "GroupSeparator": " "
+              },
+              "Type": "Expression"
+            },
+            "6": {
+              "Ident": "StiText",
+              "Name": "PriceSumWithNDS1",
+              "ClientRectangle": "540,4.03,80,15.35",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{v_CalcFactList.SumNoNDS + v_CalcFactList.SumNDS}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";10;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black",
+              "TextFormat": {
+                "Ident": "StiNumberFormatService",
+                "NegativePattern": 1,
+                "DecimalSeparator": ",",
+                "DecimalDigits": 2,
+                "GroupSeparator": " "
+              },
+              "Type": "Expression"
+            },
+            "7": {
+              "Ident": "StiText",
+              "Name": "CalcNDS1",
+              "ClientRectangle": "470,4.03,70,15.35",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{v_CalcFactList.SumNDS}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";10;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black",
+              "TextFormat": {
+                "Ident": "StiNumberFormatService",
+                "NegativePattern": 1,
+                "DecimalSeparator": ",",
+                "DecimalDigits": 2,
+                "GroupSeparator": " "
+              },
+              "Type": "Expression"
+            }
+          },
+          "DataSourceName": "v_CalcFactList",
+          "Sort": {
+            "0": "ASC",
+            "1": "NumCalcFact"
+          }
+        },
+        "5": {
+          "Ident": "StiGroupFooterBand",
+          "Name": "GroupFooterBand1",
+          "ClientRectangle": "0,322.85,777,30",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "Text10",
+              "Guid": "fa60d136a7d5472ea9a0621c568cf1bf",
+              "ClientRectangle": "0,0,305,25.35",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Итого по {v_CalcFactList.SubDivisionName}"
+              },
+              "VertAlignment": "Center",
+              "Font": ";12;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "Text11",
+              "Guid": "f44db72d90a245be98d6c1776db98d5e",
+              "ClientRectangle": "320,0,150,30",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(v_CalcFactList.SumNoNDS)}"
+              },
+              "HorAlignment": "Right",
+              "VertAlignment": "Center",
+              "Font": ";10;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black",
+              "ShrinkFontToFit": true,
+              "TextFormat": {
+                "Ident": "StiNumberFormatService",
+                "NegativePattern": 1,
+                "DecimalSeparator": ",",
+                "DecimalDigits": 2,
+                "GroupSeparator": " "
+              },
+              "Type": "Expression"
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "Text15",
+              "Guid": "46952aa080704cbe96b136a5ce85075b",
+              "ClientRectangle": "540,0,150,30",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(v_CalcFactList.SumNoNDS + v_CalcFactList.SumNDS)}"
+              },
+              "VertAlignment": "Center",
+              "Font": ";10;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black",
+              "ShrinkFontToFit": true,
+              "TextFormat": {
+                "Ident": "StiNumberFormatService",
+                "NegativePattern": 1,
+                "DecimalSeparator": ",",
+                "DecimalDigits": 2,
+                "GroupSeparator": " "
+              },
+              "Type": "Expression"
+            },
+            "3": {
+              "Ident": "StiText",
+              "Name": "Text16",
+              "Guid": "dd0c3dcbf4714f86a24529b7a344e8a7",
+              "ClientRectangle": "470,0,70,30",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(v_CalcFactList.SumNDS)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";10;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black",
+              "ShrinkFontToFit": true,
+              "TextFormat": {
+                "Ident": "StiNumberFormatService",
+                "NegativePattern": 1,
+                "DecimalSeparator": ",",
+                "DecimalDigits": 2,
+                "GroupSeparator": " "
+              },
+              "Type": "Expression"
+            }
+          }
+        },
+        "6": {
+          "Ident": "StiReportSummaryBand",
+          "Name": "ReportFooter1",
+          "ClientRectangle": "0,392.85,777,63.89",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:White",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "Text14",
+              "ClientRectangle": "0,4.03,305,25.35",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Итого по всем подразделениям:"
+              },
+              "Font": ";12;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "Text17",
+              "Guid": "654b7f89502e4b619a6bba8b2886721a",
+              "ClientRectangle": "320,0,150,30",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(v_CalcFactList.SumNoNDS)}"
+              },
+              "HorAlignment": "Right",
+              "VertAlignment": "Center",
+              "Font": ";10;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black",
+              "ShrinkFontToFit": true,
+              "TextFormat": {
+                "Ident": "StiNumberFormatService",
+                "NegativePattern": 1,
+                "DecimalSeparator": ",",
+                "DecimalDigits": 2,
+                "GroupSeparator": " "
+              },
+              "Type": "Expression"
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "Text18",
+              "Guid": "19e58c2e42a14e9eb7a87f710b0e8864",
+              "ClientRectangle": "540,0,150,30",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(v_CalcFactList.SumNoNDS + v_CalcFactList.SumNDS)}"
+              },
+              "VertAlignment": "Center",
+              "Font": ";10;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black",
+              "ShrinkFontToFit": true,
+              "TextFormat": {
+                "Ident": "StiNumberFormatService",
+                "NegativePattern": 1,
+                "DecimalSeparator": ",",
+                "DecimalDigits": 2,
+                "GroupSeparator": " "
+              },
+              "Type": "Expression"
+            },
+            "3": {
+              "Ident": "StiText",
+              "Name": "Text19",
+              "Guid": "d31cfc36170347e2b1f95565e2544bdc",
+              "ClientRectangle": "470,0,70,30",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Sum(v_CalcFactList.SumNDS)}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";10;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black",
+              "ShrinkFontToFit": true,
+              "TextFormat": {
+                "Ident": "StiNumberFormatService",
+                "NegativePattern": 1,
+                "DecimalSeparator": ",",
+                "DecimalDigits": 2,
+                "GroupSeparator": " "
+              },
+              "Type": "Expression"
+            }
+          }
+        }
+      },
+      "TitleBeforeHeader": true,
+      "Watermark": {
+        "TextBrush": "solid:50,0,0,0"
+      },
+      "Margins": {
+        "Left": 25.0,
+        "Right": 25.0,
+        "Top": 25.0,
+        "Bottom": 25.0
+      }
+    },
+    "1": {
+      "Ident": "StiForm",
+      "Name": "Form1",
+      "Guid": "90057f411f624538ab63e34a95d34231",
+      "Brush": "solid:",
+      "Components": {
+        "0": {
+          "Ident": "StiDateTimePickerControl",
+          "Name": "DateTimePickerControl1",
+          "ClientRectangle": "136,16,128,20",
+          "Size": {
+            "Width": 128,
+            "Height": 20
+          },
+          "Location": {
+            "X": "136",
+            "Y": "16"
+          },
+          "BackColor": "Window",
+          "Format": "Short",
+          "MaxDate": "/Date(4133883600000+0300)/",
+          "MinDate": "/Date(946677600000+0200)/",
+          "Value": "/Date(1612904400000+0300)/"
+        },
+        "1": {
+          "Ident": "StiLabelControl",
+          "Name": "LabelControl2",
+          "ClientRectangle": "8,16,120,16",
+          "Size": {
+            "Width": 120,
+            "Height": 16
+          },
+          "Location": {
+            "X": "8",
+            "Y": "16"
+          },
+          "Text": "Выберите дату нач"
+        },
+        "2": {
+          "Ident": "StiButtonControl",
+          "Name": "ButtonControl1",
+          "ClientRectangle": "8,96,120,24",
+          "ClickEvent": {
+            "Script": "sDateBeg = \"'\" + DateTimePickerControl1.Value.ToString(\"dd.MM.yyyy\") + \"'\";\r\nsDateEnd = \"'\" + DateTimePickerControl2.Value.AddDays(1).ToString(\"dd.MM.yyyy\") + \"'\";\r\n\r\n\r\nsDepotSubDivision = \"\";\r\n\r\nif (cbDepot.SelectedIndex > 0)\r\n\tsDepotSubDivision += \"and idDepotSubDivision = \" + cbDepot.SelectedKey + \"\\n\";\r\n\r\nv_CalcFactList.ConnectOnStart = true;\r\nv_CalcFactList.Disconnect();\r\nv_CalcFactList.Connect();"
+          },
+          "ComponentStyle": "Style1",
+          "Size": {
+            "Width": 120,
+            "Height": 24
+          },
+          "Location": {
+            "X": "8",
+            "Y": "96"
+          },
+          "Font": ";;Bold;",
+          "DialogResult": "OK",
+          "Text": "ОК"
+        },
+        "3": {
+          "Ident": "StiButtonControl",
+          "Name": "ButtonControl2",
+          "Guid": "dd009faf8ea64c269ba877e55d9a9b64",
+          "ClientRectangle": "136,96,128,24",
+          "ComponentStyle": "Style3",
+          "Size": {
+            "Width": 128,
+            "Height": 24
+          },
+          "Location": {
+            "X": "136",
+            "Y": "96"
+          },
+          "Font": ";;Bold;",
+          "Cancel": true,
+          "Text": "Отмена"
+        },
+        "4": {
+          "Ident": "StiLookUpBoxControl",
+          "Name": "cbDepot",
+          "Guid": "df3dde6aed5a431fb3278068b7ceb600",
+          "ClientRectangle": "136,64,128,20",
+          "Size": {
+            "Width": 128,
+            "Height": 20
+          },
+          "Location": {
+            "X": "136",
+            "Y": "64"
+          },
+          "BackColor": "Window",
+          "SelectedItemBinding": "DepotSubDivision.Name",
+          "ItemsBinding": "DepotSubDivision.Name",
+          "Text": "LookUpBox",
+          "DropDownStyle": "DropDownList",
+          "KeysBinding": "DepotSubDivision.ID",
+          "SelectedKeyBinding": "DepotSubDivision.ID"
+        },
+        "5": {
+          "Ident": "StiLabelControl",
+          "Name": "LabelControl1",
+          "Guid": "a27bfd0083dd429da97ee24697ca1dde",
+          "ClientRectangle": "8,64,120,16",
+          "Size": {
+            "Width": 120,
+            "Height": 16
+          },
+          "Location": {
+            "X": "8",
+            "Y": "64"
+          },
+          "Text": "Выберите подразд."
+        },
+        "6": {
+          "Ident": "StiDateTimePickerControl",
+          "Name": "DateTimePickerControl2",
+          "Guid": "bcf01c03f0e249488447ce7f05501c6f",
+          "ClientRectangle": "136,40,128,20",
+          "Size": {
+            "Width": 128,
+            "Height": 20
+          },
+          "Location": {
+            "X": "136",
+            "Y": "40"
+          },
+          "BackColor": "Window",
+          "Format": "Short",
+          "MaxDate": "/Date(4133883600000+0300)/",
+          "MinDate": "/Date(946677600000+0200)/",
+          "Value": "/Date(1612904400000+0300)/"
+        },
+        "7": {
+          "Ident": "StiLabelControl",
+          "Name": "LabelControl3",
+          "Guid": "fb364e482d644cfca884abf9b88abb6e",
+          "ClientRectangle": "8,40,120,16",
+          "Size": {
+            "Width": 120,
+            "Height": 16
+          },
+          "Location": {
+            "X": "8",
+            "Y": "40"
+          },
+          "Text": "Выберите дату конца"
+        }
+      },
+      "Size": {
+        "Width": 280,
+        "Height": 152
+      },
+      "Location": {
+        "X": "0",
+        "Y": "0"
+      },
+      "Text": "Выберите временной интервал"
+    }
+  }
+}

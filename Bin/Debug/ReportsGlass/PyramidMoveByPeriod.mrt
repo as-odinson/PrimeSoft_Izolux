@@ -1,0 +1,808 @@
+{
+  "ReportVersion": "2024.1.2.0",
+  "ReportGuid": "a30b87357db24802ab71a763f4d6b1f9",
+  "ReportName": "Report",
+  "ReportAlias": "Report",
+  "ReportCreated": "/Date(1482233601000+0300)/",
+  "ReportChanged": "/Date(1789035706557+0300)/",
+  "EngineVersion": "EngineV2",
+  "Script": "using System;\r\nusing System.Drawing;\r\nusing System.Windows.Forms;\r\nusing System.Data;\r\nusing Stimulsoft.Controls;\r\nusing Stimulsoft.Base.Drawing;\r\nusing Stimulsoft.Report;\r\nusing Stimulsoft.Report.Dialogs;\r\nusing Stimulsoft.Report.Components;\r\n\r\nnamespace Reports\r\n{\r\n    public class Report : Stimulsoft.Report.StiReport\r\n    {\r\n        public Report()\r\n        {\r\n            this.InitializeComponent();\r\n            this.Disposed += Report_Disposed;\r\n        }\r\n\r\n        private void PyramidMove_ProcessExport(object sender, Stimulsoft.Report.Events.StiProcessExportEventArgs e)\r\n        {\r\n            StiReport exportReport = sender as StiReport;\r\n\r\n            if (exportReport == null ||\r\n                (!object.ReferenceEquals(exportReport, this) &&\r\n                 !object.ReferenceEquals(exportReport.CompiledReport, this)))\r\n            {\r\n                return;\r\n            }\r\n\r\n            Stimulsoft.Report.Export.StiExcelExportSettings settings =\r\n                e.ExportSettings as Stimulsoft.Report.Export.StiExcelExportSettings;\r\n\r\n            if (settings == null)\r\n                return;\r\n\r\n            settings.ExportDataOnly = true;\r\n            settings.ExportObjectFormatting = true;\r\n        }\r\n\r\n        private void Report_Disposed(object sender, EventArgs e)\r\n        {\r\n            StiOptions.Engine.GlobalEvents.ProcessExport -= PyramidMove_ProcessExport;\r\n        }\r\n\r\n        #region StiReport Designer generated code - do not modify\r\n\t\t#endregion StiReport Designer generated code - do not modify\r\n    }\r\n}\r\n",
+  "ReferencedAssemblies": {
+    "0": "System.Dll",
+    "1": "System.Drawing.Dll",
+    "2": "System.Windows.Forms.Dll",
+    "3": "System.Data.Dll",
+    "4": "System.Xml.Dll",
+    "5": "Stimulsoft.Controls.Dll",
+    "6": "Stimulsoft.Base.Dll",
+    "7": "Stimulsoft.Report.Dll"
+  },
+  "BeginRenderEvent": {
+    "Script": "nCountLimitPyramid = 0;\r\n\r\nStiOptions.Engine.GlobalEvents.ProcessExport -= PyramidMove_ProcessExport;\r\nStiOptions.Engine.GlobalEvents.ProcessExport += PyramidMove_ProcessExport;\r\n"
+  },
+  "Dictionary": {
+    "Variables": {
+      "0": {
+        "Value": "'01.03.2025'",
+        "Name": "sDateBeg",
+        "Alias": "sDateBeg",
+        "Type": "System.String"
+      },
+      "1": {
+        "Value": "'01.03.2025'",
+        "Name": "sDateEnd",
+        "Alias": "sDateEnd",
+        "Type": "System.String"
+      },
+      "2": {
+        "Name": "nCountLimitPyramid",
+        "Alias": "nCountLimitPyramid",
+        "Type": "System.Int64"
+      }
+    },
+    "DataSources": {
+      "0": {
+        "Ident": "StiOleDbSource",
+        "Name": "v_PyramidMove",
+        "Alias": "v_PyramidMove",
+        "Key": "8d31ced7f1c44e059074dc89e29bdfff",
+        "Columns": {
+          "0": {
+            "Name": "idPyramidOut",
+            "Index": -1,
+            "NameInSource": "idPyramidOut",
+            "Alias": "idPyramidOut",
+            "Type": "System.Int32"
+          },
+          "1": {
+            "Name": "BarCode",
+            "Index": -1,
+            "NameInSource": "BarCode",
+            "Alias": "BarCode",
+            "Type": "System.String"
+          },
+          "2": {
+            "Name": "TimePyramid",
+            "Index": -1,
+            "NameInSource": "TimePyramid",
+            "Alias": "TimePyramid",
+            "Type": "System.DateTime"
+          },
+          "3": {
+            "Name": "bReturned",
+            "Index": -1,
+            "NameInSource": "bReturned",
+            "Alias": "bReturned",
+            "Type": "System.Boolean"
+          },
+          "4": {
+            "Name": "idClient",
+            "Index": -1,
+            "NameInSource": "idClient",
+            "Alias": "idClient",
+            "Type": "System.Int32"
+          },
+          "5": {
+            "Name": "ShipState",
+            "Index": -1,
+            "NameInSource": "ShipState",
+            "Alias": "ShipState",
+            "Type": "System.String"
+          },
+          "6": {
+            "Name": "ClientName",
+            "Index": -1,
+            "NameInSource": "ClientName",
+            "Alias": "ClientName",
+            "Type": "System.String"
+          },
+          "7": {
+            "Name": "ClientLimitPyramid",
+            "Index": -1,
+            "NameInSource": "ClientLimitPyramid",
+            "Alias": "ClientLimitPyramid",
+            "Type": "System.Int32"
+          },
+          "8": {
+            "Name": "DepotSubDivisionName",
+            "Index": -1,
+            "NameInSource": "DepotSubDivisionName",
+            "Alias": "DepotSubDivisionName",
+            "Type": "System.String"
+          },
+          "9": {
+            "Name": "DepotSubDivisionID",
+            "Index": -1,
+            "NameInSource": "DepotSubDivisionID",
+            "Alias": "DepotSubDivisionID",
+            "Type": "System.Int32"
+          },
+          "10": {
+            "Name": "idShip",
+            "Index": -1,
+            "NameInSource": "idShip",
+            "Alias": "idShip",
+            "Type": "System.Int32"
+          },
+          "11": {
+            "Name": "CountDayInClient",
+            "Index": -1,
+            "NameInSource": "CountDayInClient",
+            "Alias": "CountDayInClient",
+            "Type": "System.Int32"
+          },
+          "12": {
+            "Name": "TransportDate",
+            "Index": -1,
+            "NameInSource": "TransportDate",
+            "Alias": "TransportDate",
+            "Type": "System.DateTime"
+          },
+          "13": {
+            "Name": "DeliveryAddress",
+            "Index": -1,
+            "NameInSource": "DeliveryAddress",
+            "Alias": "DeliveryAddress",
+            "Type": "System.String"
+          },
+          "14": {
+            "Name": "DateShip",
+            "Index": -1,
+            "NameInSource": "DateShip",
+            "Alias": "DateShip",
+            "Type": "System.DateTime"
+          },
+          "15": {
+            "Name": "TimeShip",
+            "Index": -1,
+            "NameInSource": "TimeShip",
+            "Alias": "TimeShip",
+            "Type": "System.String"
+          },
+          "16": {
+            "Name": "DateReturn",
+            "Index": -1,
+            "NameInSource": "DateReturn",
+            "Alias": "DateReturn",
+            "Type": "System.String"
+          },
+          "17": {
+            "Name": "TimePyramidDate",
+            "Index": -1,
+            "NameInSource": "TimePyramidDate",
+            "Alias": "TimePyramidDate",
+            "Type": "System.DateTime"
+          },
+          "18": {
+            "Name": "TimeReturn",
+            "Index": -1,
+            "NameInSource": "TimeReturn",
+            "Alias": "TimeReturn",
+            "Type": "System.String"
+          },
+          "19": {
+            "Name": "curClientName",
+            "Index": -1,
+            "NameInSource": "curClientName",
+            "Alias": "curClientName",
+            "Type": "System.String"
+          },
+          "20": {
+            "Name": "ClientGUID",
+            "Index": -1,
+            "NameInSource": "ClientGUID",
+            "Alias": "ClientGUID",
+            "Type": "System.Guid"
+          },
+          "21": {
+            "Name": "ClientNames",
+            "Index": -1,
+            "NameInSource": "ClientNames",
+            "Alias": "ClientNames",
+            "Type": "System.String"
+          }
+        },
+        "NameInSource": "Connection",
+        "SqlCommand": "set dateformat dmy\r\nselect * from v_PyramidMove where TransportDate >= {sDateBeg} and TransportDate <= {sDateEnd}\r\norder by TimePyramidDate"
+      }
+    },
+    "Databases": {
+      "0": {
+        "Ident": "StiOleDbDatabase",
+        "Name": "Connection",
+        "Alias": "Connection",
+        "ConnectionStringEncrypted": "4GzPg0RZ2aTLSeGATkygatlY2aNGSvPRaRh97GNcoiffbHuDSwyr/O1P/clLFOGzjVplr2JNu/ViQ+1MShjgE8MS4a/dTfPNbGw1RE1M7JuNyM0JTUt7yOIIVaVLbCKHglZlSEZo2QVoHE2Q+YRiZ5DI/evvVkKFfBPoxGdxYirVJLMJXRi7UfEIeexhTKAb1Hj162FMQ5lFW/HMwyWsf9EazwlICmnx5h6MqWIYqA+NbPfCVghaiWlYLZz77PYTxWzBSE1U0/XLXM3kSAjnRvFa9yvJDnrdeXhVhHoApOvCGN3LZ1C7/OFkocRhTOFDicjZLUZVQ+1/S9nsw0mxC8QU+43GffOBa1u5yWN09L/CyLmIT3FBgcsToVhNdCV6wlTPDU9Zc8VqENn08VAp+w=="
+      }
+    }
+  },
+  "Pages": {
+    "0": {
+      "Ident": "StiPage",
+      "Name": "Page1",
+      "Guid": "7f8a90505dfd446a911cb657a37e7005",
+      "Interaction": {
+        "Ident": "StiInteraction"
+      },
+      "Border": ";;2;;;;;solid:Black",
+      "Brush": "solid:",
+      "Components": {
+        "0": {
+          "Ident": "StiGroupHeaderBand",
+          "Name": "GroupHeaderBand1",
+          "ClientRectangle": "0,0.4,27.7,3.4",
+          "Interaction": {
+            "Ident": "StiBandInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "Text4",
+              "Guid": "6d67507796834f148944d933aaf5098e",
+              "ClientRectangle": "0,0,27.6,1.3",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "ООО \"ИЗОЛЮКС\" /Общество с Ограниченной Ответственностью \"ИЗОЛЮКС\",105066, г. Москва, Спартаковская ул., д.19, стр. 3А, этаж 1, пом. 118, офис 6Д\t\t\t\t\t\t\t\t\t\r\n"
+              },
+              "VertAlignment": "Center",
+              "Font": ";12;Bold;",
+              "Border": "All;0,0,0,0;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "Text5",
+              "Guid": "fdc0f441ed824233a14c59f2b6af8b73",
+              "ClientRectangle": "0,1.5,26,1.5",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "\"Отчёт - движение пирамид \r\nПериод  с {sDateBeg}.  по  {sDateEnd}.\"\t\t\t\t\t\t\t\t\r\n"
+              },
+              "VertAlignment": "Center",
+              "Font": ";12;;",
+              "Border": "All;0,0,0,0;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            }
+          }
+        },
+        "1": {
+          "Ident": "StiDataBand",
+          "Name": "DataBand1",
+          "Guid": "b5073d89bdd84f20a6b1181d3ff90772",
+          "ClientRectangle": "0,4.6,27.7,2.6",
+          "Interaction": {
+            "Ident": "StiBandInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiCrossTab",
+              "Name": "CrossTab1",
+              "ClientRectangle": "0,0,13.8,2.6",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "CanBreak": true,
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "Components": {
+                "0": {
+                  "Ident": "StiCrossRowTotal",
+                  "Name": "CrossTab1_RowTotal1",
+                  "Guid": "1d6d3d00f3b843688dc88dcd3de810ec",
+                  "ClientRectangle": "0,1.3,2.6,0",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiInteraction"
+                  },
+                  "Text": {
+                    "Value": "Total"
+                  },
+                  "Border": "All;155,155,155;;;;;;solid:Black",
+                  "Brush": "solid:255,255,255",
+                  "TextBrush": "solid:Black"
+                },
+                "1": {
+                  "Ident": "StiCrossTitle",
+                  "Name": "CrossTab1_Row1_Title",
+                  "Guid": "3e16814da2f6483da190007f919582f7",
+                  "ClientRectangle": "0,0.45,1.6,0.8",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiInteraction"
+                  },
+                  "Text": {
+                    "Value": "Пирамида"
+                  },
+                  "Border": "All;155,155,155;;;;;;solid:Black",
+                  "Brush": "solid:White",
+                  "TextBrush": "solid:105,105,105",
+                  "PrintOnAllPages": false,
+                  "TypeOfComponent": "Row:CrossTab1_Row1"
+                },
+                "2": {
+                  "Ident": "StiCrossRowTotal",
+                  "Name": "CrossTab1_RowTotal2",
+                  "Guid": "d86c24b4c89146bb9ff8d7d5f3a7bf76",
+                  "ClientRectangle": "1.2,0.9,0,0",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiInteraction"
+                  },
+                  "Text": {
+                    "Value": "Total"
+                  },
+                  "Border": "All;155,155,155;;;;;;solid:Black",
+                  "Brush": "solid:255,255,255",
+                  "TextBrush": "solid:Black"
+                },
+                "3": {
+                  "Ident": "StiCrossTitle",
+                  "Name": "CrossTab1_Row2_Title",
+                  "Guid": "982087f9e9954f7fa097e76c28138e31",
+                  "ClientRectangle": "1.6,0.45,3.2,0.8",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiInteraction"
+                  },
+                  "Text": {
+                    "Value": "Статус на {sDateEnd}"
+                  },
+                  "Border": "All;155,155,155;;;;;;solid:Black",
+                  "Brush": "solid:White",
+                  "TextBrush": "solid:105,105,105",
+                  "Type": "Expression",
+                  "PrintOnAllPages": false,
+                  "TypeOfComponent": "Row:CrossTab1_Row2"
+                },
+                "4": {
+                  "Ident": "StiCrossRowTotal",
+                  "Name": "CrossTab1_RowTotal3",
+                  "Guid": "b60c66d9f673482392ccaa375c86bdeb",
+                  "ClientRectangle": "0,0,1,0",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiInteraction"
+                  },
+                  "Text": {
+                    "Value": "Total"
+                  },
+                  "Border": "All;155,155,155;;;;;;solid:Black",
+                  "Brush": "solid:255,255,255",
+                  "TextBrush": "solid:Black"
+                },
+                "5": {
+                  "Ident": "StiCrossTitle",
+                  "Name": "CrossTab1_Row3_Title",
+                  "Guid": "1d9fe7abdb4048989e9c36e4164a2ae8",
+                  "ClientRectangle": "4.8,0.45,5.2,0.8",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiInteraction"
+                  },
+                  "Text": {
+                    "Value": "Последний контрагент на {sDateEnd}"
+                  },
+                  "Border": "All;155,155,155;;;;;;solid:Black",
+                  "Brush": "solid:White",
+                  "TextBrush": "solid:105,105,105",
+                  "Type": "Expression",
+                  "PrintOnAllPages": false,
+                  "TypeOfComponent": "Row:CrossTab1_Row3"
+                },
+                "6": {
+                  "Ident": "StiCrossColumnTotal",
+                  "Name": "CrossTab1_ColTotal1",
+                  "Guid": "050d3400b3c3402386bb138f8470b1dd",
+                  "ClientRectangle": "12.45,0.45,0,0.8",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiInteraction"
+                  },
+                  "Text": {
+                    "Value": "Total"
+                  },
+                  "Border": "All;155,155,155;;;;;;solid:Black",
+                  "Brush": "solid:255,255,255",
+                  "TextBrush": "solid:Black"
+                },
+                "7": {
+                  "Ident": "StiCrossTitle",
+                  "Name": "CrossTab1_LeftTitle",
+                  "Guid": "f0eca70d1f3d4c22884c25fa638463f2",
+                  "ClientRectangle": "0,0,10,0.4",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Enabled": false,
+                  "Interaction": {
+                    "Ident": "StiInteraction"
+                  },
+                  "Border": "All;155,155,155;;;;;;solid:Black",
+                  "Brush": "solid:White",
+                  "TextBrush": "solid:105,105,105",
+                  "TypeOfComponent": "LeftTitle"
+                },
+                "8": {
+                  "Ident": "StiCrossSummaryHeader",
+                  "Name": "CrossTab1_SumHeader1",
+                  "Guid": "9b4cdc8ef397402e90996be126d697b0",
+                  "ClientRectangle": "10.05,0.85,1.2,0.4",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiInteraction"
+                  },
+                  "Text": {
+                    "Value": "Выезд"
+                  },
+                  "Border": "All;155,155,155;;;;;;solid:Black",
+                  "Brush": "solid:White",
+                  "TextBrush": "solid:105,105,105"
+                },
+                "9": {
+                  "Ident": "StiCrossSummaryHeader",
+                  "Name": "CrossTab1_SumHeader2",
+                  "Guid": "06ed12127cc24542b365126d84cea266",
+                  "ClientRectangle": "11.25,0.85,1.4,0.4",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiInteraction"
+                  },
+                  "Text": {
+                    "Value": "Возврат"
+                  },
+                  "Border": "All;155,155,155;;;;;;solid:Black",
+                  "Brush": "solid:White",
+                  "TextBrush": "solid:105,105,105"
+                },
+                "10": {
+                  "Ident": "StiCrossTitle",
+                  "Name": "CrossTab1_RightTitle",
+                  "Guid": "abc3a5a7a1184cc2a18fcf846cb768e4",
+                  "ClientRectangle": "10.05,0,2.6,0.4",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiInteraction"
+                  },
+                  "Text": {
+                    "Value": "TimePyramidDate"
+                  },
+                  "Border": "All;155,155,155;;;;;;solid:Black",
+                  "Brush": "solid:White",
+                  "TextBrush": "solid:105,105,105",
+                  "TypeOfComponent": "RightTitle"
+                },
+                "11": {
+                  "Ident": "StiCrossRow",
+                  "Name": "CrossTab1_Row1",
+                  "Guid": "b9f9f51a567349c2ab9b0f197c3333fd",
+                  "ClientRectangle": "0,1.3,1.6,0.4",
+                  "Alias": "BarCode",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiCrossHeaderInteraction"
+                  },
+                  "Text": {
+                    "Value": "BarCode"
+                  },
+                  "Border": "All;155,155,155;;;;;;solid:Black",
+                  "Brush": "solid:White",
+                  "TextBrush": "solid:105,105,105",
+                  "Value": {
+                    "Value": "{v_PyramidMove.BarCode}"
+                  },
+                  "DisplayValue": {
+                    "Value": "{v_PyramidMove.BarCode}"
+                  },
+                  "TotalGuid": "1d6d3d00f3b843688dc88dcd3de810ec",
+                  "ShowTotal": false
+                },
+                "12": {
+                  "Ident": "StiCrossRow",
+                  "Name": "CrossTab1_Row2",
+                  "Guid": "fe0d30cc8b744993918c4bdadc9c9fb9",
+                  "ClientRectangle": "1.6,1.3,3.2,0.4",
+                  "Alias": "ShipState",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiCrossHeaderInteraction"
+                  },
+                  "Text": {
+                    "Value": "ShipState"
+                  },
+                  "Border": "All;155,155,155;;;;;;solid:Black",
+                  "Brush": "solid:White",
+                  "TextBrush": "solid:105,105,105",
+                  "Value": {
+                    "Value": "{v_PyramidMove.ShipState}"
+                  },
+                  "DisplayValue": {
+                    "Value": "{v_PyramidMove.ShipState}"
+                  },
+                  "TotalGuid": "d86c24b4c89146bb9ff8d7d5f3a7bf76",
+                  "ShowTotal": false
+                },
+                "13": {
+                  "Ident": "StiCrossRow",
+                  "Name": "CrossTab1_Row3",
+                  "Guid": "8f4b2861a05e4a2792efb04db92b755e",
+                  "ClientRectangle": "4.8,1.3,5.2,0.4",
+                  "Alias": "ClientName",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiCrossHeaderInteraction"
+                  },
+                  "Text": {
+                    "Value": "ClientName"
+                  },
+                  "Border": "All;155,155,155;;;;;;solid:Black",
+                  "Brush": "solid:White",
+                  "TextBrush": "solid:105,105,105",
+                  "Value": {
+                    "Value": "{v_PyramidMove.curClientName}"
+                  },
+                  "DisplayValue": {
+                    "Value": "{v_PyramidMove.ClientName}"
+                  },
+                  "TotalGuid": "b60c66d9f673482392ccaa375c86bdeb",
+                  "ShowTotal": false
+                },
+                "14": {
+                  "Ident": "StiCrossColumn",
+                  "Name": "CrossTab1_Column1",
+                  "Guid": "30e0b2c2ab2c44bfbd7536fdd5e0d61d",
+                  "ClientRectangle": "10.05,0.45,2.6,0.4",
+                  "Alias": "TimePyramidDate",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiCrossHeaderInteraction"
+                  },
+                  "Text": {
+                    "Value": "TimePyramidDate"
+                  },
+                  "Border": "All;155,155,155;;;;;;solid:Black",
+                  "Brush": "solid:White",
+                  "TextBrush": "solid:105,105,105",
+                  "Value": {
+                    "Value": "{Format(\"{0:MM.dd.yyyy}\", v_PyramidMove.TimePyramidDate)}"
+                  },
+                  "DisplayValue": {
+                    "Value": "{Format(\"{0:dd.MM.yyyy}\", v_PyramidMove.TimePyramidDate)}"
+                  },
+                  "TotalGuid": "050d3400b3c3402386bb138f8470b1dd",
+                  "ShowTotal": false,
+                  "SortType": "ByValue",
+                  "PrintOnAllPages": false
+                },
+                "15": {
+                  "Ident": "StiCrossSummary",
+                  "Name": "CrossTab1_Sum1",
+                  "Guid": "3dc25ff5641d42ac91beaa480c26cb78",
+                  "ClientRectangle": "10.05,1.3,1.2,0.4",
+                  "Alias": "TimeReturn",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiInteraction"
+                  },
+                  "Text": {
+                    "Value": "0"
+                  },
+                  "Border": "All;155,155,155;;;;;;solid:Black",
+                  "Brush": "solid:255,255,255",
+                  "TextBrush": "solid:Black",
+                  "Value": {
+                    "Value": "{v_PyramidMove.TimeShip}\r\n{v_PyramidMove.ClientNames}"
+                  },
+                  "Summary": "None"
+                },
+                "16": {
+                  "Ident": "StiCrossSummary",
+                  "Name": "CrossTab1_Sum2",
+                  "Guid": "c74c13dc1c764cbf8b23685b3e9a8ca6",
+                  "ClientRectangle": "11.25,1.3,1.4,0.4",
+                  "Alias": "TimeShip",
+                  "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
+                  "Interaction": {
+                    "Ident": "StiInteraction"
+                  },
+                  "Text": {
+                    "Value": "0"
+                  },
+                  "Border": "All;155,155,155;;;;;;solid:Black",
+                  "Brush": "solid:255,255,255",
+                  "TextBrush": "solid:Black",
+                  "Value": {
+                    "Value": "{v_PyramidMove.TimeReturn}"
+                  },
+                  "Summary": "None"
+                }
+              },
+              "DataSourceName": "v_PyramidMove",
+              "SummaryDirection": "LeftToRight",
+              "WrapGap": 0.0
+            }
+          },
+          "CountData": 1
+        },
+        "2": {
+          "Ident": "StiGroupFooterBand",
+          "Name": "GroupFooterBand1",
+          "ClientRectangle": "0,8,27.7,2",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "Text1",
+              "Guid": "8ea3b1acd51f41d4821d10ef07fba2fb",
+              "ClientRectangle": "0,0,29.2,2",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Контролер__________________________________    ___________________     __________________________________\t\r\n                           должность                                                    подпись                                           расшифровка подписи\t\r\n\r\n"
+              },
+              "VertAlignment": "Bottom",
+              "Font": ";12;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "empty",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            }
+          }
+        }
+      },
+      "UnlimitedBreakable": false,
+      "TitleBeforeHeader": true,
+      "UnlimitedHeight": true,
+      "Orientation": "Landscape",
+      "PageWidth": 29.7,
+      "PageHeight": 21.0,
+      "Watermark": {
+        "TextBrush": "solid:50,0,0,0"
+      },
+      "Margins": {
+        "Left": 1.0,
+        "Right": 1.0,
+        "Top": 1.0,
+        "Bottom": 1.0
+      }
+    },
+    "1": {
+      "Ident": "StiForm",
+      "Name": "Form1",
+      "Guid": "65aaa932efa84a009c7a02d2cc4d7b72",
+      "Brush": "solid:",
+      "Components": {
+        "0": {
+          "Ident": "StiDateTimePickerControl",
+          "Name": "DateTimePickerControl1",
+          "Guid": "2336b29a7d1f4d2bb0bc0bb28c398d61",
+          "ClientRectangle": "40,16,104,20",
+          "Size": {
+            "Width": 104,
+            "Height": 20
+          },
+          "Location": {
+            "X": "40",
+            "Y": "16"
+          },
+          "BackColor": "Window",
+          "Format": "Short",
+          "MaxDate": "/Date(4133883600000+0300)/",
+          "MinDate": "/Date(946674000000+0300)/",
+          "Value": "/Date(1743454800000+0300)/"
+        },
+        "1": {
+          "Ident": "StiDateTimePickerControl",
+          "Name": "DateTimePickerControl2",
+          "Guid": "e50067eb37fc49c9a212c6f1580c88bb",
+          "ClientRectangle": "176,16,104,20",
+          "Size": {
+            "Width": 104,
+            "Height": 20
+          },
+          "Location": {
+            "X": "176",
+            "Y": "16"
+          },
+          "BackColor": "Window",
+          "Format": "Short",
+          "MaxDate": "/Date(4133883600000+0300)/",
+          "MinDate": "/Date(946674000000+0300)/",
+          "Value": "/Date(1743454800000+0300)/"
+        },
+        "2": {
+          "Ident": "StiLabelControl",
+          "Name": "LabelControl2",
+          "Guid": "b5370fe8846144198d8bc03488bd5036",
+          "ClientRectangle": "24,16,16,16",
+          "Size": {
+            "Width": 16,
+            "Height": 16
+          },
+          "Location": {
+            "X": "24",
+            "Y": "16"
+          },
+          "Text": "С"
+        },
+        "3": {
+          "Ident": "StiLabelControl",
+          "Name": "LabelControl1",
+          "Guid": "0977b64d22a74e7996c93b5b75b9daf4",
+          "ClientRectangle": "152,16,24,16",
+          "Size": {
+            "Width": 24,
+            "Height": 16
+          },
+          "Location": {
+            "X": "152",
+            "Y": "16"
+          },
+          "Text": "По"
+        },
+        "4": {
+          "Ident": "StiButtonControl",
+          "Name": "ButtonControl1",
+          "Guid": "6840ec0fb1674924b5e08c49466a8fcd",
+          "ClientRectangle": "24,48,104,24",
+          "ClickEvent": {
+            "Script": "sDateBeg = \"'\" + DateTimePickerControl1.Value.ToString(\"dd.MM.yyyy\") + \"'\";\r\nsDateEnd = \"'\" + DateTimePickerControl2.Value.ToString(\"dd.MM.yyyy\") + \"'\";\r\n\r\nv_PyramidMove.Connect();"
+          },
+          "Size": {
+            "Width": 104,
+            "Height": 24
+          },
+          "Location": {
+            "X": "24",
+            "Y": "48"
+          },
+          "Font": ";;Bold;",
+          "DialogResult": "OK",
+          "Text": "ОК"
+        },
+        "5": {
+          "Ident": "StiButtonControl",
+          "Name": "ButtonControl2",
+          "Guid": "4973e6a10d5a4766b0b20ce13aa83444",
+          "ClientRectangle": "176,48,104,24",
+          "Size": {
+            "Width": 104,
+            "Height": 24
+          },
+          "Location": {
+            "X": "176",
+            "Y": "48"
+          },
+          "Font": ";;Bold;",
+          "Cancel": true,
+          "Text": "Отмена"
+        }
+      },
+      "Size": {
+        "Width": 304,
+        "Height": 112
+      },
+      "Location": {
+        "X": "0",
+        "Y": "0"
+      },
+      "Text": "Выберите временной интервал"
+    }
+  }
+}

@@ -475,7 +475,12 @@
           <Name>DataBand1</Name>
           <Page isRef="4" />
           <Parent isRef="4" />
-          <Sort isList="true" count="0" />
+          <Sort isList="true" count="4">
+            <value>ASC</value>
+            <value>Name</value>
+            <value>ASC</value>
+            <value>MaterArt</value>
+          </Sort>
         </DataBand1>
         <ReportSummaryBand1 Ref="30" type="ReportSummaryBand" isKey="true">
           <Brush>Transparent</Brush>

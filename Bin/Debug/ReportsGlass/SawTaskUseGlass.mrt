@@ -1,0 +1,498 @@
+{
+  "ReportVersion": "2024.1.2.0",
+  "ReportGuid": "ca2699684acf4f81ac9553210dcc0952",
+  "ReportName": "Report",
+  "ReportAlias": "Report",
+  "ReportCreated": "/Date(1725534094000+0300)/",
+  "ReportChanged": "/Date(1788244474825+0300)/",
+  "EngineVersion": "EngineV2",
+  "ReportUnit": "HundredthsOfInch",
+  "Script": "using System;\r\nusing System.Drawing;\r\nusing System.Windows.Forms;\r\nusing System.Data;\r\nusing Stimulsoft.Controls;\r\nusing Stimulsoft.Base.Drawing;\r\nusing Stimulsoft.Report;\r\nusing Stimulsoft.Report.Dialogs;\r\nusing Stimulsoft.Report.Components;\r\n\r\nnamespace Reports\r\n{\r\n    public class Report : Stimulsoft.Report.StiReport\r\n    {\r\n        public Report()        {\r\n            this.InitializeComponent();\r\n        }\r\n\r\n\t\tprivate string ToText(string x) { return x; }\r\n\t\tprivate string ToText(double x) { return x.ToString(); }\r\n\t\tprivate string ToText(double x, int y) { return x.ToString(\"F\" + y.ToString()); }\r\n\t\tprivate string ToText(DateTime x, string y) { return x.ToString(y); }\r\n\t\tprivate string Trim(string st) { return st.Trim(); }\r\n\t\tprivate string TrimRight(string st) { return st.TrimEnd(); }\r\n\t\tprivate string TrimLeft(string st) { return st.TrimStart(); }\r\n\t\tprivate string UpperCase(string st) { return st.ToUpper(); }\r\n\t\tprivate string LowerCase(string st) { return st.ToLower(); }\r\n\t\tprivate bool IsNull1(object obj) { return obj == null || obj == DBNull.Value; }\r\n\t\tprivate DateTime DateValue(object obj) { return (DateTime)Stimulsoft.Base.StiConvert.ChangeType(obj, typeof(DateTime), true); }\r\n\r\n        #region StiReport Designer generated code - do not modify\r\n\t\t#endregion StiReport Designer generated code - do not modify\r\n    }\r\n}\r\n",
+  "MetaTags": {
+    "0": {
+      "Name": "InternalVersion",
+      "Tag": "2017.1.11.0"
+    }
+  },
+  "ReferencedAssemblies": {
+    "0": "System.Dll",
+    "1": "System.Drawing.Dll",
+    "2": "System.Windows.Forms.Dll",
+    "3": "System.Data.Dll",
+    "4": "System.Xml.Dll",
+    "5": "Stimulsoft.Controls.Dll",
+    "6": "Stimulsoft.Base.Dll",
+    "7": "Stimulsoft.Report.Dll"
+  },
+  "Dictionary": {
+    "Variables": {
+      "0": {
+        "Value": "'01.01.2010'",
+        "Name": "sDateBeg",
+        "Alias": "sDateBeg",
+        "Type": "System.String"
+      },
+      "1": {
+        "Value": "'01.01.2010'",
+        "Name": "sDateEnd",
+        "Alias": "sDateEnd",
+        "Type": "System.String"
+      }
+    },
+    "DataSources": {
+      "0": {
+        "Ident": "StiOleDbSource",
+        "Name": "UseGrass",
+        "Alias": "UseGrass",
+        "Key": "3221884146bc4e55b04825e255656dd8",
+        "Columns": {
+          "0": {
+            "Name": "idProduct",
+            "Index": -1,
+            "NameInSource": "idProduct",
+            "Alias": "idProduct",
+            "Type": "System.Int32"
+          },
+          "1": {
+            "Name": "NameProduct",
+            "Index": -1,
+            "NameInSource": "NameProduct",
+            "Alias": "NameProduct",
+            "Type": "System.String"
+          },
+          "2": {
+            "Name": "KolDet",
+            "Index": -1,
+            "NameInSource": "KolDet",
+            "Alias": "KolDet",
+            "Type": "System.Int32"
+          },
+          "3": {
+            "Name": "KolRaskr",
+            "Index": -1,
+            "NameInSource": "KolRaskr",
+            "Alias": "KolRaskr",
+            "Type": "System.Int32"
+          },
+          "4": {
+            "Name": "SawTaskDate",
+            "Index": -1,
+            "NameInSource": "SawTaskDate",
+            "Alias": "SawTaskDate",
+            "Type": "System.DateTime"
+          }
+        },
+        "NameInSource": "PrimeSoft",
+        "SqlCommand": "set dateformat dmy\r\nselect \r\n\tPr.id as idProduct, \r\n\tPr.Name as NameProduct,\r\n\tcount(Gd.id) as KolDet,\r\n\tcount(distinct Stm.ID) as KolRaskr,\r\n  STM.Data as SawTaskDate\r\nfrom SawTaskMain Stm\r\ninner join GlassDetails Gd on Gd.idSawTaskMain=Stm.id\r\nleft join Product Pr on Pr.id=Gd.idGlass\r\nwhere Stm.Data >= {sDateBeg} and Stm.Data <= {sDateEnd}\r\ngroup by Pr.id, Pr.Name, STM.Data"
+      }
+    },
+    "Databases": {
+      "0": {
+        "Ident": "StiOleDbDatabase",
+        "Name": "PrimeSoft",
+        "Alias": "PrimeSoft",
+        "ConnectionStringEncrypted": "4GzPg0RZ2aTLSeGATkygatlY2aNGSvPRaRh97GNcoiffbHuDSwyr/O1P/clLFOGzjVplr2JNu/ViQ+1MShjgE8MS4a/dTfPNbGw1RE1M7JuNyM0JTUt7yOIIVaVLbCKHglZlSEZo2QVoHE2Q+YRiZ5DI/evvVkKFfBPoxGdxYirVJLMJXRi7UfEIeexhTKAb1Hj162FMQ5lFW/HMwyWsf9EazwlICmnx5h6MqWIYqA+NbPfCVghaiWlYLZz77PYTxWzBSE1U0/XLXM3kSAjnRvFa9yvJDnrdeXhVhHoApOvCGN3LZ1C7/OFkocRhTOFDicjZLUZVQ+1/S9nsw0mxC8QU+43GffOBa1u5yWN09L/CyLmIT3FBgcsToVhNdCV6wlTPDU9Zc8VqENn08VAp+w=="
+      }
+    }
+  },
+  "Pages": {
+    "0": {
+      "Ident": "StiPage",
+      "Name": "Page1",
+      "Guid": "a12743ab80b947ff828d12a8aff4419c",
+      "Interaction": {
+        "Ident": "StiInteraction"
+      },
+      "Border": ";;2;;;;;solid:Black",
+      "Brush": "solid:",
+      "Components": {
+        "0": {
+          "Ident": "StiReportTitleBand",
+          "Name": "ReportHeader1",
+          "ClientRectangle": "0,20,777,50",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "empty",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "Text8",
+              "ClientRectangle": "0,0,775,50",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Частота использования стекла в раскроях\r\nПериод с {Format(\"{0:dd.MM.yyyy}\", sDateBeg)} по {Format(\"{0:dd.MM.yyyy}\", sDateEnd)}"
+              },
+              "Font": ";14;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:0,255,255,255",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            }
+          }
+        },
+        "1": {
+          "Ident": "StiHeaderBand",
+          "Name": "HeaderBand1",
+          "ClientRectangle": "0,110,777,23.63",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "Text3",
+              "Guid": "e4a74d6deb154bb7b8a122de13e035f0",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "393.7,0,196.85,23.62",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Количество раскроев"
+              },
+              "HorAlignment": "Center",
+              "Font": ";12;;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "Text10",
+              "Guid": "d8cafcd503cc4e77988170f7acbea2c2",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "0,0,188.98,23.62",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Наименование стекла"
+              },
+              "HorAlignment": "Center",
+              "Font": ";12;;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "Text11",
+              "Guid": "938dcfca553546818c1a05b793e67d08",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "188.98,0,204.72,23.62",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Количество стекл"
+              },
+              "HorAlignment": "Center",
+              "Font": ";12;;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "3": {
+              "Ident": "StiText",
+              "Name": "Text1",
+              "Guid": "f14219885522432294c5213c89acd8d4",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "590,0,186.85,23.62",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Дата раскроя"
+              },
+              "HorAlignment": "Center",
+              "Font": ";12;;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            }
+          }
+        },
+        "2": {
+          "Ident": "StiDataBand",
+          "Name": "DataBand1",
+          "ClientRectangle": "0,173.63,777,23.62",
+          "Interaction": {
+            "Ident": "StiBandInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "Text2",
+              "Guid": "4f3696de11e34c199f119b09101ce6fa",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "393.7,0,196.85,23.62",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{UseGrass.KolRaskr}"
+              },
+              "HorAlignment": "Center",
+              "Font": ";12;;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "Text4",
+              "Guid": "1308029e0a7c40f58e125657efef3164",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "0,0,188.98,23.62",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{UseGrass.NameProduct}"
+              },
+              "Font": ";12;;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "Text5",
+              "Guid": "7b606fdb67fe4d0a8896147e9f87a14f",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "188.98,0,204.72,23.62",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{UseGrass.KolDet}"
+              },
+              "HorAlignment": "Center",
+              "Font": ";12;;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "3": {
+              "Ident": "StiText",
+              "Name": "Text6",
+              "Guid": "f99c00d616fd4130b96de6ed71b4e410",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "590,0,186.85,23.62",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:MM.dd.yyyy}\", UseGrass.SawTaskDate)}"
+              },
+              "HorAlignment": "Center",
+              "Font": ";12;;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            }
+          },
+          "DataSourceName": "UseGrass",
+          "Sort": {
+            "0": "ASC",
+            "1": "SawTaskDate",
+            "2": "DESC",
+            "3": "KolDet"
+          }
+        },
+        "3": {
+          "Ident": "StiFooterBand",
+          "Name": "FooterBand1",
+          "ClientRectangle": "0,237.25,777,31.5",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:"
+        }
+      },
+      "TitleBeforeHeader": true,
+      "Watermark": {
+        "TextBrush": "solid:50,0,0,0"
+      },
+      "Margins": {
+        "Left": 25.0,
+        "Right": 25.0,
+        "Top": 25.0,
+        "Bottom": 25.0
+      }
+    },
+    "1": {
+      "Ident": "StiForm",
+      "Name": "Form1",
+      "Guid": "90057f411f624538ab63e34a95d34231",
+      "Brush": "solid:",
+      "Components": {
+        "0": {
+          "Ident": "StiDateTimePickerControl",
+          "Name": "DateTimePickerControl1",
+          "ClientRectangle": "24,16,104,20",
+          "Size": {
+            "Width": 104,
+            "Height": 20
+          },
+          "Location": {
+            "X": "24",
+            "Y": "16"
+          },
+          "BackColor": "Window",
+          "Format": "Short",
+          "MaxDate": "/Date(4133883600000+0300)/",
+          "MinDate": "/Date(946674000000+0300)/",
+          "Value": "/Date(1612904400000+0300)/"
+        },
+        "1": {
+          "Ident": "StiDateTimePickerControl",
+          "Name": "DateTimePickerControl2",
+          "Guid": "043048a751214c7a8c73216c8d13ee65",
+          "ClientRectangle": "160,16,104,20",
+          "Size": {
+            "Width": 104,
+            "Height": 20
+          },
+          "Location": {
+            "X": "160",
+            "Y": "16"
+          },
+          "BackColor": "Window",
+          "Format": "Short",
+          "MaxDate": "/Date(4133883600000+0300)/",
+          "MinDate": "/Date(946674000000+0300)/",
+          "Value": "/Date(1612904400000+0300)/"
+        },
+        "2": {
+          "Ident": "StiLabelControl",
+          "Name": "LabelControl2",
+          "ClientRectangle": "8,16,16,16",
+          "Size": {
+            "Width": 16,
+            "Height": 16
+          },
+          "Location": {
+            "X": "8",
+            "Y": "16"
+          },
+          "Text": "С"
+        },
+        "3": {
+          "Ident": "StiLabelControl",
+          "Name": "LabelControl1",
+          "Guid": "28ce3e93a0894d17a7d3ea0339035d43",
+          "ClientRectangle": "136,16,24,16",
+          "Size": {
+            "Width": 24,
+            "Height": 16
+          },
+          "Location": {
+            "X": "136",
+            "Y": "16"
+          },
+          "Text": "По"
+        },
+        "4": {
+          "Ident": "StiButtonControl",
+          "Name": "ButtonControl1",
+          "ClientRectangle": "8,48,120,24",
+          "ClickEvent": {
+            "Script": "sDateBeg = \"'\" + DateTimePickerControl1.Value.ToString(\"dd.MM.yyyy\") + \"'\";\r\nsDateEnd = \"'\" + DateTimePickerControl2.Value.ToString(\"dd.MM.yyyy\") + \"'\";\r\n\r\nUseGrass.ConnectOnStart = true;\r\nUseGrass.Disconnect();\r\nUseGrass.Connect();"
+          },
+          "ComponentStyle": "Style1",
+          "Size": {
+            "Width": 120,
+            "Height": 24
+          },
+          "Location": {
+            "X": "8",
+            "Y": "48"
+          },
+          "Font": ";;Bold;",
+          "DialogResult": "OK",
+          "Text": "ОК"
+        },
+        "5": {
+          "Ident": "StiButtonControl",
+          "Name": "ButtonControl2",
+          "Guid": "dd009faf8ea64c269ba877e55d9a9b64",
+          "ClientRectangle": "136,48,128,24",
+          "ComponentStyle": "Style3",
+          "Size": {
+            "Width": 128,
+            "Height": 24
+          },
+          "Location": {
+            "X": "136",
+            "Y": "48"
+          },
+          "Font": ";;Bold;",
+          "Cancel": true,
+          "Text": "Отмена"
+        }
+      },
+      "Size": {
+        "Width": 280,
+        "Height": 104
+      },
+      "Location": {
+        "X": "0",
+        "Y": "0"
+      },
+      "Text": "Выберите временной интервал"
+    }
+  }
+}

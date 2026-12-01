@@ -1,0 +1,929 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<StiSerializer version="1.02" type="Net" application="StiReport">
+  <Dictionary Ref="1" type="Dictionary" isKey="true">
+    <BusinessObjects isList="true" count="0" />
+    <Databases isList="true" count="1">
+      <PrimeSoft Ref="2" type="Stimulsoft.Report.Dictionary.StiOleDbDatabase" isKey="true">
+        <Alias>PrimeSoft</Alias>
+        <ConnectionStringEncrypted>4FT1YMtMe5BgQeGAahTgbtlY989Pb6PIa3hZpWqcoi/DWtkoT0urVXpP5cTqcHez5NR3CcZNk81qRNlMZ3StM/fQUy3nUZv17GycmPDssZfeVs0JRmjzyOxN5dxOSSV/8SCX61V8krzLez2QZFxiRsLIYQtFA0OZc3sl7GTY4T/TxM2h10rigWxknOxpSeBnjWr7acYF4wHsWu3s6XDj15A6c89iQtn54UN5eGEY4TvkVNHrTXnDgel61cljiHdi427fie9ss8XBCP0E6XSoa41qaUhNVfPN7Um59GoY6T/JyGWNXVnZgW9JzZhhWGKv31ZTCUtB04xrSfnJw3RtXsR4/QLVGFtdYlqhpeQl62fFePOhSlSrvA==</ConnectionStringEncrypted>
+        <Name>PrimeSoft</Name>
+      </PrimeSoft>
+    </Databases>
+    <DataSources isList="true" count="2">
+      <Project Ref="3" type="Stimulsoft.Report.Dictionary.StiOleDbSource" isKey="true">
+        <Alias>Project</Alias>
+        <Columns isList="true" count="14">
+          <value>idProject,System.Int32</value>
+          <value>DateComplite,System.DateTime</value>
+          <value>AccountNum,System.String</value>
+          <value>Num,System.String</value>
+          <value>NumCalcFact,System.String</value>
+          <value>GPName,System.String</value>
+          <value>idProduct,System.Int32</value>
+          <value>ProductName,System.String</value>
+          <value>bShpros,System.Boolean</value>
+          <value>nCount,System.Int32</value>
+          <value>Area,System.Double</value>
+          <value>nCountItem,System.Int32</value>
+          <value>ClientName,System.String</value>
+          <value>UsersName,System.String</value>
+        </Columns>
+        <CommandTimeout>300</CommandTimeout>
+        <ConnectOnStart>False</ConnectOnStart>
+        <Dictionary isRef="1" />
+        <Name>Project</Name>
+        <NameInSource>PrimeSoft</NameInSource>
+        <Parameters isList="true" count="0" />
+        <SqlCommand>set dateformat dmy
+select
+  Project.ID as idProject,
+  Task.DateComplite,
+  Task.AccountNum,
+  Task.Num,
+  Task.NumCalcFact,
+  Project.GPName,
+  Product.ID                as idProduct,
+  Product.Name              as ProductName,
+  ISNULL(Project.bShpros,0) as bShpros,
+  ISNULL(Project.nCount,0)  as nCount,
+  ISNULL(Project.Area,0)    as Area,
+  COUNT(distinct ProjectItem.ID)      as nCountItem,
+  Client.Name               as ClientName,
+  Users.Name                as UsersName
+from ProjectItem
+  inner join Project on Project.ID = ProjectItem.idProject
+  inner join Task    on Task.ID    = Project.idTask
+  inner join Client  on Client.ID  = Task.idClient
+  inner join BarCode on Project.ID = BarCode.idProject
+  inner join Product on Product.ID = ProjectItem.idProd
+  left  join Users   on Users.ID   = Client.idUsers_PrimaryManager
+where Task.DateComplite &gt;= {sDateBeg} and exists (select 1 from Users CurrentUser where LTrim(RTrim(Lower(CurrentUser.Name))) = LTrim(RTrim(Lower(System_User))) and (IsNull(CurrentUser.bShowAnotherTask, 1) = 1 or Client.idUsers_PrimaryManager = CurrentUser.ID)) and Task.DateComplite &lt;= {sDateEnd} and ProjectItem.nType = 7 
+{sWhere_idClient}
+{sWhere_Reject}
+group by
+  Project.ID,
+  Task.DateComplite,
+  Task.AccountNum,
+  Task.Num,
+  Task.NumCalcFact,
+  Project.GPName,
+  Product.ID,
+  Product.Name,
+  ISNULL(Project.bShpros,0),
+  ISNULL(Project.nCount,0),
+  ISNULL(Project.Area,0),
+  Client.Name,
+  Users.Name</SqlCommand>
+      </Project>
+      <ClientList Ref="4" type="Stimulsoft.Report.Dictionary.StiOleDbSource" isKey="true">
+        <Alias>ClientList</Alias>
+        <Columns isList="true" count="2">
+          <value>ID,System.Int32</value>
+          <value>Name,System.String</value>
+        </Columns>
+        <CommandTimeout>30</CommandTimeout>
+        <ConnectOnStart>False</ConnectOnStart>
+        <Dictionary isRef="1" />
+        <Name>ClientList</Name>
+        <NameInSource>PrimeSoft</NameInSource>
+        <Parameters isList="true" count="0" />
+        <SqlCommand>set dateformat dmy
+select distinct
+  Client.ID,
+  Client.Name
+from Task 
+  --inner join Project     on Task.ID    = Project.idTask
+  --inner join ProjectItem on Project.ID = ProjectItem.idProject
+  inner join Client      on Client.ID  = Task.idClient
+  --inner join BarCode     on Project.ID = BarCode.idProject
+where Task.DateComplite &gt;= {sDateBeg} and exists (select 1 from Users CurrentUser where LTrim(RTrim(Lower(CurrentUser.Name))) = LTrim(RTrim(Lower(System_User))) and (IsNull(CurrentUser.bShowAnotherTask, 1) = 1 or Client.idUsers_PrimaryManager = CurrentUser.ID)) and Task.DateComplite &lt;= {sDateEnd}-- and ProjectItem.nType = 7
+--{sWhere_Reject}
+group by
+  Client.ID,
+  Client.Name</SqlCommand>
+      </ClientList>
+    </DataSources>
+    <Relations isList="true" count="0" />
+    <Report isRef="0" />
+    <Variables isList="true" count="4">
+      <value>,sDateBeg,sDateBeg,System.String,_x0027_09.08.2012_x0027_,False,False</value>
+      <value>,sDateEnd,sDateEnd,System.String,_x0027_09.08.2012_x0027_,False,False</value>
+      <value>,sWhere_idClient,sWhere_idClient,System.String,_x0020_,False,False</value>
+      <value>,sWhere_Reject,sWhere_Reject,System.String,,False,False</value>
+    </Variables>
+  </Dictionary>
+  <EngineVersion>EngineV2</EngineVersion>
+  <GlobalizationStrings isList="true" count="0" />
+  <MetaTags isList="true" count="0" />
+  <Pages isList="true" count="2">
+    <Page1 Ref="5" type="Page" isKey="true">
+      <Border>None;Black;2;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Components isList="true" count="1">
+        <ReportTitleBand1 Ref="6" type="ReportTitleBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0,0.4,27.7,0.8</ClientRectangle>
+          <Components isList="true" count="2">
+            <Text2 Ref="7" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <CanGrow>True</CanGrow>
+              <ClientRectangle>0,0,27.7,0.8</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <DockStyle>Top</DockStyle>
+              <Font>Arial,16,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text2</Name>
+              <Page isRef="5" />
+              <Parent isRef="6" />
+              <ProcessAt>EndOfPage</ProcessAt>
+              <Text>Использование пленки в произведенных стеклоизделиях за период с {DateTimePickerControl1.Value.ToString("dd.MM.yyyy")} по {DateTimePickerControl2.Value.ToString("dd.MM.yyyy")}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text2>
+            <CrossTab1 Ref="8" type="Stimulsoft.Report.CrossTab.StiCrossTab" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0,0.8,27.7,17.8</ClientRectangle>
+              <Components isList="true" count="23">
+                <CrossTab1_RowTotal2 Ref="9" type="CrossRowTotal" isKey="true">
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>[255:255:255]</Brush>
+                  <ClientRectangle>1.8,1.9,0,0</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <Font>Arial,8,Bold</Font>
+                  <Guid>67096f2b34d44803964c267bbb20e58d</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_RowTotal2</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="8" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>Итого</Text>
+                  <TextBrush>Black</TextBrush>
+                </CrossTab1_RowTotal2>
+                <CrossTab1_RowTotal1 Ref="10" type="CrossRowTotal" isKey="true">
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>[255:255:255]</Brush>
+                  <ClientRectangle>0,2.3,9.8,0.4</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <Font>Arial,8,Bold</Font>
+                  <Guid>b0519157117245dd8098381ccc396336</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_RowTotal1</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="8" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>Итого</Text>
+                  <TextBrush>Black</TextBrush>
+                </CrossTab1_RowTotal1>
+                <CrossTab1_RowTotal3 Ref="11" type="CrossRowTotal" isKey="true">
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>[255:255:255]</Brush>
+                  <ClientRectangle>2.8,1.9,0,0</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <Font>Arial,8,Bold</Font>
+                  <Guid>5bd87cc43a5641eb8033af8b918cda9e</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_RowTotal3</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="8" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>Total</Text>
+                  <TextBrush>Black</TextBrush>
+                </CrossTab1_RowTotal3>
+                <CrossTab1_RowTotal4 Ref="12" type="CrossRowTotal" isKey="true">
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>[255:255:255]</Brush>
+                  <ClientRectangle>4.6,1.9,0,0</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <Font>Arial,8</Font>
+                  <Guid>5f7715e429174ffbb1b5aa6812b0a4db</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_RowTotal4</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="8" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>Total</Text>
+                  <TextBrush>Black</TextBrush>
+                </CrossTab1_RowTotal4>
+                <CrossTab1_Row1_Title Ref="13" type="CrossTitle" isKey="true">
+                  <Border>All;Black;1;Solid;False;4;Black</Border>
+                  <Brush>White</Brush>
+                  <ClientRectangle>0,0.45,1.8,1</ClientRectangle>
+                  <Font>Arial,8,Bold</Font>
+                  <Guid>add1d717aac0410a8523a4d227c82e58</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_Row1_Title</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="8" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>Дата
+произв
+-ва</Text>
+                  <TextBrush>Black</TextBrush>
+                  <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+                  <Type>Expression</Type>
+                  <TypeOfComponent>Row:CrossTab1_Row1</TypeOfComponent>
+                </CrossTab1_Row1_Title>
+                <CrossTab1_Row2_Title Ref="14" type="CrossTitle" isKey="true">
+                  <Border>All;Black;1;Solid;False;4;Black</Border>
+                  <Brush>White</Brush>
+                  <ClientRectangle>1.8,0.45,1,1</ClientRectangle>
+                  <Font>Arial,8,Bold</Font>
+                  <Guid>fd4541cfed6f415bb6344c19b27e8089</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_Row2_Title</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="8" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>№
+опера
+-ции</Text>
+                  <TextBrush>Black</TextBrush>
+                  <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+                  <Type>Expression</Type>
+                  <TypeOfComponent>Row:CrossTab1_Row2</TypeOfComponent>
+                </CrossTab1_Row2_Title>
+                <CrossTab1_Row3_Title Ref="15" type="CrossTitle" isKey="true">
+                  <Border>All;Black;1;Solid;False;4;Black</Border>
+                  <Brush>White</Brush>
+                  <ClientRectangle>2.8,0.45,1.8,1</ClientRectangle>
+                  <Font>Arial,8,Bold</Font>
+                  <Guid>b1219d8910ac4056a4435c4e0154964a</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_Row3_Title</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="8" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>№ заказа
+в произв
+-во
+</Text>
+                  <TextBrush>Black</TextBrush>
+                  <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+                  <Type>Expression</Type>
+                  <TypeOfComponent>Row:CrossTab1_Row3</TypeOfComponent>
+                </CrossTab1_Row3_Title>
+                <CrossTab1_Row4_Title Ref="16" type="CrossTitle" isKey="true">
+                  <Border>All;Black;1;Solid;False;4;Black</Border>
+                  <Brush>White</Brush>
+                  <ClientRectangle>4.6,0.45,1.8,1</ClientRectangle>
+                  <Font>Arial,8,Bold</Font>
+                  <Guid>11634fc1cae943ca8ba895079906df09</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_Row4_Title</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="8" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>№
+наряд
+-заказа
+</Text>
+                  <TextBrush>Black</TextBrush>
+                  <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+                  <Type>Expression</Type>
+                  <TypeOfComponent>Row:CrossTab1_Row4</TypeOfComponent>
+                </CrossTab1_Row4_Title>
+                <CrossTab1_RowTotal5 Ref="17" type="CrossRowTotal" isKey="true">
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>[255:255:255]</Brush>
+                  <ClientRectangle>6.4,1.9,0,0</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <Font>Arial,8</Font>
+                  <Guid>c6b85c37daa3415dbc4a1b824228fdb2</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_RowTotal5</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="8" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>Total</Text>
+                  <TextBrush>Black</TextBrush>
+                </CrossTab1_RowTotal5>
+                <CrossTab1_Row5_Title Ref="18" type="CrossTitle" isKey="true">
+                  <Border>All;Black;1;Solid;False;4;Black</Border>
+                  <Brush>White</Brush>
+                  <ClientRectangle>6.4,0.45,1.8,1</ClientRectangle>
+                  <Font>Arial,8,Bold</Font>
+                  <Guid>a967336f0dc04f429c1dee79016491a9</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <MaxSize>3,0</MaxSize>
+                  <Name>CrossTab1_Row5_Title</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="8" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>Контрагент</Text>
+                  <TextBrush>Black</TextBrush>
+                  <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+                  <TypeOfComponent>Row:CrossTab1_Row5</TypeOfComponent>
+                </CrossTab1_Row5_Title>
+                <CrossTab1_RowTotal6 Ref="19" type="CrossRowTotal" isKey="true">
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>[255:255:255]</Brush>
+                  <ClientRectangle>8.2,1.9,0,0</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <Font>Arial,8,Bold</Font>
+                  <Guid>69f671b3c0944823995035c7af9be7a1</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_RowTotal6</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="8" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>Итого</Text>
+                  <TextBrush>Black</TextBrush>
+                </CrossTab1_RowTotal6>
+                <CrossTab1_Row6_Title Ref="20" type="CrossTitle" isKey="true">
+                  <Border>All;Black;1;Solid;False;4;Black</Border>
+                  <Brush>White</Brush>
+                  <ClientRectangle>8.2,0.45,1.6,1</ClientRectangle>
+                  <Font>Arial,8,Bold</Font>
+                  <Guid>d40825fa4f9d44be9be657cf99cdb890</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <MaxSize>2,0</MaxSize>
+                  <Name>CrossTab1_Row6_Title</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="8" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>Менеджер</Text>
+                  <TextBrush>Black</TextBrush>
+                  <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+                  <TypeOfComponent>Row:CrossTab1_Row6</TypeOfComponent>
+                </CrossTab1_Row6_Title>
+                <CrossTab1_ColTotal1 Ref="21" type="CrossColumnTotal" isKey="true">
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>[255:255:255]</Brush>
+                  <ClientRectangle>11.05,0.45,0,1</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <Font>Arial,8,Bold</Font>
+                  <Guid>89dfc043a31b41fb8edfc038385161e1</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_ColTotal1</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="8" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>Итого</Text>
+                  <TextBrush>Black</TextBrush>
+                </CrossTab1_ColTotal1>
+                <CrossTab1_LeftTitle Ref="22" type="CrossTitle" isKey="true">
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>White</Brush>
+                  <ClientRectangle>0,0,9.8,0.4</ClientRectangle>
+                  <Enabled>False</Enabled>
+                  <Font>Arial,8,Bold</Font>
+                  <Guid>24bed143c6c04eb9aa1772d927aeed25</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_LeftTitle</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="8" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>Project</Text>
+                  <TextBrush>[105:105:105]</TextBrush>
+                  <TypeOfComponent>LeftTitle</TypeOfComponent>
+                </CrossTab1_LeftTitle>
+                <CrossTab1_RightTitle Ref="23" type="CrossTitle" isKey="true">
+                  <Border>All;[155:155:155];1;Solid;False;4;Black</Border>
+                  <Brush>White</Brush>
+                  <ClientRectangle>9.85,0,2,0.4</ClientRectangle>
+                  <Enabled>False</Enabled>
+                  <Font>Arial,8</Font>
+                  <Guid>fbf348da78ff47dfbbfcb920f4e763c2</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <MaxSize>0,1</MaxSize>
+                  <Name>CrossTab1_RightTitle</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="8" />
+                  <PrintOnAllPages>False</PrintOnAllPages>
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>ProductName</Text>
+                  <TextBrush>[105:105:105]</TextBrush>
+                  <TypeOfComponent>RightTitle</TypeOfComponent>
+                </CrossTab1_RightTitle>
+                <CrossTab1_Row1 Ref="24" type="CrossRow" isKey="true">
+                  <Alias>DateComplite</Alias>
+                  <Border>All;Black;1;Solid;False;4;Black</Border>
+                  <Brush>White</Brush>
+                  <ClientRectangle>0,1.5,1.8,0.8</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <DisplayValue>{Project.DateComplite.ToString("dd.MM.yyyy")}</DisplayValue>
+                  <Font>Arial,8</Font>
+                  <Guid>d6c261f3890149aaba7f05ed82f20abb</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_Row1</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="8" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>DateComplite</Text>
+                  <TextBrush>Black</TextBrush>
+                  <TotalGuid>b0519157117245dd8098381ccc396336</TotalGuid>
+                  <Value>{Project.DateComplite}</Value>
+                </CrossTab1_Row1>
+                <CrossTab1_Row2 Ref="25" type="CrossRow" isKey="true">
+                  <Alias>Num</Alias>
+                  <Border>All;Black;1;Solid;False;4;Black</Border>
+                  <Brush>White</Brush>
+                  <ClientRectangle>1.8,1.5,1,0.4</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <DisplayValue>{Project.Num}</DisplayValue>
+                  <Font>Arial,8</Font>
+                  <Guid>6850facc82d742e28879cc79cadf56d6</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_Row2</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="8" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <ShowTotal>False</ShowTotal>
+                  <Text>Num</Text>
+                  <TextBrush>Black</TextBrush>
+                  <TotalGuid>67096f2b34d44803964c267bbb20e58d</TotalGuid>
+                  <Value>{Project.Num}</Value>
+                </CrossTab1_Row2>
+                <CrossTab1_Row3 Ref="26" type="CrossRow" isKey="true">
+                  <Alias>AccountNum</Alias>
+                  <Border>All;Black;1;Solid;False;4;Black</Border>
+                  <Brush>White</Brush>
+                  <ClientRectangle>2.8,1.5,1.8,0.4</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <DisplayValue>{Project.AccountNum}</DisplayValue>
+                  <Font>Arial,8</Font>
+                  <Guid>c8479fe34d6a4996ab01148446c9526c</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_Row3</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="8" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <ShowTotal>False</ShowTotal>
+                  <Text>AccountNum</Text>
+                  <TextBrush>Black</TextBrush>
+                  <TotalGuid>5bd87cc43a5641eb8033af8b918cda9e</TotalGuid>
+                  <Value>{Project.AccountNum}</Value>
+                </CrossTab1_Row3>
+                <CrossTab1_Row4 Ref="27" type="CrossRow" isKey="true">
+                  <Alias>NumCalcFact</Alias>
+                  <Border>All;Black;1;Solid;False;4;Black</Border>
+                  <Brush>White</Brush>
+                  <ClientRectangle>4.6,1.5,1.8,0.4</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <DisplayValue>{Project.NumCalcFact}</DisplayValue>
+                  <Font>Arial,8</Font>
+                  <Guid>63043599740b4f858a8bf68aae86b066</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>CrossTab1_Row4</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="8" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <ShowTotal>False</ShowTotal>
+                  <Text>NumCalcFact</Text>
+                  <TextBrush>Black</TextBrush>
+                  <TotalGuid>5f7715e429174ffbb1b5aa6812b0a4db</TotalGuid>
+                  <Value>{Project.NumCalcFact}</Value>
+                </CrossTab1_Row4>
+                <CrossTab1_Row5 Ref="28" type="CrossRow" isKey="true">
+                  <Alias>ClientName</Alias>
+                  <Border>All;Black;1;Solid;False;4;Black</Border>
+                  <Brush>White</Brush>
+                  <ClientRectangle>6.4,1.5,1.8,0.4</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <DisplayValue>{Project.ClientName}</DisplayValue>
+                  <Font>Arial,8</Font>
+                  <Guid>2da11d892ea447e9b7c0ce08adaec9ef</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <MaxSize>3,0</MaxSize>
+                  <Name>CrossTab1_Row5</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="8" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <ShowTotal>False</ShowTotal>
+                  <Text>ClientName</Text>
+                  <TextBrush>Black</TextBrush>
+                  <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+                  <TotalGuid>c6b85c37daa3415dbc4a1b824228fdb2</TotalGuid>
+                  <Value>{Project.ClientName}</Value>
+                </CrossTab1_Row5>
+                <CrossTab1_Row6 Ref="29" type="CrossRow" isKey="true">
+                  <Alias>UsersName</Alias>
+                  <Border>All;Black;1;Solid;False;4;Black</Border>
+                  <Brush>White</Brush>
+                  <ClientRectangle>8.2,1.5,1.6,0.4</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <DisplayValue>{Project.UsersName}</DisplayValue>
+                  <Font>Arial,8</Font>
+                  <Guid>e4396f18e1a44557975c9f6307f3472f</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <MaxSize>2,0</MaxSize>
+                  <Name>CrossTab1_Row6</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="8" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <ShowTotal>False</ShowTotal>
+                  <Text>UsersName</Text>
+                  <TextBrush>Black</TextBrush>
+                  <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+                  <TotalGuid>69f671b3c0944823995035c7af9be7a1</TotalGuid>
+                  <Value>{Project.UsersName}</Value>
+                </CrossTab1_Row6>
+                <CrossTab1_Column1 Ref="30" type="CrossColumn" isKey="true">
+                  <Alias>ProductName</Alias>
+                  <Border>All;Black;1;Solid;False;4;Black</Border>
+                  <Brush>White</Brush>
+                  <ClientRectangle>9.85,0.45,1.2,1</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <DisplayValue>{Project.ProductName}</DisplayValue>
+                  <Font>Arial,8,Bold</Font>
+                  <Guid>03364ff849f54de0ad09a75c3dab0c0e</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <MaxSize>1.2,0</MaxSize>
+                  <Name>CrossTab1_Column1</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="8" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <ShowTotal>False</ShowTotal>
+                  <Text>ProductName</Text>
+                  <TextBrush>Black</TextBrush>
+                  <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+                  <TotalGuid>89dfc043a31b41fb8edfc038385161e1</TotalGuid>
+                  <Value>{Project.ProductName}</Value>
+                </CrossTab1_Column1>
+                <CrossTab1_Sum1 Ref="31" type="CrossSummary" isKey="true">
+                  <Alias>SumTaskArea</Alias>
+                  <Border>All;Black;1;Solid;False;4;Black</Border>
+                  <Brush>[255:255:255]</Brush>
+                  <ClientRectangle>9.85,1.5,1.2,0.4</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <Font>Arial,8</Font>
+                  <Guid>e30756c2240a4ec4b2fd425efc981c05</Guid>
+                  <Margins>0,0,0,0</Margins>
+                  <MaxSize>1.2,0</MaxSize>
+                  <Name>CrossTab1_Sum1</Name>
+                  <Page isRef="5" />
+                  <Parent isRef="8" />
+                  <Restrictions>AllowMove, AllowResize, AllowSelect, AllowChange</Restrictions>
+                  <Text>0</Text>
+                  <TextBrush>Black</TextBrush>
+                  <TextFormat Ref="32" type="NumberFormat" isKey="true">
+                    <DecimalDigits>3</DecimalDigits>
+                    <GroupSeparator> </GroupSeparator>
+                    <NegativePattern>1</NegativePattern>
+                    <UseLocalSetting>False</UseLocalSetting>
+                  </TextFormat>
+                  <Value>{Round(Project.nCount*Project.Area*Project.nCountItem,3)}</Value>
+                </CrossTab1_Sum1>
+              </Components>
+              <Conditions isList="true" count="0" />
+              <DataRelationName />
+              <DataSourceName>Project</DataSourceName>
+              <EmptyValue />
+              <Filters isList="true" count="0" />
+              <GrowToHeight>True</GrowToHeight>
+              <Name>CrossTab1</Name>
+              <Page isRef="5" />
+              <Parent isRef="6" />
+              <Sort isList="true" count="0" />
+            </CrossTab1>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <Name>ReportTitleBand1</Name>
+          <Page isRef="5" />
+          <Parent isRef="5" />
+        </ReportTitleBand1>
+      </Components>
+      <Conditions isList="true" count="0" />
+      <Guid>286623b0ed1c428688ef57512d951e1f</Guid>
+      <Margins>1,1,1,1</Margins>
+      <Name>Page1</Name>
+      <Orientation>Landscape</Orientation>
+      <PageHeight>21</PageHeight>
+      <PageWidth>29.7</PageWidth>
+      <Report isRef="0" />
+      <Watermark Ref="33" type="Stimulsoft.Report.Components.StiWatermark" isKey="true">
+        <Font>Arial,100</Font>
+        <TextBrush>[50:0:0:0]</TextBrush>
+      </Watermark>
+    </Page1>
+    <Form1 Ref="34" type="Stimulsoft.Report.Dialogs.StiForm" isKey="true">
+      <BackColor>Control</BackColor>
+      <Components isList="true" count="10">
+        <GroupBoxControl1 Ref="35" type="Stimulsoft.Report.Dialogs.StiGroupBoxControl" isKey="true">
+          <BackColor>Control</BackColor>
+          <ClientRectangle>290,10,320,250</ClientRectangle>
+          <Components isList="true" count="1">
+            <CheckedListBoxControl1 Ref="36" type="Stimulsoft.Report.Dialogs.StiCheckedListBoxControl" isKey="true">
+              <BackColor>Window</BackColor>
+              <CheckOnClick>True</CheckOnClick>
+              <ClientRectangle>10,20,300,220</ClientRectangle>
+              <Components isList="true" count="0" />
+              <Enabled>False</Enabled>
+              <Font>Microsoft Sans Serif,8</Font>
+              <Items isList="true" count="0" />
+              <ItemsBinding>ClientList.Name</ItemsBinding>
+              <Location>10, 20</Location>
+              <Name>CheckedListBoxControl1</Name>
+              <Page isRef="34" />
+              <Parent isRef="35" />
+              <SelectedIndexBinding>ClientList.ID</SelectedIndexBinding>
+              <Size>300, 220</Size>
+            </CheckedListBoxControl1>
+          </Components>
+          <Enabled>False</Enabled>
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Location>290, 10</Location>
+          <Name>GroupBoxControl1</Name>
+          <Page isRef="34" />
+          <Parent isRef="34" />
+          <Size>320, 250</Size>
+          <Text>Клиенты</Text>
+        </GroupBoxControl1>
+        <LabelControl1 Ref="37" type="Stimulsoft.Report.Dialogs.StiLabelControl" isKey="true">
+          <BackColor>Control</BackColor>
+          <ClientRectangle>10,20,20,20</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Font>Microsoft Sans Serif,10</Font>
+          <ForeColor>Black</ForeColor>
+          <Guid>df1ca65ce7ed44bfbc1a80f731edb1ab</Guid>
+          <Location>10, 20</Location>
+          <Name>LabelControl1</Name>
+          <Page isRef="34" />
+          <Parent isRef="34" />
+          <Size>20, 20</Size>
+          <Text>С</Text>
+        </LabelControl1>
+        <LabelControl2 Ref="38" type="Stimulsoft.Report.Dialogs.StiLabelControl" isKey="true">
+          <BackColor>Control</BackColor>
+          <ClientRectangle>150,20,30,20</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Font>Microsoft Sans Serif,10</Font>
+          <ForeColor>Black</ForeColor>
+          <Guid>c6dedab384fa4c91833ab230a61155d3</Guid>
+          <Location>150, 20</Location>
+          <Name>LabelControl2</Name>
+          <Page isRef="34" />
+          <Parent isRef="34" />
+          <Size>30, 20</Size>
+          <Text>по</Text>
+        </LabelControl2>
+        <DateTimePickerControl1 Ref="39" type="Stimulsoft.Report.Dialogs.StiDateTimePickerControl" isKey="true">
+          <BackColor>Window</BackColor>
+          <ClientRectangle>30,20,100,20</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Font>Microsoft Sans Serif,10</Font>
+          <ForeColor>Black</ForeColor>
+          <Format>Short</Format>
+          <Guid>b63978c670ec45248662f2b628b2a8bf</Guid>
+          <Location>30, 20</Location>
+          <MaxDate>1/1/2100 12:00:00 AM</MaxDate>
+          <MinDate>1/1/2001 12:00:00 AM</MinDate>
+          <Name>DateTimePickerControl1</Name>
+          <Page isRef="34" />
+          <Parent isRef="34" />
+          <Size>100, 20</Size>
+          <Value>9/22/2011 12:00:00 AM</Value>
+          <ValueChangedEvent>ClientList.Disconnect();
+
+sDateBeg = "'" + DateTimePickerControl1.Value.ToString("dd.MM.yyyy") + "'";
+
+ClientList.Connect();
+ClientList.First();
+CheckedListBoxControl1.Control.Items.Clear();
+
+while ( !ClientList.IsEof )
+{
+  CheckedListBoxControl1.Control.Items.Add(ClientList.Name);
+  ClientList.Next();
+}
+
+for (int i = 0; i &lt; CheckedListBoxControl1.Control.Items.Count; i++)
+    CheckedListBoxControl1.Control.SetItemChecked(i, true);</ValueChangedEvent>
+        </DateTimePickerControl1>
+        <DateTimePickerControl2 Ref="40" type="Stimulsoft.Report.Dialogs.StiDateTimePickerControl" isKey="true">
+          <BackColor>Window</BackColor>
+          <ClientRectangle>180,20,100,20</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Font>Microsoft Sans Serif,10</Font>
+          <ForeColor>Black</ForeColor>
+          <Format>Short</Format>
+          <Guid>42324cc84b9e4c8b9bc0f344f1483721</Guid>
+          <Location>180, 20</Location>
+          <MaxDate>1/1/9998 12:00:00 AM</MaxDate>
+          <MinDate>1/1/2010 12:00:00 AM</MinDate>
+          <Name>DateTimePickerControl2</Name>
+          <Page isRef="34" />
+          <Parent isRef="34" />
+          <Size>100, 20</Size>
+          <Value>9/16/2010 12:00:00 AM</Value>
+          <ValueChangedEvent>ClientList.Disconnect();
+
+sDateEnd = "'" + DateTimePickerControl2.Value.ToString("dd.MM.yyyy") + "'";
+
+ClientList.Connect();
+ClientList.First();
+CheckedListBoxControl1.Control.Items.Clear();
+
+while ( !ClientList.IsEof )
+{
+  CheckedListBoxControl1.Control.Items.Add(ClientList.Name);
+  ClientList.Next();
+}
+
+for (int i = 0; i &lt; CheckedListBoxControl1.Control.Items.Count; i++)
+    CheckedListBoxControl1.Control.SetItemChecked(i, true);</ValueChangedEvent>
+        </DateTimePickerControl2>
+        <ButtonControl1 Ref="41" type="Stimulsoft.Report.Dialogs.StiButtonControl" isKey="true">
+          <ClickEvent>sDateBeg = "'" + DateTimePickerControl1.Value.ToString("dd.MM.yyyy") + "'";
+sDateEnd = "'" + DateTimePickerControl2.Value.ToString("dd.MM.yyyy") + "'";
+
+sWhere_idClient = "";
+if ( !CheckBoxControl1.Checked  &amp;&amp;  CheckedListBoxControl1.Control.Items.Count != CheckedListBoxControl1.Control.CheckedItems.Count)
+{
+  for (int i = 0; i &lt; CheckedListBoxControl1.Control.CheckedItems.Count; i++)
+  {
+    if (sWhere_idClient == "") 
+    {
+      sWhere_idClient = " and Client.ID in (";
+      sWhere_idClient += ClientList.GetData("ID",CheckedListBoxControl1.Control.Items.IndexOf(CheckedListBoxControl1.Control.CheckedItems[i]));
+    }
+    else
+      sWhere_idClient += "," + ClientList.GetData("ID",CheckedListBoxControl1.Control.Items.IndexOf(CheckedListBoxControl1.Control.CheckedItems[i]));
+  }
+
+  if (sWhere_idClient != "")
+    sWhere_idClient += ")";
+}
+//MessageBox.Show(sWhere_idClient);
+if (sWhere_idClient == "")
+  sWhere_idClient = " ";
+
+Project.Connect();</ClickEvent>
+          <ClientRectangle>30,210,100,40</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Default>True</Default>
+          <DialogResult>OK</DialogResult>
+          <Font>Microsoft Sans Serif,10</Font>
+          <ForeColor>Black</ForeColor>
+          <Guid>52f95faf44ae4bb1a965cd42d2a33d6c</Guid>
+          <Location>30, 210</Location>
+          <Name>ButtonControl1</Name>
+          <Page isRef="34" />
+          <Parent isRef="34" />
+          <Size>100, 40</Size>
+          <Text>Готово</Text>
+        </ButtonControl1>
+        <ButtonControl2 Ref="42" type="Stimulsoft.Report.Dialogs.StiButtonControl" isKey="true">
+          <Cancel>True</Cancel>
+          <ClientRectangle>180,210,100,40</ClientRectangle>
+          <Components isList="true" count="0" />
+          <DialogResult>Cancel</DialogResult>
+          <Font>Microsoft Sans Serif,10</Font>
+          <ForeColor>Black</ForeColor>
+          <Guid>735c9a61674f4ade888e10ede14c2dac</Guid>
+          <Location>180, 210</Location>
+          <Name>ButtonControl2</Name>
+          <Page isRef="34" />
+          <Parent isRef="34" />
+          <Size>100, 40</Size>
+          <Text>Отмена</Text>
+        </ButtonControl2>
+        <CheckBoxControl1 Ref="43" type="Stimulsoft.Report.Dialogs.StiCheckBoxControl" isKey="true">
+          <BackColor>Control</BackColor>
+          <Checked>True</Checked>
+          <CheckedChangedEvent>if ( CheckBoxControl1.Checked )
+{
+  for (int i = 0; i &lt; CheckedListBoxControl1.Control.Items.Count; i++)
+    CheckedListBoxControl1.Control.SetItemChecked(i, true);
+
+  GroupBoxControl1.Enabled = false;
+  CheckedListBoxControl1.Enabled = false;
+}
+else
+{
+ /* ClientList.Disconnect();
+
+  sDateBeg = "'" + DateTimePickerControl1.Value.ToString("dd.MM.yyyy") + "'";
+  sDateEnd = "'" + DateTimePickerControl2.Value.ToString("dd.MM.yyyy") + "'";
+
+  ClientList.Connect();
+  ClientList.First();
+  CheckedListBoxControl1.Control.Items.Clear();
+
+  while ( !ClientList.IsEof )
+  {
+    CheckedListBoxControl1.Control.Items.Add(ClientList.Name);
+    ClientList.Next();
+  }
+
+  for (int i = 0; i &lt; CheckedListBoxControl1.Control.Items.Count; i++)
+    CheckedListBoxControl1.Control.SetItemChecked(i, true);*/
+
+  GroupBoxControl1.Enabled = true;
+  CheckedListBoxControl1.Enabled = true;
+}</CheckedChangedEvent>
+          <ClientRectangle>30,50,250,20</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Location>30, 50</Location>
+          <Name>CheckBoxControl1</Name>
+          <Page isRef="34" />
+          <Parent isRef="34" />
+          <Size>250, 20</Size>
+          <Text>Все клиенты</Text>
+        </CheckBoxControl1>
+        <CheckBoxControl3 Ref="44" type="Stimulsoft.Report.Dialogs.StiCheckBoxControl" isKey="true">
+          <BackColor>Control</BackColor>
+          <Checked>True</Checked>
+          <CheckedChangedEvent>if ( CheckBoxControl3.Checked )
+{
+  sWhere_Reject = " ";
+}
+else
+  sWhere_Reject = " and (ISNULL(BarCode.idBarCode_Reject,0) = 0 and ISNULL(BarCode.idBarCode_Reject_Father,0) = 0)";</CheckedChangedEvent>
+          <ClientRectangle>30,70,250,20</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Location>30, 70</Location>
+          <Name>CheckBoxControl3</Name>
+          <Page isRef="34" />
+          <Parent isRef="34" />
+          <Size>250, 20</Size>
+          <Text>Учет переделанного брака</Text>
+        </CheckBoxControl3>
+        <CheckBoxControl2 Ref="45" type="Stimulsoft.Report.Dialogs.StiCheckBoxControl" isKey="true">
+          <BackColor>Control</BackColor>
+          <Checked>True</Checked>
+          <CheckedChangedEvent>if ( CheckBoxControl2.Checked )
+{
+for (int i = 0; i &lt; CheckedListBoxControl1.Control.Items.Count; i++)
+    CheckedListBoxControl1.Control.SetItemChecked(i, true);
+
+  GroupBoxControl1.Enabled = CheckedListBoxControl1.Enabled = false;
+}
+else
+  GroupBoxControl1.Enabled = CheckedListBoxControl1.Enabled = true;
+</CheckedChangedEvent>
+          <ClientRectangle>30,50,250,20</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Font>Microsoft Sans Serif,8</Font>
+          <ForeColor>Black</ForeColor>
+          <Guid>bb782728f77c443bb81df8b4ca60798f</Guid>
+          <Location>30, 50</Location>
+          <Name>CheckBoxControl2</Name>
+          <Page isRef="34" />
+          <Parent isRef="34" />
+          <Size>250, 20</Size>
+          <Text>Все клиенты</Text>
+        </CheckBoxControl2>
+      </Components>
+      <Font>Microsoft Sans Serif,8</Font>
+      <Guid>d07778558698452b93ccb8c66c3840b0</Guid>
+      <Location>0, 0</Location>
+      <Name>Form1</Name>
+      <Report isRef="0" />
+      <Size>628, 292</Size>
+      <Text>Фильтр</Text>
+    </Form1>
+  </Pages>
+  <PrinterSettings Ref="46" type="Stimulsoft.Report.Print.StiPrinterSettings" isKey="true" />
+  <ReferencedAssemblies isList="true" count="8">
+    <value>System.Dll</value>
+    <value>System.Drawing.Dll</value>
+    <value>System.Windows.Forms.Dll</value>
+    <value>System.Data.Dll</value>
+    <value>System.Xml.Dll</value>
+    <value>Stimulsoft.Controls.Dll</value>
+    <value>Stimulsoft.Base.Dll</value>
+    <value>Stimulsoft.Report.Dll</value>
+  </ReferencedAssemblies>
+  <ReportAlias>Report</ReportAlias>
+  <ReportChanged>8/2/2024 10:14:19 AM</ReportChanged>
+  <ReportCreated>8/9/2012 5:51:28 PM</ReportCreated>
+  <ReportFile>D:\Develop\Dev5_Vault\Bin\Debug\ReportsGlass\StatReport_FILM.mrt</ReportFile>
+  <ReportGuid>9885743a7da442e2b6395fbff81b00be</ReportGuid>
+  <ReportName>Report</ReportName>
+  <ReportUnit>Centimeters</ReportUnit>
+  <ReportVersion>2013.1.1600</ReportVersion>
+  <Script>using System;
+using System.Drawing;
+using System.Windows.Forms;
+using System.Data;
+using Stimulsoft.Controls;
+using Stimulsoft.Base.Drawing;
+using Stimulsoft.Report;
+using Stimulsoft.Report.Dialogs;
+using Stimulsoft.Report.Components;
+
+namespace Reports
+{
+    public class Report : Stimulsoft.Report.StiReport
+    {
+        public Report()        {
+            this.InitializeComponent();
+        }
+
+        #region StiReport Designer generated code - do not modify
+		#endregion StiReport Designer generated code - do not modify
+    }
+}
+</Script>
+  <ScriptLanguage>CSharp</ScriptLanguage>
+  <Styles isList="true" count="0" />
+</StiSerializer>

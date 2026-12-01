@@ -1,646 +1,1539 @@
-﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<StiSerializer version="1.02" type="Net" application="StiReport">
-  <Dictionary Ref="1" type="Dictionary" isKey="true">
-    <BusinessObjects isList="true" count="0" />
-    <Databases isList="true" count="1">
-      <sql2012 Ref="2" type="Stimulsoft.Report.Dictionary.StiOleDbDatabase" isKey="true">
-        <Alias>sql2012</Alias>
-        <ConnectionStringEncrypted>4NbN68UW0+3iR72caAn2m8I634hhA0L1RWfNgGBM4D/0evfPZ3FRmelr5fDuCeAT0XLNYFdKQ/lrXKTU+3jjm8NUd2hPWXntQ2z98XHAJRffxMGjSE4ByMNbTb3DBOAqxVrVAlVd+5lvYdmlTXHnZ8MaZePGa9MJywg=</ConnectionStringEncrypted>
-        <Name>sql2012</Name>
-      </sql2012>
-    </Databases>
-    <DataSources isList="true" count="1">
-      <w_GPEtiketRam Ref="3" type="Stimulsoft.Report.Dictionary.StiOleDbSource" isKey="true">
-        <Alias>w_GPEtiketRam</Alias>
-        <Columns isList="true" count="130">
-          <value>LabelNum,System.Int32</value>
-          <value>SecondOrder,System.Int32</value>
-          <value>AssemblyLine,System.String</value>
-          <value>idTask,System.Int32</value>
-          <value>AccountNum,System.String</value>
-          <value>QueryCode,System.String</value>
-          <value>TaskNum,System.String</value>
-          <value>ClientNum,System.String</value>
-          <value>Date,System.DateTime</value>
-          <value>ID_Import,System.Int32</value>
-          <value>DateComplite,System.DateTime</value>
-          <value>CommentTask,System.String</value>
-          <value>CommentTaskLabel,System.String</value>
-          <value>bSelfDelivery,System.Boolean</value>
-          <value>idProject,System.Int32</value>
-          <value>PosNum,System.Int32</value>
-          <value>NumOrder,System.Int32</value>
-          <value>NumClient,System.Int32</value>
-          <value>Width,System.Double</value>
-          <value>Height,System.Double</value>
-          <value>GPArea,System.Double</value>
-          <value>nCount,System.Int32</value>
-          <value>Mass,System.Double</value>
-          <value>CommentProject,System.String</value>
-          <value>CommentProjectOnly,System.String</value>
-          <value>ClientName,System.String</value>
-          <value>ClientShortName,System.String</value>
-          <value>ClientNameForLabel,System.String</value>
-          <value>ClientFax,System.String</value>
-          <value>ClientTel,System.String</value>
-          <value>ClientEmail,System.String</value>
-          <value>ClientAdress,System.String</value>
-          <value>ClientCity,System.String</value>
-          <value>ClientCountry,System.String</value>
-          <value>ClientCommentaryManuf,System.String</value>
-          <value>ClientManufactoryName,System.String</value>
-          <value>eMail,System.String</value>
-          <value>SellerSite,System.String</value>
-          <value>SellerAdress,System.String</value>
-          <value>ConsumerName,System.String</value>
-          <value>SellerName,System.String</value>
-          <value>SellerTel,System.String</value>
-          <value>GName,System.String</value>
-          <value>GNameM1,System.String</value>
-          <value>GNameMark,System.String</value>
-          <value>GlassName,System.String</value>
-          <value>ListGlass,System.String</value>
-          <value>GPThickness,System.Single</value>
-          <value>PiramidNum,System.String</value>
-          <value>PiramidNumCell,System.String</value>
-          <value>PiramidCell,System.Byte</value>
-          <value>PiramidSide,System.Int32</value>
-          <value>PiramidPack,System.Int16</value>
-          <value>NarezkaCode,System.String</value>
-          <value>PiramidOrder,System.Int32</value>
-          <value>GPNum,System.Int32</value>
-          <value>idBarCode,System.Int32</value>
-          <value>BarCodeNum,System.Int32</value>
-          <value>BarCode,System.String</value>
-          <value>StarredBarCode,System.String</value>
-          <value>GroupOrder,System.Int32</value>
-          <value>bRemakeReject,System.Int32</value>
-          <value>idSawTask,System.Int32</value>
-          <value>SawName,System.String</value>
-          <value>SawTaskComment,System.String</value>
-          <value>SawTask_Data,System.DateTime</value>
-          <value>TextSeparateLabel,System.String</value>
-          <value>TripPyr_Order,System.Int16</value>
-          <value>TripPyrPack_Side,System.Byte</value>
-          <value>TripPyrPack_SideName,System.String</value>
-          <value>TripPyrPack_Num_ResetByPyr,System.Byte</value>
-          <value>TripPyrPack_Num,System.Int32</value>
-          <value>TripPyrPackPos_GPNumPack,System.Byte</value>
-          <value>Complex,System.Int32</value>
-          <value>Comment_Form,System.String</value>
-          <value>Comment_Film,System.String</value>
-          <value>Quant,System.Int32</value>
-          <value>BarCodeClient,System.String</value>
-          <value>GroupClient,System.String</value>
-          <value>StarredBarCodeClient,System.String</value>
-          <value>SawGlassPos,System.Int32</value>
-          <value>DateDelivery,System.DateTime</value>
-          <value>DateComplite_,System.DateTime</value>
-          <value>CamCount,System.Byte</value>
-          <value>PackOnSide1Count,System.Int32</value>
-          <value>PackOnSide2Count,System.Int32</value>
-          <value>CommentClient,System.String</value>
-          <value>CamCountStr,System.String</value>
-          <value>GlassPackNum,System.Int32</value>
-          <value>nCountGPSawTaskMain,System.Int32</value>
-          <value>AddressDelivery,System.String</value>
-          <value>AddressDeliveryCust,System.String</value>
-          <value>Shpros,System.String</value>
-          <value>Plot,System.Byte[]</value>
-          <value>ClientContract,System.String</value>
-          <value>nLabelType,System.Int32</value>
-          <value>ClientLogo,System.Byte[]</value>
-          <value>TaskDateDelivery,System.DateTime</value>
-          <value>nPartDelivery,System.Int32</value>
-          <value>DateTimeDelivery,System.DateTime</value>
-          <value>MarkDepotSubDivision,System.String</value>
-          <value>DepotSubDivisionName,System.String</value>
-          <value>DepotSubDivisionNum,System.Int32</value>
-          <value>CutOrder,System.Int32</value>
-          <value>idGlass,System.Int32</value>
-          <value>nNumBillet,System.Int16</value>
-          <value>nNumStripe,System.Byte</value>
-          <value>nNumDetail,System.Byte</value>
-          <value>TypeOrder,System.Int32</value>
-          <value>bShowTrader,System.Boolean</value>
-          <value>bShowClient,System.Boolean</value>
-          <value>bShowTrader_Client,System.Boolean</value>
-          <value>bShowClient_Client,System.Boolean</value>
-          <value>IsEnergySafe,System.Int32</value>
-          <value>Barcode_Client,System.String</value>
-          <value>nLabelSubType,System.Int32</value>
-          <value>sGroup,System.String</value>
-          <value>TypeOper,System.Int32</value>
-          <value>GOST,System.String</value>
-          <value>GOST_by_Frame,System.String</value>
-          <value>nCountProject,System.Int32</value>
-          <value>idOrderItem,System.Int32</value>
-          <value>ProjectNumClient,System.Int32</value>
-          <value>ColorRAL,System.String</value>
-          <value>FrameList,System.String</value>
-          <value>ListGlassName,System.String</value>
-          <value>FormTypebDef,System.Boolean</value>
-          <value>FormTypeName,System.String</value>
-          <value>listOperation,System.String</value>
-          <value>GlassDesc,System.String</value>
-        </Columns>
-        <CommandTimeout>30</CommandTimeout>
-        <Dictionary isRef="1" />
-        <Name>w_GPEtiketRam</Name>
-        <NameInSource>sql2012</NameInSource>
-        <Parameters isList="true" count="0" />
-        <SqlCommand>select * from v_GPEtiket_Crystal_Task_Long where idSawTask = 4375</SqlCommand>
-      </w_GPEtiketRam>
-    </DataSources>
-    <Relations isList="true" count="0" />
-    <Report isRef="0" />
-    <Variables isList="true" count="0" />
-  </Dictionary>
-  <EngineVersion>EngineV2</EngineVersion>
-  <GlobalizationStrings isList="true" count="0" />
-  <MetaTags isList="true" count="1">
-    <value>InternalVersion,_x0032_017.1.11.0</value>
-  </MetaTags>
-  <Pages isList="true" count="1">
-    <Page1 Ref="4" type="Page" isKey="true">
-      <Border>None;Black;2;Solid;False;4;Black</Border>
-      <Brush>Transparent</Brush>
-      <Components isList="true" count="4">
-        <GroupHeaderBand1 Ref="5" type="GroupHeaderBand" isKey="true">
-          <Brush>Transparent</Brush>
-          <ClientRectangle>0,4,80.3,0</ClientRectangle>
-          <Components isList="true" count="0" />
-          <Condition>{w_GPEtiketRam.idSawTask}</Condition>
-          <Conditions isList="true" count="0" />
-          <Name>GroupHeaderBand1</Name>
-          <Page isRef="4" />
-          <Parent isRef="4" />
-        </GroupHeaderBand1>
-        <DataBand1 Ref="6" type="DataBand" isKey="true">
-          <Brush>Transparent</Brush>
-          <BusinessObjectGuid isNull="true" />
-          <ClientRectangle>0,12,80.3,124</ClientRectangle>
-          <Components isList="true" count="23">
-            <BarCode1 Ref="7" type="Stimulsoft.Report.BarCodes.StiBarCode" isKey="true">
-              <AutoScale>True</AutoScale>
-              <BackColor>Transparent</BackColor>
-              <BarCodeType Ref="8" type="Stimulsoft.Report.BarCodes.StiQRCodeBarCodeType" isKey="true" />
-              <ClientRectangle>43,105,18,18</ClientRectangle>
-              <Code>{w_GPEtiketRam.BarCode}</Code>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,8,Bold,Pixel</Font>
-              <ForeColor>Black</ForeColor>
-              <HorAlignment>Center</HorAlignment>
-              <Name>BarCode1</Name>
-              <Page isRef="4" />
-              <Parent isRef="6" />
-              <VertAlignment>Bottom</VertAlignment>
-            </BarCode1>
-            <Text2 Ref="9" type="Text" isKey="true">
-              <Brush>Transparent</Brush>
-              <ClientRectangle>26,75,53,15</ClientRectangle>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,16,Bold</Font>
-              <Margins>0,0,0,0</Margins>
-              <Name>Text2</Name>
-              <Page isRef="4" />
-              <Parent isRef="6" />
-              <ShrinkFontToFit>True</ShrinkFontToFit>
-              <Text>{w_GPEtiketRam.GlassName}</Text>
-              <TextBrush>Black</TextBrush>
-              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
-              <Type>Expression</Type>
-            </Text2>
-            <BarCode2 Ref="10" type="Stimulsoft.Report.BarCodes.StiBarCode" isKey="true">
-              <Angle>Angle270</Angle>
-              <AutoScale>True</AutoScale>
-              <BackColor>Transparent</BackColor>
-              <BarCodeType Ref="11" type="Stimulsoft.Report.BarCodes.StiQRCodeBarCodeType" isKey="true" />
-              <ClientRectangle>0,81,19,32</ClientRectangle>
-              <Code>{w_GPEtiketRam.BarCode}</Code>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,8,Bold,Pixel</Font>
-              <ForeColor>Black</ForeColor>
-              <Guid>b86bbb3febf044a785a629da921f1b1f</Guid>
-              <HorAlignment>Center</HorAlignment>
-              <Name>BarCode2</Name>
-              <Page isRef="4" />
-              <Parent isRef="6" />
-              <VertAlignment>Bottom</VertAlignment>
-            </BarCode2>
-            <Text3 Ref="12" type="Text" isKey="true">
-              <Brush>Transparent</Brush>
-              <ClientRectangle>26,91,51,7</ClientRectangle>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,14,Bold</Font>
-              <Guid>252ac2f8fe2949d68dae3fcad45f1573</Guid>
-              <Margins>0,0,0,0</Margins>
-              <Name>Text3</Name>
-              <Page isRef="4" />
-              <Parent isRef="6" />
-              <Text>{w_GPEtiketRam.Width} x {w_GPEtiketRam.Height}</Text>
-              <TextBrush>Black</TextBrush>
-              <Type>Expression</Type>
-            </Text3>
-            <Text4 Ref="13" type="Text" isKey="true">
-              <Brush>Transparent</Brush>
-              <ClientRectangle>26,98,52,5</ClientRectangle>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,14,Bold</Font>
-              <Margins>0,0,0,0</Margins>
-              <Name>Text4</Name>
-              <Page isRef="4" />
-              <Parent isRef="6" />
-              <Text>{Format("{0:dd.MM.yyyy}", w_GPEtiketRam.DateComplite_)}</Text>
-              <TextBrush>Black</TextBrush>
-              <Type>Expression</Type>
-            </Text4>
-            <Text5 Ref="14" type="Text" isKey="true">
-              <Brush>Transparent</Brush>
-              <ClientRectangle>51,24,26,9</ClientRectangle>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,16,Bold</Font>
-              <HorAlignment>Right</HorAlignment>
-              <Margins>0,0,0,0</Margins>
-              <Name>Text5</Name>
-              <Page isRef="4" />
-              <Parent isRef="6" />
-              <ShrinkFontToFit>True</ShrinkFontToFit>
-              <Text>{Format("{0:dd.MM.yyyy}", Today)}</Text>
-              <TextBrush>Black</TextBrush>
-              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
-              <Type>Expression</Type>
-            </Text5>
-            <Text6 Ref="15" type="Text" isKey="true">
-              <Brush>Transparent</Brush>
-              <ClientRectangle>26,57,52,16</ClientRectangle>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,10,Bold</Font>
-              <Margins>0,0,0,0</Margins>
-              <Name>Text6</Name>
-              <Page isRef="4" />
-              <Parent isRef="6" />
-              <Text>{w_GPEtiketRam.CommentProject}</Text>
-              <TextBrush>Black</TextBrush>
-              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
-              <Type>Expression</Type>
-            </Text6>
-            <Text7 Ref="16" type="Text" isKey="true">
-              <Brush>Transparent</Brush>
-              <ClientRectangle>0,43,7,23</ClientRectangle>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,10</Font>
-              <Guid>4f9471a0e3804c85a1c57da6fb4a8bb1</Guid>
-              <Margins>0,0,0,0</Margins>
-              <Name>Text7</Name>
-              <Page isRef="4" />
-              <Parent isRef="6" />
-              <Text>{w_GPEtiketRam.GlassName}</Text>
-              <TextBrush>Black</TextBrush>
-              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=270, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
-              <Type>Expression</Type>
-            </Text7>
-            <Text8 Ref="17" type="Text" isKey="true">
-              <Brush>Transparent</Brush>
-              <ClientRectangle>7,64,5,23</ClientRectangle>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,10</Font>
-              <Guid>93a0909b807749ac8738bd4566c24ffd</Guid>
-              <HorAlignment>Right</HorAlignment>
-              <Margins>0,0,0,0</Margins>
-              <Name>Text8</Name>
-              <Page isRef="4" />
-              <Parent isRef="6" />
-              <Text>{w_GPEtiketRam.Width} x {w_GPEtiketRam.Height}</Text>
-              <TextBrush>Black</TextBrush>
-              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=False, Angle=270, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
-              <Type>Expression</Type>
-            </Text8>
-            <Text9 Ref="18" type="Text" isKey="true">
-              <Brush>Transparent</Brush>
-              <ClientRectangle>58,34,20,5</ClientRectangle>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,10,Bold</Font>
-              <HorAlignment>Right</HorAlignment>
-              <Margins>0,0,0,0</Margins>
-              <Name>Text9</Name>
-              <Page isRef="4" />
-              <Parent isRef="6" />
-              <Text>{w_GPEtiketRam.PiramidNumCell}</Text>
-              <TextBrush>Black</TextBrush>
-              <Type>Expression</Type>
-            </Text9>
-            <Text10 Ref="19" type="Text" isKey="true">
-              <Brush>Transparent</Brush>
-              <ClientRectangle>62,117,18,5</ClientRectangle>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,10,Bold</Font>
-              <HorAlignment>Right</HorAlignment>
-              <Margins>0,0,0,0</Margins>
-              <Name>Text10</Name>
-              <Page isRef="4" />
-              <Parent isRef="6" />
-              <Text>Поз. № {w_GPEtiketRam.PosNum}</Text>
-              <TextBrush>Black</TextBrush>
-              <Type>Expression</Type>
-            </Text10>
-            <Text12 Ref="20" type="Text" isKey="true">
-              <Brush>Transparent</Brush>
-              <ClientRectangle>25,24,25,9</ClientRectangle>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,16,Bold</Font>
-              <Margins>0,0,0,0</Margins>
-              <Name>Text12</Name>
-              <Page isRef="4" />
-              <Parent isRef="6" />
-              <ShrinkFontToFit>True</ShrinkFontToFit>
-              <Text>№ {w_GPEtiketRam.AccountNum}</Text>
-              <TextBrush>Black</TextBrush>
-              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
-              <Type>Expression</Type>
-            </Text12>
-            <Text13 Ref="21" type="Text" isKey="true">
-              <Brush>Transparent</Brush>
-              <ClientRectangle>7,43,5,19</ClientRectangle>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,10,Bold</Font>
-              <Guid>3e428471a3ff410f8b94714dd5630fbe</Guid>
-              <Margins>0,0,0,0</Margins>
-              <Name>Text13</Name>
-              <Page isRef="4" />
-              <Parent isRef="6" />
-              <Text>№ {w_GPEtiketRam.AccountNum}</Text>
-              <TextBrush>Black</TextBrush>
-              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=270, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
-              <Type>Expression</Type>
-            </Text13>
-            <Shape1 Ref="22" type="Shape" isKey="true">
-              <BorderColor>Black</BorderColor>
-              <Brush>Black</Brush>
-              <ClientRectangle>23,0,57,13</ClientRectangle>
-              <Conditions isList="true" count="1">
-                <value>w_GPEtiketRam.ClientName,NotContaining,ПРИОРГЛАСС,,String,Red,Transparent,Arial_x002C_8,False,False,,,None</value>
-              </Conditions>
-              <Name>Shape1</Name>
-              <Page isRef="4" />
-              <Parent isRef="6" />
-              <ShapeType Ref="23" type="Stimulsoft.Report.Components.ShapeTypes.StiRectangleShapeType" isKey="true" />
-            </Shape1>
-            <Text15 Ref="24" type="Text" isKey="true">
-              <Brush>Transparent</Brush>
-              <ClientRectangle>25,15,53,9</ClientRectangle>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,16,Bold</Font>
-              <Guid>b652144ad4af41af9dda6ea06422ad9d</Guid>
-              <Margins>0,0,0,0</Margins>
-              <Name>Text15</Name>
-              <Page isRef="4" />
-              <Parent isRef="6" />
-              <ShrinkFontToFit>True</ShrinkFontToFit>
-              <Text>{w_GPEtiketRam.ClientName}</Text>
-              <TextBrush>Black</TextBrush>
-              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
-              <Type>DataColumn</Type>
-            </Text15>
-            <Text16 Ref="25" type="Text" isKey="true">
-              <Brush>Transparent</Brush>
-              <ClientRectangle>12,43,6,46</ClientRectangle>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,10,Bold</Font>
-              <Guid>64b5b5f8621f4638b2b625bb70827a12</Guid>
-              <Margins>0,0,0,0</Margins>
-              <Name>Text16</Name>
-              <Page isRef="4" />
-              <Parent isRef="6" />
-              <Text>{w_GPEtiketRam.ClientName}</Text>
-              <TextBrush>Black</TextBrush>
-              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=270, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
-              <Type>Expression</Type>
-            </Text16>
-            <Text17 Ref="26" type="Text" isKey="true">
-              <Brush>Transparent</Brush>
-              <ClientRectangle>26,38,52,18</ClientRectangle>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,10,Bold</Font>
-              <Guid>f3691f1e1d5a46d0897cef5838c6cc8c</Guid>
-              <Margins>0,0,0,0</Margins>
-              <Name>Text17</Name>
-              <Page isRef="4" />
-              <Parent isRef="6" />
-              <Text>{w_GPEtiketRam.CommentTask}</Text>
-              <TextBrush>Black</TextBrush>
-              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=True, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
-              <Type>DataColumn</Type>
-            </Text17>
-            <Text1 Ref="27" type="Text" isKey="true">
-              <Brush>Transparent</Brush>
-              <ClientRectangle>60,107,20,5</ClientRectangle>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,7</Font>
-              <Guid>2ef718b56c5042d082ece6004456a942</Guid>
-              <HorAlignment>Right</HorAlignment>
-              <Margins>0,0,0,0</Margins>
-              <Name>Text1</Name>
-              <Page isRef="4" />
-              <Parent isRef="6" />
-              <Text>{w_GPEtiketRam.BarCode}</Text>
-              <TextBrush>Black</TextBrush>
-              <Type>Expression</Type>
-            </Text1>
-            <Text14 Ref="28" type="Text" isKey="true">
-              <Brush>Transparent</Brush>
-              <ClientRectangle>8,106,4,17</ClientRectangle>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,7</Font>
-              <Guid>ed178d7384b549c6b5e7cab5c9177faa</Guid>
-              <HorAlignment>Right</HorAlignment>
-              <Margins>0,0,0,0</Margins>
-              <Name>Text14</Name>
-              <Page isRef="4" />
-              <Parent isRef="6" />
-              <Text>{w_GPEtiketRam.BarCode}</Text>
-              <TextBrush>Black</TextBrush>
-              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=False, Angle=270, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
-              <Type>Expression</Type>
-            </Text14>
-            <Text11 Ref="29" type="Text" isKey="true">
-              <Brush>Transparent</Brush>
-              <ClientRectangle>0,66,7,21</ClientRectangle>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,10</Font>
-              <HorAlignment>Right</HorAlignment>
-              <Margins>0,0,0,0</Margins>
-              <Name>Text11</Name>
-              <Page isRef="4" />
-              <Parent isRef="6" />
-              <Text>{w_GPEtiketRam.PiramidNumCell}   {PageNumber} из {TotalPageCount}</Text>
-              <TextBrush>Black</TextBrush>
-              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=False, Trimming=None, WordWrap=False, Angle=270, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
-              <Type>Expression</Type>
-              <VertAlignment>Center</VertAlignment>
-            </Text11>
-            <BarCode3 Ref="30" type="Stimulsoft.Report.BarCodes.StiBarCode" isKey="true">
-              <Angle>Angle270</Angle>
-              <AutoScale>True</AutoScale>
-              <BackColor>Transparent</BackColor>
-              <BarCodeType Ref="31" type="Stimulsoft.Report.BarCodes.StiCode128AutoBarCodeType" isKey="true" />
-              <ClientRectangle>0,0,17,44</ClientRectangle>
-              <Code>{IIF(w_GPEtiketRam.ClientName == "ООО \"Московские Окна\"",w_GPEtiketRam.CommentProject, "")}</Code>
-              <Conditions isList="true" count="0" />
-              <Font>Arial,8,Bold,Pixel</Font>
-              <ForeColor>Black</ForeColor>
-              <Guid>bd5f1a58e9954480bbb230c2de1a435c</Guid>
-              <HorAlignment>Center</HorAlignment>
-              <Name>BarCode3</Name>
-              <Page isRef="4" />
-              <Parent isRef="6" />
-              <VertAlignment>Bottom</VertAlignment>
-            </BarCode3>
-            <StartPointPrimitive1 Ref="32" type="Stimulsoft.Report.Components.StiStartPointPrimitive" isKey="true">
-              <ClientRectangle>19,0,0,0</ClientRectangle>
-              <Name>StartPointPrimitive1</Name>
-              <Page isRef="4" />
-              <Parent isRef="6" />
-              <ReferenceToGuid>e7f0bda3064c4cdfb4971b397b06d23d</ReferenceToGuid>
-            </StartPointPrimitive1>
-            <EndPointPrimitive1 Ref="33" type="Stimulsoft.Report.Components.StiEndPointPrimitive" isKey="true">
-              <ClientRectangle>19,118,0,0</ClientRectangle>
-              <Name>EndPointPrimitive1</Name>
-              <Page isRef="4" />
-              <Parent isRef="6" />
-              <ReferenceToGuid>e7f0bda3064c4cdfb4971b397b06d23d</ReferenceToGuid>
-            </EndPointPrimitive1>
-          </Components>
-          <Conditions isList="true" count="0" />
-          <DataRelationName isNull="true" />
-          <DataSourceName>w_GPEtiketRam</DataSourceName>
-          <Filters isList="true" count="0" />
-          <Name>DataBand1</Name>
-          <Page isRef="4" />
-          <Parent isRef="4" />
-          <Sort isList="true" count="2">
-            <value>ASC</value>
-            <value>PiramidOrder</value>
-          </Sort>
-        </DataBand1>
-        <EndPointPrimitive2 Ref="34" type="Stimulsoft.Report.Components.StiEndPointPrimitive" isKey="true">
-          <ClientRectangle>165.1,161.36,0,0</ClientRectangle>
-          <Name>EndPointPrimitive2</Name>
-          <Page isRef="4" />
-          <Parent isRef="4" />
-          <ReferenceToGuid>67ae3646f9884d29b865e68d994fc314</ReferenceToGuid>
-        </EndPointPrimitive2>
-        <VerticalLinePrimitive1 Ref="35" type="VerticalLinePrimitive" isKey="true">
-          <ClientRectangle>19,12,0.254,118</ClientRectangle>
-          <Color>Black</Color>
-          <EndCap Ref="36" type="Cap" isKey="true">
-            <Color>Black</Color>
-          </EndCap>
-          <Guid>e7f0bda3064c4cdfb4971b397b06d23d</Guid>
-          <Name>VerticalLinePrimitive1</Name>
-          <Page isRef="4" />
-          <Parent isRef="4" />
-          <StartCap Ref="37" type="Cap" isKey="true">
-            <Color>Black</Color>
-          </StartCap>
-          <Style>Dot</Style>
-        </VerticalLinePrimitive1>
-      </Components>
-      <Conditions isList="true" count="0" />
-      <Guid>fcac2aa2c2424ed697dbf247de61dffd</Guid>
-      <Margins>6.35,6.35,6.35,0</Margins>
-      <Name>Page1</Name>
-      <PageHeight>143</PageHeight>
-      <PageWidth>93</PageWidth>
-      <Report isRef="0" />
-      <TitleBeforeHeader>True</TitleBeforeHeader>
-      <Watermark Ref="38" type="Stimulsoft.Report.Components.StiWatermark" isKey="true">
-        <Font>Arial,100</Font>
-        <TextBrush>[50:0:0:0]</TextBrush>
-      </Watermark>
-    </Page1>
-  </Pages>
-  <PrinterSettings Ref="39" type="Stimulsoft.Report.Print.StiPrinterSettings" isKey="true" />
-  <ReferencedAssemblies isList="true" count="8">
-    <value>System.Dll</value>
-    <value>System.Drawing.Dll</value>
-    <value>System.Windows.Forms.Dll</value>
-    <value>System.Data.Dll</value>
-    <value>System.Xml.Dll</value>
-    <value>Stimulsoft.Controls.Dll</value>
-    <value>Stimulsoft.Base.Dll</value>
-    <value>Stimulsoft.Report.Dll</value>
-  </ReferencedAssemblies>
-  <ReportAlias>Report</ReportAlias>
-  <ReportChanged>8/7/2026 1:23:28 PM</ReportChanged>
-  <ReportCreated>9/23/2024 3:12:55 PM</ReportCreated>
-  <ReportFile>D:\App\Dev5_1\Plugin\Glass_Plugin\Reports\ReportsGlass\Etiket_IZO_QR_PiramidOrder.mrt</ReportFile>
-  <ReportGuid>c58fa495ae3c4f68be4c5229177e14c9</ReportGuid>
-  <ReportName>Report</ReportName>
-  <ReportUnit>Millimeters</ReportUnit>
-  <ReportVersion>2013.1.1600</ReportVersion>
-  <Script>using System;
-using System.Drawing;
-using System.Windows.Forms;
-using System.Data;
-using Stimulsoft.Controls;
-using Stimulsoft.Base.Drawing;
-using Stimulsoft.Report;
-using Stimulsoft.Report.Dialogs;
-using Stimulsoft.Report.Components;
-
-namespace Reports
 {
-    public class Report : Stimulsoft.Report.StiReport
-    {
-        public Report()        {
-            this.InitializeComponent();
-        }
-		
-		public string Translit(string text)
-		{
-			if (string.IsNullOrEmpty(text))
-				return text;
-
-			string[] rus =
-				{
-				"а","б","в","г","д","е","ё","ж","з","и","й",
-				"к","л","м","н","о","п","р","с","т","у","ф",
-				"х","ц","ч","ш","щ","ъ","ы","ь","э","ю","я"
-				};
-
-			string[] eng =
-				{
-				"a","b","v","g","d","e","e","zh","z","i","y",
-				"k","l","m","n","o","p","r","s","t","u","f",
-				"h","c","ch","sh","sch","","y","","e","yu","ya"
-				};
-
-			string result = text.ToLower();
-
-			for (int i = 0; i &lt; rus.Length; i++)
-				result = result.Replace(rus[i], eng[i]);
-
-			return result;
-		}
-
-		private string ToText(string x) { return x; }
-		private string ToText(double x) { return x.ToString(); }
-		private string ToText(double x, int y) { return x.ToString("F" + y.ToString()); }
-		private string ToText(DateTime x, string y) { return x.ToString(y); }
-		private string Trim(string st) { return st.Trim(); }
-		private string TrimRight(string st) { return st.TrimEnd(); }
-		private string TrimLeft(string st) { return st.TrimStart(); }
-		private string UpperCase(string st) { return st.ToUpper(); }
-		private string LowerCase(string st) { return st.ToLower(); }
-		private bool IsNull1(object obj) { return obj == null || obj == DBNull.Value; }
-		private DateTime DateValue(object obj) { return (DateTime)Stimulsoft.Base.StiConvert.ChangeType(obj, typeof(DateTime), true); }
-
-        #region StiReport Designer generated code - do not modify
-		#endregion StiReport Designer generated code - do not modify
+  "ReportVersion": "2024.1.2.0",
+  "ReportGuid": "e026715e37e54cfb948404041466e463",
+  "ReportName": "Report",
+  "ReportAlias": "Report",
+  "ReportCreated": "/Date(1727093575000+0300)/",
+  "ReportChanged": "/Date(1795613899747+0300)/",
+  "EngineVersion": "EngineV2",
+  "ReportUnit": "Millimeters",
+  "Script": "using System;\r\nusing System.Drawing;\r\nusing System.Windows.Forms;\r\nusing System.Data;\r\nusing Stimulsoft.Controls;\r\nusing Stimulsoft.Base.Drawing;\r\nusing Stimulsoft.Report;\r\nusing Stimulsoft.Report.Dialogs;\r\nusing Stimulsoft.Report.Components;\r\n\r\nnamespace Reports\r\n{\r\n    public class Report : Stimulsoft.Report.StiReport\r\n    {\r\n        public Report()        {\r\n            this.InitializeComponent();\r\n        }\r\n\t\t\r\n\t\tpublic string Translit(string text)\r\n\t\t{\r\n\t\t\tif (string.IsNullOrEmpty(text))\r\n\t\t\t\treturn text;\r\n\r\n\t\t\tstring[] rus =\r\n\t\t\t\t{\r\n\t\t\t\t\"а\",\"б\",\"в\",\"г\",\"д\",\"е\",\"ё\",\"ж\",\"з\",\"и\",\"й\",\r\n\t\t\t\t\"к\",\"л\",\"м\",\"н\",\"о\",\"п\",\"р\",\"с\",\"т\",\"у\",\"ф\",\r\n\t\t\t\t\"х\",\"ц\",\"ч\",\"ш\",\"щ\",\"ъ\",\"ы\",\"ь\",\"э\",\"ю\",\"я\"\r\n\t\t\t\t};\r\n\r\n\t\t\tstring[] eng =\r\n\t\t\t\t{\r\n\t\t\t\t\"a\",\"b\",\"v\",\"g\",\"d\",\"e\",\"e\",\"zh\",\"z\",\"i\",\"y\",\r\n\t\t\t\t\"k\",\"l\",\"m\",\"n\",\"o\",\"p\",\"r\",\"s\",\"t\",\"u\",\"f\",\r\n\t\t\t\t\"h\",\"c\",\"ch\",\"sh\",\"sch\",\"\",\"y\",\"\",\"e\",\"yu\",\"ya\"\r\n\t\t\t\t};\r\n\r\n\t\t\tstring result = text.ToLower();\r\n\r\n\t\t\tfor (int i = 0; i < rus.Length; i++)\r\n\t\t\t\tresult = result.Replace(rus[i], eng[i]);\r\n\r\n\t\t\treturn result;\r\n\t\t}\r\n\r\n\t\tprivate string ToText(string x) { return x; }\r\n\t\tprivate string ToText(double x) { return x.ToString(); }\r\n\t\tprivate string ToText(double x, int y) { return x.ToString(\"F\" + y.ToString()); }\r\n\t\tprivate string ToText(DateTime x, string y) { return x.ToString(y); }\r\n\t\tprivate string Trim(string st) { return st.Trim(); }\r\n\t\tprivate string TrimRight(string st) { return st.TrimEnd(); }\r\n\t\tprivate string TrimLeft(string st) { return st.TrimStart(); }\r\n\t\tprivate string UpperCase(string st) { return st.ToUpper(); }\r\n\t\tprivate string LowerCase(string st) { return st.ToLower(); }\r\n\t\tprivate bool IsNull1(object obj) { return obj == null || obj == DBNull.Value; }\r\n\t\tprivate DateTime DateValue(object obj) { return (DateTime)Stimulsoft.Base.StiConvert.ChangeType(obj, typeof(DateTime), true); }\r\n\r\n        #region StiReport Designer generated code - do not modify\r\n\t\t#endregion StiReport Designer generated code - do not modify\r\n    }\r\n}\r\n",
+  "MetaTags": {
+    "0": {
+      "Name": "InternalVersion",
+      "Tag": "2017.1.11.0"
     }
+  },
+  "ReferencedAssemblies": {
+    "0": "System.Dll",
+    "1": "System.Drawing.Dll",
+    "2": "System.Windows.Forms.Dll",
+    "3": "System.Data.Dll",
+    "4": "System.Xml.Dll",
+    "5": "Stimulsoft.Controls.Dll",
+    "6": "Stimulsoft.Base.Dll",
+    "7": "Stimulsoft.Report.Dll"
+  },
+  "Dictionary": {
+    "DataSources": {
+      "0": {
+        "Ident": "StiOleDbSource",
+        "Name": "w_GPEtiketRam",
+        "Alias": "w_GPEtiketRam",
+        "Key": "d4cfd9fed5354b568f07225d3d432479",
+        "Columns": {
+          "0": {
+            "Name": "LabelNum",
+            "Index": -1,
+            "NameInSource": "LabelNum",
+            "Alias": "LabelNum",
+            "Type": "System.Int32"
+          },
+          "1": {
+            "Name": "SecondOrder",
+            "Index": -1,
+            "NameInSource": "SecondOrder",
+            "Alias": "SecondOrder",
+            "Type": "System.Int32"
+          },
+          "2": {
+            "Name": "AssemblyLine",
+            "Index": -1,
+            "NameInSource": "AssemblyLine",
+            "Alias": "AssemblyLine",
+            "Type": "System.String"
+          },
+          "3": {
+            "Name": "idTask",
+            "Index": -1,
+            "NameInSource": "idTask",
+            "Alias": "idTask",
+            "Type": "System.Int32"
+          },
+          "4": {
+            "Name": "AccountNum",
+            "Index": -1,
+            "NameInSource": "AccountNum",
+            "Alias": "AccountNum",
+            "Type": "System.String"
+          },
+          "5": {
+            "Name": "QueryCode",
+            "Index": -1,
+            "NameInSource": "QueryCode",
+            "Alias": "QueryCode",
+            "Type": "System.String"
+          },
+          "6": {
+            "Name": "TaskNum",
+            "Index": -1,
+            "NameInSource": "TaskNum",
+            "Alias": "TaskNum",
+            "Type": "System.String"
+          },
+          "7": {
+            "Name": "ClientNum",
+            "Index": -1,
+            "NameInSource": "ClientNum",
+            "Alias": "ClientNum",
+            "Type": "System.String"
+          },
+          "8": {
+            "Name": "Date",
+            "Index": -1,
+            "NameInSource": "Date",
+            "Alias": "Date",
+            "Type": "System.DateTime"
+          },
+          "9": {
+            "Name": "ID_Import",
+            "Index": -1,
+            "NameInSource": "ID_Import",
+            "Alias": "ID_Import",
+            "Type": "System.Int32"
+          },
+          "10": {
+            "Name": "DateComplite",
+            "Index": -1,
+            "NameInSource": "DateComplite",
+            "Alias": "DateComplite",
+            "Type": "System.DateTime"
+          },
+          "11": {
+            "Name": "CommentTask",
+            "Index": -1,
+            "NameInSource": "CommentTask",
+            "Alias": "CommentTask",
+            "Type": "System.String"
+          },
+          "12": {
+            "Name": "CommentTaskLabel",
+            "Index": -1,
+            "NameInSource": "CommentTaskLabel",
+            "Alias": "CommentTaskLabel",
+            "Type": "System.String"
+          },
+          "13": {
+            "Name": "bSelfDelivery",
+            "Index": -1,
+            "NameInSource": "bSelfDelivery",
+            "Alias": "bSelfDelivery",
+            "Type": "System.Boolean"
+          },
+          "14": {
+            "Name": "idProject",
+            "Index": -1,
+            "NameInSource": "idProject",
+            "Alias": "idProject",
+            "Type": "System.Int32"
+          },
+          "15": {
+            "Name": "PosNum",
+            "Index": -1,
+            "NameInSource": "PosNum",
+            "Alias": "PosNum",
+            "Type": "System.Int32"
+          },
+          "16": {
+            "Name": "NumOrder",
+            "Index": -1,
+            "NameInSource": "NumOrder",
+            "Alias": "NumOrder",
+            "Type": "System.Int32"
+          },
+          "17": {
+            "Name": "NumClient",
+            "Index": -1,
+            "NameInSource": "NumClient",
+            "Alias": "NumClient",
+            "Type": "System.Int32"
+          },
+          "18": {
+            "Name": "Width",
+            "Index": -1,
+            "NameInSource": "Width",
+            "Alias": "Width",
+            "Type": "System.Double"
+          },
+          "19": {
+            "Name": "Height",
+            "Index": -1,
+            "NameInSource": "Height",
+            "Alias": "Height",
+            "Type": "System.Double"
+          },
+          "20": {
+            "Name": "GPArea",
+            "Index": -1,
+            "NameInSource": "GPArea",
+            "Alias": "GPArea",
+            "Type": "System.Double"
+          },
+          "21": {
+            "Name": "nCount",
+            "Index": -1,
+            "NameInSource": "nCount",
+            "Alias": "nCount",
+            "Type": "System.Int32"
+          },
+          "22": {
+            "Name": "Mass",
+            "Index": -1,
+            "NameInSource": "Mass",
+            "Alias": "Mass",
+            "Type": "System.Double"
+          },
+          "23": {
+            "Name": "CommentProject",
+            "Index": -1,
+            "NameInSource": "CommentProject",
+            "Alias": "CommentProject",
+            "Type": "System.String"
+          },
+          "24": {
+            "Name": "CommentProjectOnly",
+            "Index": -1,
+            "NameInSource": "CommentProjectOnly",
+            "Alias": "CommentProjectOnly",
+            "Type": "System.String"
+          },
+          "25": {
+            "Name": "ClientName",
+            "Index": -1,
+            "NameInSource": "ClientName",
+            "Alias": "ClientName",
+            "Type": "System.String"
+          },
+          "26": {
+            "Name": "ClientShortName",
+            "Index": -1,
+            "NameInSource": "ClientShortName",
+            "Alias": "ClientShortName",
+            "Type": "System.String"
+          },
+          "27": {
+            "Name": "ClientNameForLabel",
+            "Index": -1,
+            "NameInSource": "ClientNameForLabel",
+            "Alias": "ClientNameForLabel",
+            "Type": "System.String"
+          },
+          "28": {
+            "Name": "ClientFax",
+            "Index": -1,
+            "NameInSource": "ClientFax",
+            "Alias": "ClientFax",
+            "Type": "System.String"
+          },
+          "29": {
+            "Name": "ClientTel",
+            "Index": -1,
+            "NameInSource": "ClientTel",
+            "Alias": "ClientTel",
+            "Type": "System.String"
+          },
+          "30": {
+            "Name": "ClientEmail",
+            "Index": -1,
+            "NameInSource": "ClientEmail",
+            "Alias": "ClientEmail",
+            "Type": "System.String"
+          },
+          "31": {
+            "Name": "ClientAdress",
+            "Index": -1,
+            "NameInSource": "ClientAdress",
+            "Alias": "ClientAdress",
+            "Type": "System.String"
+          },
+          "32": {
+            "Name": "ClientCity",
+            "Index": -1,
+            "NameInSource": "ClientCity",
+            "Alias": "ClientCity",
+            "Type": "System.String"
+          },
+          "33": {
+            "Name": "ClientCountry",
+            "Index": -1,
+            "NameInSource": "ClientCountry",
+            "Alias": "ClientCountry",
+            "Type": "System.String"
+          },
+          "34": {
+            "Name": "ClientCommentaryManuf",
+            "Index": -1,
+            "NameInSource": "ClientCommentaryManuf",
+            "Alias": "ClientCommentaryManuf",
+            "Type": "System.String"
+          },
+          "35": {
+            "Name": "ClientManufactoryName",
+            "Index": -1,
+            "NameInSource": "ClientManufactoryName",
+            "Alias": "ClientManufactoryName",
+            "Type": "System.String"
+          },
+          "36": {
+            "Name": "eMail",
+            "Index": -1,
+            "NameInSource": "eMail",
+            "Alias": "eMail",
+            "Type": "System.String"
+          },
+          "37": {
+            "Name": "SellerSite",
+            "Index": -1,
+            "NameInSource": "SellerSite",
+            "Alias": "SellerSite",
+            "Type": "System.String"
+          },
+          "38": {
+            "Name": "SellerAdress",
+            "Index": -1,
+            "NameInSource": "SellerAdress",
+            "Alias": "SellerAdress",
+            "Type": "System.String"
+          },
+          "39": {
+            "Name": "ConsumerName",
+            "Index": -1,
+            "NameInSource": "ConsumerName",
+            "Alias": "ConsumerName",
+            "Type": "System.String"
+          },
+          "40": {
+            "Name": "SellerName",
+            "Index": -1,
+            "NameInSource": "SellerName",
+            "Alias": "SellerName",
+            "Type": "System.String"
+          },
+          "41": {
+            "Name": "SellerTel",
+            "Index": -1,
+            "NameInSource": "SellerTel",
+            "Alias": "SellerTel",
+            "Type": "System.String"
+          },
+          "42": {
+            "Name": "GName",
+            "Index": -1,
+            "NameInSource": "GName",
+            "Alias": "GName",
+            "Type": "System.String"
+          },
+          "43": {
+            "Name": "GNameM1",
+            "Index": -1,
+            "NameInSource": "GNameM1",
+            "Alias": "GNameM1",
+            "Type": "System.String"
+          },
+          "44": {
+            "Name": "GNameMark",
+            "Index": -1,
+            "NameInSource": "GNameMark",
+            "Alias": "GNameMark",
+            "Type": "System.String"
+          },
+          "45": {
+            "Name": "GlassName",
+            "Index": -1,
+            "NameInSource": "GlassName",
+            "Alias": "GlassName",
+            "Type": "System.String"
+          },
+          "46": {
+            "Name": "ListGlass",
+            "Index": -1,
+            "NameInSource": "ListGlass",
+            "Alias": "ListGlass",
+            "Type": "System.String"
+          },
+          "47": {
+            "Name": "GPThickness",
+            "Index": -1,
+            "NameInSource": "GPThickness",
+            "Alias": "GPThickness",
+            "Type": "System.Single"
+          },
+          "48": {
+            "Name": "PiramidNum",
+            "Index": -1,
+            "NameInSource": "PiramidNum",
+            "Alias": "PiramidNum",
+            "Type": "System.String"
+          },
+          "49": {
+            "Name": "PiramidNumCell",
+            "Index": -1,
+            "NameInSource": "PiramidNumCell",
+            "Alias": "PiramidNumCell",
+            "Type": "System.String"
+          },
+          "50": {
+            "Name": "PiramidCell",
+            "Index": -1,
+            "NameInSource": "PiramidCell",
+            "Alias": "PiramidCell",
+            "Type": "System.Byte"
+          },
+          "51": {
+            "Name": "PiramidSide",
+            "Index": -1,
+            "NameInSource": "PiramidSide",
+            "Alias": "PiramidSide",
+            "Type": "System.Int32"
+          },
+          "52": {
+            "Name": "PiramidPack",
+            "Index": -1,
+            "NameInSource": "PiramidPack",
+            "Alias": "PiramidPack",
+            "Type": "System.Int16"
+          },
+          "53": {
+            "Name": "NarezkaCode",
+            "Index": -1,
+            "NameInSource": "NarezkaCode",
+            "Alias": "NarezkaCode",
+            "Type": "System.String"
+          },
+          "54": {
+            "Name": "PiramidOrder",
+            "Index": -1,
+            "NameInSource": "PiramidOrder",
+            "Alias": "PiramidOrder",
+            "Type": "System.Int32"
+          },
+          "55": {
+            "Name": "GPNum",
+            "Index": -1,
+            "NameInSource": "GPNum",
+            "Alias": "GPNum",
+            "Type": "System.Int32"
+          },
+          "56": {
+            "Name": "idBarCode",
+            "Index": -1,
+            "NameInSource": "idBarCode",
+            "Alias": "idBarCode",
+            "Type": "System.Int32"
+          },
+          "57": {
+            "Name": "BarCodeNum",
+            "Index": -1,
+            "NameInSource": "BarCodeNum",
+            "Alias": "BarCodeNum",
+            "Type": "System.Int32"
+          },
+          "58": {
+            "Name": "BarCode",
+            "Index": -1,
+            "NameInSource": "BarCode",
+            "Alias": "BarCode",
+            "Type": "System.String"
+          },
+          "59": {
+            "Name": "StarredBarCode",
+            "Index": -1,
+            "NameInSource": "StarredBarCode",
+            "Alias": "StarredBarCode",
+            "Type": "System.String"
+          },
+          "60": {
+            "Name": "GroupOrder",
+            "Index": -1,
+            "NameInSource": "GroupOrder",
+            "Alias": "GroupOrder",
+            "Type": "System.Int32"
+          },
+          "61": {
+            "Name": "bRemakeReject",
+            "Index": -1,
+            "NameInSource": "bRemakeReject",
+            "Alias": "bRemakeReject",
+            "Type": "System.Int32"
+          },
+          "62": {
+            "Name": "idSawTask",
+            "Index": -1,
+            "NameInSource": "idSawTask",
+            "Alias": "idSawTask",
+            "Type": "System.Int32"
+          },
+          "63": {
+            "Name": "SawName",
+            "Index": -1,
+            "NameInSource": "SawName",
+            "Alias": "SawName",
+            "Type": "System.String"
+          },
+          "64": {
+            "Name": "SawTaskComment",
+            "Index": -1,
+            "NameInSource": "SawTaskComment",
+            "Alias": "SawTaskComment",
+            "Type": "System.String"
+          },
+          "65": {
+            "Name": "SawTask_Data",
+            "Index": -1,
+            "NameInSource": "SawTask_Data",
+            "Alias": "SawTask_Data",
+            "Type": "System.DateTime"
+          },
+          "66": {
+            "Name": "TextSeparateLabel",
+            "Index": -1,
+            "NameInSource": "TextSeparateLabel",
+            "Alias": "TextSeparateLabel",
+            "Type": "System.String"
+          },
+          "67": {
+            "Name": "TripPyr_Order",
+            "Index": -1,
+            "NameInSource": "TripPyr_Order",
+            "Alias": "TripPyr_Order",
+            "Type": "System.Int16"
+          },
+          "68": {
+            "Name": "TripPyrPack_Side",
+            "Index": -1,
+            "NameInSource": "TripPyrPack_Side",
+            "Alias": "TripPyrPack_Side",
+            "Type": "System.Byte"
+          },
+          "69": {
+            "Name": "TripPyrPack_SideName",
+            "Index": -1,
+            "NameInSource": "TripPyrPack_SideName",
+            "Alias": "TripPyrPack_SideName",
+            "Type": "System.String"
+          },
+          "70": {
+            "Name": "TripPyrPack_Num_ResetByPyr",
+            "Index": -1,
+            "NameInSource": "TripPyrPack_Num_ResetByPyr",
+            "Alias": "TripPyrPack_Num_ResetByPyr",
+            "Type": "System.Byte"
+          },
+          "71": {
+            "Name": "TripPyrPack_Num",
+            "Index": -1,
+            "NameInSource": "TripPyrPack_Num",
+            "Alias": "TripPyrPack_Num",
+            "Type": "System.Int32"
+          },
+          "72": {
+            "Name": "TripPyrPackPos_GPNumPack",
+            "Index": -1,
+            "NameInSource": "TripPyrPackPos_GPNumPack",
+            "Alias": "TripPyrPackPos_GPNumPack",
+            "Type": "System.Byte"
+          },
+          "73": {
+            "Name": "Complex",
+            "Index": -1,
+            "NameInSource": "Complex",
+            "Alias": "Complex",
+            "Type": "System.Int32"
+          },
+          "74": {
+            "Name": "Comment_Form",
+            "Index": -1,
+            "NameInSource": "Comment_Form",
+            "Alias": "Comment_Form",
+            "Type": "System.String"
+          },
+          "75": {
+            "Name": "Comment_Film",
+            "Index": -1,
+            "NameInSource": "Comment_Film",
+            "Alias": "Comment_Film",
+            "Type": "System.String"
+          },
+          "76": {
+            "Name": "Quant",
+            "Index": -1,
+            "NameInSource": "Quant",
+            "Alias": "Quant",
+            "Type": "System.Int32"
+          },
+          "77": {
+            "Name": "BarCodeClient",
+            "Index": -1,
+            "NameInSource": "BarCodeClient",
+            "Alias": "BarCodeClient",
+            "Type": "System.String"
+          },
+          "78": {
+            "Name": "GroupClient",
+            "Index": -1,
+            "NameInSource": "GroupClient",
+            "Alias": "GroupClient",
+            "Type": "System.String"
+          },
+          "79": {
+            "Name": "StarredBarCodeClient",
+            "Index": -1,
+            "NameInSource": "StarredBarCodeClient",
+            "Alias": "StarredBarCodeClient",
+            "Type": "System.String"
+          },
+          "80": {
+            "Name": "SawGlassPos",
+            "Index": -1,
+            "NameInSource": "SawGlassPos",
+            "Alias": "SawGlassPos",
+            "Type": "System.Int32"
+          },
+          "81": {
+            "Name": "DateDelivery",
+            "Index": -1,
+            "NameInSource": "DateDelivery",
+            "Alias": "DateDelivery",
+            "Type": "System.DateTime"
+          },
+          "82": {
+            "Name": "DateComplite_",
+            "Index": -1,
+            "NameInSource": "DateComplite_",
+            "Alias": "DateComplite_",
+            "Type": "System.DateTime"
+          },
+          "83": {
+            "Name": "CamCount",
+            "Index": -1,
+            "NameInSource": "CamCount",
+            "Alias": "CamCount",
+            "Type": "System.Byte"
+          },
+          "84": {
+            "Name": "PackOnSide1Count",
+            "Index": -1,
+            "NameInSource": "PackOnSide1Count",
+            "Alias": "PackOnSide1Count",
+            "Type": "System.Int32"
+          },
+          "85": {
+            "Name": "PackOnSide2Count",
+            "Index": -1,
+            "NameInSource": "PackOnSide2Count",
+            "Alias": "PackOnSide2Count",
+            "Type": "System.Int32"
+          },
+          "86": {
+            "Name": "CommentClient",
+            "Index": -1,
+            "NameInSource": "CommentClient",
+            "Alias": "CommentClient",
+            "Type": "System.String"
+          },
+          "87": {
+            "Name": "CamCountStr",
+            "Index": -1,
+            "NameInSource": "CamCountStr",
+            "Alias": "CamCountStr",
+            "Type": "System.String"
+          },
+          "88": {
+            "Name": "GlassPackNum",
+            "Index": -1,
+            "NameInSource": "GlassPackNum",
+            "Alias": "GlassPackNum",
+            "Type": "System.Int32"
+          },
+          "89": {
+            "Name": "nCountGPSawTaskMain",
+            "Index": -1,
+            "NameInSource": "nCountGPSawTaskMain",
+            "Alias": "nCountGPSawTaskMain",
+            "Type": "System.Int32"
+          },
+          "90": {
+            "Name": "AddressDelivery",
+            "Index": -1,
+            "NameInSource": "AddressDelivery",
+            "Alias": "AddressDelivery",
+            "Type": "System.String"
+          },
+          "91": {
+            "Name": "AddressDeliveryCust",
+            "Index": -1,
+            "NameInSource": "AddressDeliveryCust",
+            "Alias": "AddressDeliveryCust",
+            "Type": "System.String"
+          },
+          "92": {
+            "Name": "Shpros",
+            "Index": -1,
+            "NameInSource": "Shpros",
+            "Alias": "Shpros",
+            "Type": "System.String"
+          },
+          "93": {
+            "Name": "Plot",
+            "Index": -1,
+            "NameInSource": "Plot",
+            "Alias": "Plot",
+            "Type": "System.Byte[]"
+          },
+          "94": {
+            "Name": "ClientContract",
+            "Index": -1,
+            "NameInSource": "ClientContract",
+            "Alias": "ClientContract",
+            "Type": "System.String"
+          },
+          "95": {
+            "Name": "nLabelType",
+            "Index": -1,
+            "NameInSource": "nLabelType",
+            "Alias": "nLabelType",
+            "Type": "System.Int32"
+          },
+          "96": {
+            "Name": "ClientLogo",
+            "Index": -1,
+            "NameInSource": "ClientLogo",
+            "Alias": "ClientLogo",
+            "Type": "System.Byte[]"
+          },
+          "97": {
+            "Name": "TaskDateDelivery",
+            "Index": -1,
+            "NameInSource": "TaskDateDelivery",
+            "Alias": "TaskDateDelivery",
+            "Type": "System.DateTime"
+          },
+          "98": {
+            "Name": "nPartDelivery",
+            "Index": -1,
+            "NameInSource": "nPartDelivery",
+            "Alias": "nPartDelivery",
+            "Type": "System.Int32"
+          },
+          "99": {
+            "Name": "DateTimeDelivery",
+            "Index": -1,
+            "NameInSource": "DateTimeDelivery",
+            "Alias": "DateTimeDelivery",
+            "Type": "System.DateTime"
+          },
+          "100": {
+            "Name": "MarkDepotSubDivision",
+            "Index": -1,
+            "NameInSource": "MarkDepotSubDivision",
+            "Alias": "MarkDepotSubDivision",
+            "Type": "System.String"
+          },
+          "101": {
+            "Name": "DepotSubDivisionName",
+            "Index": -1,
+            "NameInSource": "DepotSubDivisionName",
+            "Alias": "DepotSubDivisionName",
+            "Type": "System.String"
+          },
+          "102": {
+            "Name": "DepotSubDivisionNum",
+            "Index": -1,
+            "NameInSource": "DepotSubDivisionNum",
+            "Alias": "DepotSubDivisionNum",
+            "Type": "System.Int32"
+          },
+          "103": {
+            "Name": "CutOrder",
+            "Index": -1,
+            "NameInSource": "CutOrder",
+            "Alias": "CutOrder",
+            "Type": "System.Int32"
+          },
+          "104": {
+            "Name": "idGlass",
+            "Index": -1,
+            "NameInSource": "idGlass",
+            "Alias": "idGlass",
+            "Type": "System.Int32"
+          },
+          "105": {
+            "Name": "nNumBillet",
+            "Index": -1,
+            "NameInSource": "nNumBillet",
+            "Alias": "nNumBillet",
+            "Type": "System.Int16"
+          },
+          "106": {
+            "Name": "nNumStripe",
+            "Index": -1,
+            "NameInSource": "nNumStripe",
+            "Alias": "nNumStripe",
+            "Type": "System.Byte"
+          },
+          "107": {
+            "Name": "nNumDetail",
+            "Index": -1,
+            "NameInSource": "nNumDetail",
+            "Alias": "nNumDetail",
+            "Type": "System.Byte"
+          },
+          "108": {
+            "Name": "TypeOrder",
+            "Index": -1,
+            "NameInSource": "TypeOrder",
+            "Alias": "TypeOrder",
+            "Type": "System.Int32"
+          },
+          "109": {
+            "Name": "bShowTrader",
+            "Index": -1,
+            "NameInSource": "bShowTrader",
+            "Alias": "bShowTrader",
+            "Type": "System.Boolean"
+          },
+          "110": {
+            "Name": "bShowClient",
+            "Index": -1,
+            "NameInSource": "bShowClient",
+            "Alias": "bShowClient",
+            "Type": "System.Boolean"
+          },
+          "111": {
+            "Name": "bShowTrader_Client",
+            "Index": -1,
+            "NameInSource": "bShowTrader_Client",
+            "Alias": "bShowTrader_Client",
+            "Type": "System.Boolean"
+          },
+          "112": {
+            "Name": "bShowClient_Client",
+            "Index": -1,
+            "NameInSource": "bShowClient_Client",
+            "Alias": "bShowClient_Client",
+            "Type": "System.Boolean"
+          },
+          "113": {
+            "Name": "IsEnergySafe",
+            "Index": -1,
+            "NameInSource": "IsEnergySafe",
+            "Alias": "IsEnergySafe",
+            "Type": "System.Int32"
+          },
+          "114": {
+            "Name": "Barcode_Client",
+            "Index": -1,
+            "NameInSource": "Barcode_Client",
+            "Alias": "Barcode_Client",
+            "Type": "System.String"
+          },
+          "115": {
+            "Name": "nLabelSubType",
+            "Index": -1,
+            "NameInSource": "nLabelSubType",
+            "Alias": "nLabelSubType",
+            "Type": "System.Int32"
+          },
+          "116": {
+            "Name": "sGroup",
+            "Index": -1,
+            "NameInSource": "sGroup",
+            "Alias": "sGroup",
+            "Type": "System.String"
+          },
+          "117": {
+            "Name": "TypeOper",
+            "Index": -1,
+            "NameInSource": "TypeOper",
+            "Alias": "TypeOper",
+            "Type": "System.Int32"
+          },
+          "118": {
+            "Name": "GOST",
+            "Index": -1,
+            "NameInSource": "GOST",
+            "Alias": "GOST",
+            "Type": "System.String"
+          },
+          "119": {
+            "Name": "GOST_by_Frame",
+            "Index": -1,
+            "NameInSource": "GOST_by_Frame",
+            "Alias": "GOST_by_Frame",
+            "Type": "System.String"
+          },
+          "120": {
+            "Name": "nCountProject",
+            "Index": -1,
+            "NameInSource": "nCountProject",
+            "Alias": "nCountProject",
+            "Type": "System.Int32"
+          },
+          "121": {
+            "Name": "idOrderItem",
+            "Index": -1,
+            "NameInSource": "idOrderItem",
+            "Alias": "idOrderItem",
+            "Type": "System.Int32"
+          },
+          "122": {
+            "Name": "ProjectNumClient",
+            "Index": -1,
+            "NameInSource": "ProjectNumClient",
+            "Alias": "ProjectNumClient",
+            "Type": "System.Int32"
+          },
+          "123": {
+            "Name": "ColorRAL",
+            "Index": -1,
+            "NameInSource": "ColorRAL",
+            "Alias": "ColorRAL",
+            "Type": "System.String"
+          },
+          "124": {
+            "Name": "FrameList",
+            "Index": -1,
+            "NameInSource": "FrameList",
+            "Alias": "FrameList",
+            "Type": "System.String"
+          },
+          "125": {
+            "Name": "ListGlassName",
+            "Index": -1,
+            "NameInSource": "ListGlassName",
+            "Alias": "ListGlassName",
+            "Type": "System.String"
+          },
+          "126": {
+            "Name": "FormTypebDef",
+            "Index": -1,
+            "NameInSource": "FormTypebDef",
+            "Alias": "FormTypebDef",
+            "Type": "System.Boolean"
+          },
+          "127": {
+            "Name": "FormTypeName",
+            "Index": -1,
+            "NameInSource": "FormTypeName",
+            "Alias": "FormTypeName",
+            "Type": "System.String"
+          },
+          "128": {
+            "Name": "listOperation",
+            "Index": -1,
+            "NameInSource": "listOperation",
+            "Alias": "listOperation",
+            "Type": "System.String"
+          },
+          "129": {
+            "Name": "GlassDesc",
+            "Index": -1,
+            "NameInSource": "GlassDesc",
+            "Alias": "GlassDesc",
+            "Type": "System.String"
+          },
+          "130": {
+            "Name": "InfoPacking",
+            "Index": -1,
+            "NameInSource": "InfoPacking",
+            "Alias": "InfoPacking",
+            "Type": "System.String"
+          },
+          "131": {
+            "Name": "WinAccountNum",
+            "Index": -1,
+            "NameInSource": "WinAccountNum",
+            "Alias": "WinAccountNum",
+            "Type": "System.String"
+          },
+          "132": {
+            "Name": "WinProjectNum",
+            "Index": -1,
+            "NameInSource": "WinProjectNum",
+            "Alias": "WinProjectNum",
+            "Type": "System.String"
+          },
+          "133": {
+            "Name": "WinCount",
+            "Index": -1,
+            "NameInSource": "WinCount",
+            "Alias": "WinCount",
+            "Type": "System.Int16"
+          },
+          "134": {
+            "Name": "NumTaskManufConstruct",
+            "Index": -1,
+            "NameInSource": "NumTaskManufConstruct",
+            "Alias": "NumTaskManufConstruct",
+            "Type": "System.String"
+          },
+          "135": {
+            "Name": "bArgon",
+            "Index": -1,
+            "NameInSource": "bArgon",
+            "Alias": "bArgon",
+            "Type": "System.Int32"
+          },
+          "136": {
+            "Name": "ListColorRALFrame",
+            "Index": -1,
+            "NameInSource": "ListColorRALFrame",
+            "Alias": "ListColorRALFrame",
+            "Type": "System.String"
+          },
+          "137": {
+            "Name": "TripDirectName",
+            "Index": -1,
+            "NameInSource": "TripDirectName",
+            "Alias": "TripDirectName",
+            "Type": "System.String"
+          },
+          "138": {
+            "Name": "NameDepName",
+            "Index": -1,
+            "NameInSource": "NameDepName",
+            "Alias": "NameDepName",
+            "Type": "System.String"
+          }
+        },
+        "NameInSource": "sql2012",
+        "SqlCommand": "select * from v_GPEtiket_Crystal_Task_Long where idSawTask = 4375"
+      }
+    },
+    "Databases": {
+      "0": {
+        "Ident": "StiOleDbDatabase",
+        "Name": "sql2012",
+        "Alias": "sql2012",
+        "ConnectionStringEncrypted": "4NbN68UW0+3iR72caAn2m8I634hhA0L1RWfNgGBM4D/0evfPZ3FRmelr5fDuCeAT0XLNYFdKQ/lrXKTU+3jjm8NUd2hPWXntQ2z98XHAJRffxMGjSE4ByMNbTb3DBOAqxVrVAlVd+5lvYdmlTXHnZ8MaZePGa9MJywg="
+      }
+    }
+  },
+  "Pages": {
+    "0": {
+      "Ident": "StiPage",
+      "Name": "Page1",
+      "Guid": "fcac2aa2c2424ed697dbf247de61dffd",
+      "Interaction": {
+        "Ident": "StiInteraction"
+      },
+      "Border": ";;2;;;;;solid:Black",
+      "Brush": "solid:",
+      "Components": {
+        "0": {
+          "Ident": "StiGroupHeaderBand",
+          "Name": "GroupHeaderBand1",
+          "ClientRectangle": "0,4,80.3,0",
+          "Interaction": {
+            "Ident": "StiBandInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Condition": {
+            "Value": "{w_GPEtiketRam.idSawTask}"
+          }
+        },
+        "1": {
+          "Ident": "StiDataBand",
+          "Name": "DataBand1",
+          "ClientRectangle": "0,12,80.3,124",
+          "Interaction": {
+            "Ident": "StiBandInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiBarCode",
+              "Name": "BarCode1",
+              "ClientRectangle": "61,91,18,18",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Border": ";;;;;;;solid:Black",
+              "BackColor": "Transparent",
+              "AutoScale": true,
+              "HorAlignment": "Center",
+              "VertAlignment": "Bottom",
+              "BarCodeType": {
+                "Ident": "StiQRCodeBarCodeType",
+                "BodyBrush": "empty",
+                "EyeFrameBrush": "empty",
+                "EyeBallBrush": "empty"
+              },
+              "Code": {
+                "Value": "{w_GPEtiketRam.BarCode}"
+              }
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "Text2",
+              "ClientRectangle": "26,75,53,15",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{w_GPEtiketRam.GlassName}"
+              },
+              "Font": ";16;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "ShrinkFontToFit": true,
+              "Type": "Expression"
+            },
+            "2": {
+              "Ident": "StiBarCode",
+              "Name": "BarCode2",
+              "Guid": "b86bbb3febf044a785a629da921f1b1f",
+              "ClientRectangle": "0,81,19,32",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Angle": "Angle270",
+              "Border": ";;;;;;;solid:Black",
+              "BackColor": "Transparent",
+              "AutoScale": true,
+              "HorAlignment": "Center",
+              "VertAlignment": "Bottom",
+              "BarCodeType": {
+                "Ident": "StiQRCodeBarCodeType",
+                "BodyBrush": "empty",
+                "EyeFrameBrush": "empty",
+                "EyeBallBrush": "empty"
+              },
+              "Code": {
+                "Value": "{w_GPEtiketRam.BarCode}"
+              }
+            },
+            "3": {
+              "Ident": "StiText",
+              "Name": "Text3",
+              "Guid": "252ac2f8fe2949d68dae3fcad45f1573",
+              "ClientRectangle": "26,91,35,7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{w_GPEtiketRam.Width} x {w_GPEtiketRam.Height}"
+              },
+              "Font": ";14;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "4": {
+              "Ident": "StiText",
+              "Name": "Text4",
+              "ClientRectangle": "26,98,36,5",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:dd.MM.yyyy}\", w_GPEtiketRam.DateComplite_)}"
+              },
+              "Font": ";14;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "5": {
+              "Ident": "StiText",
+              "Name": "Text5",
+              "ClientRectangle": "51,24,26,9",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:dd.MM.yyyy}\", Today)}"
+              },
+              "HorAlignment": "Right",
+              "Font": ";16;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "ShrinkFontToFit": true,
+              "Type": "Expression"
+            },
+            "6": {
+              "Ident": "StiText",
+              "Name": "Text6",
+              "ClientRectangle": "26,57,52,16",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{w_GPEtiketRam.CommentProject}"
+              },
+              "Font": ";10;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "7": {
+              "Ident": "StiText",
+              "Name": "Text7",
+              "Guid": "4f9471a0e3804c85a1c57da6fb4a8bb1",
+              "ClientRectangle": "0,43,7,23",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{w_GPEtiketRam.GlassName}"
+              },
+              "Font": ";10;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "Angle": 270.0,
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "8": {
+              "Ident": "StiText",
+              "Name": "Text8",
+              "Guid": "93a0909b807749ac8738bd4566c24ffd",
+              "ClientRectangle": "7,64,5,23",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{w_GPEtiketRam.Width} x {w_GPEtiketRam.Height}"
+              },
+              "HorAlignment": "Right",
+              "Font": ";10;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "Angle": 270.0
+              },
+              "Type": "Expression"
+            },
+            "9": {
+              "Ident": "StiText",
+              "Name": "Text9",
+              "ClientRectangle": "58,34,20,5",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{w_GPEtiketRam.PiramidNumCell}"
+              },
+              "HorAlignment": "Right",
+              "Font": ";10;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "10": {
+              "Ident": "StiText",
+              "Name": "Text10",
+              "ClientRectangle": "62,117,18,5",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Поз. № {w_GPEtiketRam.PosNum}"
+              },
+              "HorAlignment": "Right",
+              "Font": ";10;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "11": {
+              "Ident": "StiText",
+              "Name": "Text12",
+              "ClientRectangle": "25,24,25,9",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "№ {w_GPEtiketRam.AccountNum}"
+              },
+              "Font": ";16;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "ShrinkFontToFit": true,
+              "Type": "Expression"
+            },
+            "12": {
+              "Ident": "StiText",
+              "Name": "Text13",
+              "Guid": "3e428471a3ff410f8b94714dd5630fbe",
+              "ClientRectangle": "7,43,5,19",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "№ {w_GPEtiketRam.AccountNum}"
+              },
+              "Font": ";10;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "Angle": 270.0,
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "13": {
+              "Ident": "StiShape",
+              "Name": "Shape1",
+              "ClientRectangle": "23,0,57,13",
+              "Conditions": {
+                "0": {
+                  "Ident": "StiCondition",
+                  "Condition": "NotContaining",
+                  "Column": "w_GPEtiketRam.ClientName",
+                  "Value1": "ПРИОРГЛАСС",
+                  "Enabled": false,
+                  "BorderSides": "None"
+                }
+              },
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Brush": "solid:Black",
+              "ShapeType": {
+                "Ident": "StiRectangleShapeType"
+              },
+              "Text": null
+            },
+            "14": {
+              "Ident": "StiText",
+              "Name": "Text15",
+              "Guid": "b652144ad4af41af9dda6ea06422ad9d",
+              "ClientRectangle": "25,15,53,9",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{w_GPEtiketRam.ClientName}"
+              },
+              "Font": ";16;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "ShrinkFontToFit": true,
+              "Type": "DataColumn"
+            },
+            "15": {
+              "Ident": "StiText",
+              "Name": "Text16",
+              "Guid": "64b5b5f8621f4638b2b625bb70827a12",
+              "ClientRectangle": "12,43,6,46",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{w_GPEtiketRam.ClientName}"
+              },
+              "Font": ";10;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "Angle": 270.0,
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "16": {
+              "Ident": "StiText",
+              "Name": "Text17",
+              "Guid": "f3691f1e1d5a46d0897cef5838c6cc8c",
+              "ClientRectangle": "26,38,52,18",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{w_GPEtiketRam.CommentTask}"
+              },
+              "Font": ";10;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "DataColumn"
+            },
+            "17": {
+              "Ident": "StiText",
+              "Name": "Text1",
+              "Guid": "2ef718b56c5042d082ece6004456a942",
+              "ClientRectangle": "60,108,20,5",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{w_GPEtiketRam.BarCode}"
+              },
+              "HorAlignment": "Right",
+              "Font": ";7;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "18": {
+              "Ident": "StiText",
+              "Name": "Text14",
+              "Guid": "ed178d7384b549c6b5e7cab5c9177faa",
+              "ClientRectangle": "8,106,4,17",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{w_GPEtiketRam.BarCode}"
+              },
+              "HorAlignment": "Right",
+              "Font": ";7;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "Angle": 270.0
+              },
+              "Type": "Expression"
+            },
+            "19": {
+              "Ident": "StiText",
+              "Name": "Text11",
+              "ClientRectangle": "0,66,7,21",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{w_GPEtiketRam.PiramidNumCell}   {PageNumber} из {TotalPageCount}"
+              },
+              "HorAlignment": "Right",
+              "VertAlignment": "Center",
+              "Font": ";10;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "Angle": 270.0
+              },
+              "Type": "Expression"
+            },
+            "20": {
+              "Ident": "StiBarCode",
+              "Name": "BarCode3",
+              "Guid": "bd5f1a58e9954480bbb230c2de1a435c",
+              "ClientRectangle": "0,0,17,44",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Angle": "Angle270",
+              "Border": ";;;;;;;solid:Black",
+              "BackColor": "Transparent",
+              "AutoScale": true,
+              "HorAlignment": "Center",
+              "VertAlignment": "Bottom",
+              "BarCodeType": {
+                "Ident": "StiCode128AutoBarCodeType"
+              },
+              "Code": {
+                "Value": "{IIF(w_GPEtiketRam.ClientName == \"ООО \\\"Московские Окна\\\"\",w_GPEtiketRam.CommentProject, \"\")}"
+              }
+            },
+            "21": {
+              "Ident": "StiStartPointPrimitive",
+              "Name": "StartPointPrimitive1",
+              "ClientRectangle": "19,0,0,0",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "ReferenceToGuid": "e7f0bda3064c4cdfb4971b397b06d23d"
+            },
+            "22": {
+              "Ident": "StiEndPointPrimitive",
+              "Name": "EndPointPrimitive1",
+              "ClientRectangle": "19,118,0,0",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "ReferenceToGuid": "e7f0bda3064c4cdfb4971b397b06d23d"
+            }
+          },
+          "DataSourceName": "w_GPEtiketRam",
+          "Sort": {
+            "0": "ASC",
+            "1": "PiramidOrder"
+          }
+        },
+        "2": {
+          "Ident": "StiEndPointPrimitive",
+          "Name": "EndPointPrimitive2",
+          "ClientRectangle": "165.1,161.36,0,0",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "ReferenceToGuid": "67ae3646f9884d29b865e68d994fc314"
+        },
+        "3": {
+          "Ident": "StiVerticalLinePrimitive",
+          "Name": "VerticalLinePrimitive1",
+          "Guid": "e7f0bda3064c4cdfb4971b397b06d23d",
+          "ClientRectangle": "19,12,0.254,118",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Style": "Dot",
+          "StartCap": ";;;",
+          "EndCap": ";;;"
+        }
+      },
+      "TitleBeforeHeader": true,
+      "PageWidth": 93.0,
+      "PageHeight": 143.0,
+      "Watermark": {
+        "TextBrush": "solid:50,0,0,0"
+      },
+      "Margins": {
+        "Left": 6.35,
+        "Right": 6.35,
+        "Top": 6.35,
+        "Bottom": 0.0
+      }
+    }
+  }
 }
-</Script>
-  <ScriptLanguage>CSharp</ScriptLanguage>
-  <Styles isList="true" count="0" />
-</StiSerializer>

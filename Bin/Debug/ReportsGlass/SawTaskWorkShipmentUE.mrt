@@ -1,0 +1,794 @@
+{
+  "ReportVersion": "2024.1.2.0",
+  "ReportGuid": "4d35c330f5b14ec1a0c06e0d83739401",
+  "ReportName": "Report",
+  "ReportAlias": "Выполненные работы и расчёт ЗП по участку отгрузки",
+  "ReportCreated": "/Date(1329385746000+0300)/",
+  "ReportChanged": "/Date(1791893931381+0300)/",
+  "EngineVersion": "EngineV2",
+  "Script": "using System;\r\nusing System.Drawing;\r\nusing System.Windows.Forms;\r\nusing System.Data;\r\nusing Stimulsoft.Controls;\r\nusing Stimulsoft.Base.Drawing;\r\nusing Stimulsoft.Report;\r\nusing Stimulsoft.Report.Dialogs;\r\nusing Stimulsoft.Report.Components;\r\n\r\nnamespace Reports\r\n{\r\n    public class Report : Stimulsoft.Report.StiReport\r\n    {\r\n        public Report()        {\r\n            this.InitializeComponent();\r\n        }\r\n\r\n        #region StiReport Designer generated code - do not modify\r\n\t\t#endregion StiReport Designer generated code - do not modify\r\n    }\r\n}\r\n",
+  "ReferencedAssemblies": {
+    "0": "System.Dll",
+    "1": "System.Drawing.Dll",
+    "2": "System.Windows.Forms.Dll",
+    "3": "System.Data.Dll",
+    "4": "System.Xml.Dll",
+    "5": "Stimulsoft.Controls.Dll",
+    "6": "Stimulsoft.Base.Dll",
+    "7": "Stimulsoft.Report.Dll"
+  },
+  "Dictionary": {
+    "Variables": {
+      "0": {
+        "Value": "'01.09.2026'",
+        "Name": "sDateBeg",
+        "Alias": "sDateBeg",
+        "Type": "System.String"
+      },
+      "1": {
+        "Value": "'01.09.2026'",
+        "Name": "sDateEnd",
+        "Alias": "sDateEnd",
+        "Type": "System.String"
+      }
+    },
+    "DataSources": {
+      "0": {
+        "Ident": "StiOleDbSource",
+        "Name": "DS",
+        "Alias": "DS",
+        "Key": "3bbd2563a5784d919313f264d130ff34",
+        "Columns": {
+          "0": {
+            "Name": "DateGroupKey",
+            "Index": -1,
+            "NameInSource": "DateGroupKey",
+            "Alias": "DateGroupKey",
+            "Type": "System.String"
+          },
+          "1": {
+            "Name": "GroupTitle",
+            "Index": -1,
+            "NameInSource": "GroupTitle",
+            "Alias": "GroupTitle",
+            "Type": "System.String"
+          },
+          "2": {
+            "Name": "SectionKey",
+            "Index": -1,
+            "NameInSource": "SectionKey",
+            "Alias": "SectionKey",
+            "Type": "System.String"
+          },
+          "3": {
+            "Name": "SectionName",
+            "Index": -1,
+            "NameInSource": "SectionName",
+            "Alias": "SectionName",
+            "Type": "System.String"
+          },
+          "4": {
+            "Name": "RowType",
+            "Index": -1,
+            "NameInSource": "RowType",
+            "Alias": "RowType",
+            "Type": "System.Int32"
+          },
+          "5": {
+            "Name": "SortDate",
+            "Index": -1,
+            "NameInSource": "SortDate",
+            "Alias": "SortDate",
+            "Type": "System.DateTime"
+          },
+          "6": {
+            "Name": "OperationDate",
+            "Index": -1,
+            "NameInSource": "OperationDate",
+            "Alias": "OperationDate",
+            "Type": "System.DateTime"
+          },
+          "7": {
+            "Name": "idPersonnel",
+            "Index": -1,
+            "NameInSource": "idPersonnel",
+            "Alias": "idPersonnel",
+            "Type": "System.Int32"
+          },
+          "8": {
+            "Name": "ItemName",
+            "Index": -1,
+            "NameInSource": "ItemName",
+            "Alias": "ItemName",
+            "Type": "System.String"
+          },
+          "9": {
+            "Name": "WorkUnitName",
+            "Index": -1,
+            "NameInSource": "WorkUnitName",
+            "Alias": "WorkUnitName",
+            "Type": "System.String"
+          },
+          "10": {
+            "Name": "DetailCount",
+            "Index": -1,
+            "NameInSource": "DetailCount",
+            "Alias": "DetailCount",
+            "Type": "System.Int32"
+          },
+          "11": {
+            "Name": "Area",
+            "Index": -1,
+            "NameInSource": "Area",
+            "Alias": "Area",
+            "Type": "System.Decimal"
+          },
+          "12": {
+            "Name": "dCoefUZM",
+            "Index": -1,
+            "NameInSource": "dCoefUZM",
+            "Alias": "dCoefUZM",
+            "Type": "System.Decimal"
+          },
+          "13": {
+            "Name": "KTU",
+            "Index": -1,
+            "NameInSource": "KTU",
+            "Alias": "KTU",
+            "Type": "System.Decimal"
+          },
+          "14": {
+            "Name": "dPriceOfUnitProd",
+            "Index": -1,
+            "NameInSource": "dPriceOfUnitProd",
+            "Alias": "dPriceOfUnitProd",
+            "Type": "System.Decimal"
+          },
+          "15": {
+            "Name": "PayAmount",
+            "Index": -1,
+            "NameInSource": "PayAmount",
+            "Alias": "PayAmount",
+            "Type": "System.Decimal"
+          }
+        },
+        "NameInSource": "Соединение",
+        "ConnectOnStart": false,
+        "CommandTimeout": 180,
+        "SqlCommand": "set dateformat dmy;\r\n\r\nwith PlanCalendarByPeriod as\r\n(\r\n  select\r\n    PC.ID,\r\n    cast(PC.Data as date) as WorkDate,\r\n    PC.nSmena\r\n  from PlanCalendar PC\r\n  where PC.Data >= {sDateBeg}\r\n    and PC.Data < dateadd(day, 1, {sDateEnd})\r\n),\r\n\r\nSchedulePersonnelRanked as\r\n(\r\n  select\r\n    SP.idSheduleOperator,\r\n    SP.idPersonnel,\r\n    cast(isnull(SP.KTU, 1) as decimal(18, 4)) as KTU,\r\n    row_number() over\r\n    (\r\n      partition by SP.idSheduleOperator, SP.idPersonnel\r\n      order by\r\n        case when isnull(SP.KTU, 1) <> 1 then 0 else 1 end,\r\n        SP.ID desc\r\n    ) as RowNum\r\n  from ShedulePersonnel SP\r\n  inner join SheduleOperator SO on SO.ID = SP.idSheduleOperator\r\n  inner join PlanCalendarByPeriod PC on PC.ID = SO.idPlanCalendar\r\n),\r\n\r\nSchedulePersonnelResolved as\r\n(\r\n  select\r\n    SPR.idSheduleOperator,\r\n    SPR.idPersonnel,\r\n    SPR.KTU\r\n  from SchedulePersonnelRanked SPR\r\n  where SPR.RowNum = 1\r\n),\r\n\r\nSchedulePersonnelTotals as\r\n(\r\n  select\r\n    SPR.idSheduleOperator,\r\n    count(1) as PersonnelCount\r\n  from SchedulePersonnelResolved SPR\r\n  group by SPR.idSheduleOperator\r\n),\r\n\r\nScheduleByPeriod as\r\n(\r\n  select\r\n    SO.ID as idSheduleOperator,\r\n    PC.WorkDate,\r\n    PC.nSmena,\r\n    SO.idOperator,\r\n    SO.idTeam,\r\n    T.Name as TeamName,\r\n    isnull(SPT.PersonnelCount, 0) as PersonnelCount\r\n  from SheduleOperator SO\r\n  inner join PlanCalendarByPeriod PC on PC.ID = SO.idPlanCalendar\r\n  left join SchedulePersonnelTotals SPT on SPT.idSheduleOperator = SO.ID\r\n  left join Team T on T.ID = SO.idTeam\r\n),\r\n\r\n-- Одна строка = один отсканированный стеклопакет (один BarCode).\r\nShipmentFact as\r\n(\r\n  select\r\n    B.ID as FactID,\r\n    cast(B.TimeScan as date) as OperationDate,\r\n    B.idOperator,\r\n    O.Name as OperatorName,\r\n    O.idPersonnel as idOperatorPersonnel,\r\n    P.ID as idProject,\r\n    cast(P.GPName as nvarchar(500)) as ProductName,\r\n    cast(isnull(P.Area, 0) as decimal(24, 6)) as DetailArea\r\n  from BarCode B\r\n  inner join Project P on P.ID = B.idProject\r\n  left join Operator O on O.ID = B.idOperator\r\n  where B.TimeScan >= {sDateBeg}\r\n    and B.TimeScan < dateadd(day, 1, {sDateEnd})\r\n    and isnull(B.nState, 0) & 128 = 128\r\n    and isnull(B.idOperator, 0) <> 0\r\n),\r\n\r\n-- Для оператора сканирования ищем наиболее заполненную бригаду\r\n-- в календаре именно на дату скана.\r\nResolvedShipment as\r\n(\r\n  select\r\n    SF.*,\r\n    Planned.idSheduleOperator,\r\n    Planned.PersonnelCount,\r\n    cast\r\n    (\r\n      case\r\n        when Planned.idSheduleOperator is null or Planned.PersonnelCount = 0 then\r\n          isnull(SF.OperatorName, 'Оператор не найден') +\r\n          ' : не заполнено в календаре планирования'\r\n        else isnull(nullif(Planned.TeamName, ''), SF.OperatorName)\r\n      end\r\n      as nvarchar(300)\r\n    ) as WorkUnitName\r\n  from ShipmentFact SF\r\n  outer apply\r\n  (\r\n    select top 1\r\n      SBP.idSheduleOperator,\r\n      SBP.TeamName,\r\n      SBP.PersonnelCount\r\n    from ScheduleByPeriod SBP\r\n    where SBP.WorkDate = SF.OperationDate\r\n      and SBP.idOperator = SF.idOperator\r\n    order by\r\n      SBP.PersonnelCount desc,\r\n      case when SBP.nSmena = 1 then 0 else 1 end,\r\n      SBP.idSheduleOperator desc\r\n  ) Planned\r\n),\r\n\r\nPhysicalWork as\r\n(\r\n  select\r\n    RS.OperationDate,\r\n    RS.WorkUnitName,\r\n    RS.ProductName,\r\n    count(1) as DetailCount,\r\n    cast(sum(RS.DetailArea) as decimal(24, 6)) as Area,\r\n    cast(null as decimal(18, 4)) as dCoefUZM,\r\n    cast(null as decimal(18, 4)) as dPriceOfUnitProd,\r\n    cast(null as decimal(24, 6)) as PayAmount\r\n  from ResolvedShipment RS\r\n  group by\r\n    RS.OperationDate,\r\n    RS.WorkUnitName,\r\n    RS.ProductName\r\n),\r\n\r\n-- Если календарь заполнен, факт размножается на его состав.\r\n-- Если записи или состава нет, остаётся оператор сканирования с КТУ = 1.\r\nShipmentPersonnel as\r\n(\r\n  select\r\n    RS.FactID,\r\n    RS.OperationDate,\r\n    RS.WorkUnitName,\r\n    RS.DetailArea,\r\n    coalesce\r\n    (\r\n      P.ID,\r\n      OP.ID,\r\n      -1000000000 - isnull(nullif(RS.idOperator, 0), RS.FactID)\r\n    ) as PersonKey,\r\n    cast\r\n    (\r\n      case\r\n        when SPR.idPersonnel is not null then isnull(P.Name, 'Сотрудник не найден')\r\n        else\r\n          isnull(OP.Name, isnull(RS.OperatorName, 'Оператор не найден')) +\r\n          ' : не заполнено в календаре планирования'\r\n      end\r\n      as nvarchar(500)\r\n    ) as PersonnelName,\r\n    cast(isnull(SPR.KTU, 1) as decimal(18, 4)) as KTU,\r\n    cast(isnull(SPR.KTU, 1) as decimal(24, 6)) as OperationPayAmount\r\n  from ResolvedShipment RS\r\n  left join SchedulePersonnelResolved SPR\r\n    on SPR.idSheduleOperator = RS.idSheduleOperator\r\n  left join Personnel P on P.ID = SPR.idPersonnel\r\n  left join Personnel OP on OP.ID = RS.idOperatorPersonnel\r\n),\r\n\r\nDailyPersonnelWork as\r\n(\r\n  select\r\n    SP.OperationDate,\r\n    SP.PersonKey,\r\n    SP.PersonnelName,\r\n    SP.WorkUnitName,\r\n    count(1) as DetailCount,\r\n    cast(sum(SP.DetailArea) as decimal(24, 6)) as Area,\r\n    case when min(SP.KTU) = max(SP.KTU) then max(SP.KTU) else null end as KTU,\r\n    cast(sum(SP.OperationPayAmount) as decimal(24, 6)) as PayAmount\r\n  from ShipmentPersonnel SP\r\n  group by\r\n    SP.OperationDate,\r\n    SP.PersonKey,\r\n    SP.PersonnelName,\r\n    SP.WorkUnitName\r\n),\r\n\r\nPeriodPersonnelWork as\r\n(\r\n  select\r\n    SP.PersonKey,\r\n    SP.PersonnelName,\r\n    SP.WorkUnitName,\r\n    count(1) as DetailCount,\r\n    cast(sum(SP.DetailArea) as decimal(24, 6)) as Area,\r\n    case when min(SP.KTU) = max(SP.KTU) then max(SP.KTU) else null end as KTU,\r\n    cast(sum(SP.OperationPayAmount) as decimal(24, 6)) as PayAmount\r\n  from ShipmentPersonnel SP\r\n  group by\r\n    SP.PersonKey,\r\n    SP.PersonnelName,\r\n    SP.WorkUnitName\r\n),\r\n\r\nReportRows as\r\n(\r\n  select\r\n    convert(char(8), PW.OperationDate, 112) as DateGroupKey,\r\n    cast('Дата: ' + convert(nvarchar(10), PW.OperationDate, 104) as nvarchar(150)) as GroupTitle,\r\n    convert(char(8), PW.OperationDate, 112) + '_' + isnull(PW.WorkUnitName, '') + '_1' as SectionKey,\r\n    cast('Выполненные работы: ' + PW.WorkUnitName as nvarchar(300)) as SectionName,\r\n    1 as RowType,\r\n    PW.OperationDate as SortDate,\r\n    PW.OperationDate,\r\n    cast(null as int) as idPersonnel,\r\n    PW.ProductName as ItemName,\r\n    PW.WorkUnitName,\r\n    PW.DetailCount,\r\n    PW.Area,\r\n    PW.dCoefUZM,\r\n    cast(null as decimal(18, 4)) as KTU,\r\n    PW.dPriceOfUnitProd,\r\n    PW.PayAmount\r\n  from PhysicalWork PW\r\n\r\n  union all\r\n\r\n  select\r\n    convert(char(8), DPW.OperationDate, 112),\r\n    cast('Дата: ' + convert(nvarchar(10), DPW.OperationDate, 104) as nvarchar(150)),\r\n    convert(char(8), DPW.OperationDate, 112) + '_' + isnull(DPW.WorkUnitName, '') + '_2',\r\n    cast('Состав бригады: ' + DPW.WorkUnitName as nvarchar(300)),\r\n    2,\r\n    DPW.OperationDate,\r\n    DPW.OperationDate,\r\n    DPW.PersonKey,\r\n    DPW.PersonnelName,\r\n    DPW.WorkUnitName,\r\n    DPW.DetailCount,\r\n    DPW.Area,\r\n    cast(null as decimal(18, 4)),\r\n    DPW.KTU,\r\n    cast(null as decimal(18, 4)),\r\n    DPW.PayAmount\r\n  from DailyPersonnelWork DPW\r\n\r\n  union all\r\n\r\n  select\r\n    '99999999',\r\n    cast('Итого по сотрудникам за период' as nvarchar(150)),\r\n    '99999999_' + isnull(PPW.WorkUnitName, '') + '_3',\r\n    cast('Сводно по всем датам : ' + PPW.WorkUnitName as nvarchar(300)),\r\n    3,\r\n    cast('99991231' as date),\r\n    cast(null as date),\r\n    PPW.PersonKey,\r\n    PPW.PersonnelName,\r\n    PPW.WorkUnitName,\r\n    PPW.DetailCount,\r\n    PPW.Area,\r\n    cast(null as decimal(18, 4)),\r\n    PPW.KTU,\r\n    cast(null as decimal(18, 4)),\r\n    PPW.PayAmount\r\n  from PeriodPersonnelWork PPW\r\n)\r\n\r\nselect\r\n  RR.DateGroupKey,\r\n  RR.GroupTitle,\r\n  RR.SectionKey,\r\n  RR.SectionName,\r\n  RR.RowType,\r\n  RR.SortDate,\r\n  RR.OperationDate,\r\n  RR.idPersonnel,\r\n  RR.ItemName,\r\n  RR.WorkUnitName,\r\n  RR.DetailCount,\r\n  RR.Area,\r\n  RR.dCoefUZM,\r\n  RR.KTU,\r\n  RR.dPriceOfUnitProd,\r\n  RR.PayAmount\r\nfrom ReportRows RR\r\norder by\r\n  RR.SortDate,\r\n  RR.WorkUnitName,\r\n  RR.RowType,\r\n  RR.ItemName\r\n"
+      }
+    },
+    "Databases": {
+      "0": {
+        "Ident": "StiOleDbDatabase",
+        "Name": "Соединение",
+        "Alias": "Соединение",
+        "ConnectionStringEncrypted": "4FTRYMVUk4jLXLXJaknkbtka2ctGDqPRaXhZbOWcIkbDVMEoSG2j8GtP7fDhcOCzwtp3C8YDe81iEWVUykniM9/EgS3nUUukbGz9zE1ssZfDUmkJzWjqhWtL/czjCCVj3CDRoedLE7xoSdGQYkRir9laswtGA/OZcxUlwGfYImPVatWhxk3r+Wl/0eTqBKBG2GxpSMZcC81vWv3wZHBiJ5DyuaFiBXMZy0OceGEldyrxbNGM1RjD9eIbycxh2LG7xTj3g09Lo81pSSX0aBjka41q9wlnTNnt8xPVyWQ9tGPCcPevyUxRgeEa5fRjgKI/gHi7z0tP0pnMW83c5IQnZ9xgUwJda6nI4VGh9E7YtRPRWt3tTQXZmUVN/ezp"
+      }
+    }
+  },
+  "Pages": {
+    "0": {
+      "Ident": "StiPage",
+      "Name": "Page1",
+      "Guid": "1715ed8835a34027886303cd3d948579",
+      "Interaction": {
+        "Ident": "StiInteraction"
+      },
+      "Border": ";;2;;;;;solid:Black",
+      "Brush": "solid:",
+      "Components": {
+        "0": {
+          "Ident": "StiPageFooterBand",
+          "Name": "PageFooterBand1",
+          "Guid": "09a0a82700f18b3b9fbec637619f9bed",
+          "ClientRectangle": "0,18.5,27.7,0.5",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "PageNumberText",
+              "Guid": "b14dd944ba563a0797ba02fb8cfe97ed",
+              "ClientRectangle": "0,0,27.7,0.5",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Страница {PageNumberThrough} из {TotalPageCount}"
+              },
+              "HorAlignment": "Right",
+              "VertAlignment": "Center",
+              "Font": ";9;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            }
+          }
+        },
+        "1": {
+          "Ident": "StiReportTitleBand",
+          "Name": "ReportTitleBand1",
+          "Guid": "7c86d931e65c09d9dff8c0c1af796349",
+          "ClientRectangle": "0,0.4,27.7,1.6",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "ReportTitleText",
+              "Guid": "e95f2aacdc8fa76d8ca229dfa4d7d9c2",
+              "ClientRectangle": "0,0,27.7,0.9",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Выполненные работы и расчёт ЗП по участку"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";16;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "ReportFilterText",
+              "Guid": "1b1ebc2c44795c5030a4b49e69e88f1e",
+              "ClientRectangle": "0,0.9,27.7,0.7",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Участок: Отгрузка    Период: {DateBegPicker.Value.ToString(\"dd.MM.yyyy\")} - {DateEndPicker.Value.ToString(\"dd.MM.yyyy\")}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";10;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            }
+          }
+        },
+        "2": {
+          "Ident": "StiGroupHeaderBand",
+          "Name": "ReportGroupHeader",
+          "Guid": "216a1e866bb1f46b08050fd0e7387246",
+          "ClientRectangle": "0,2.8,27.7,0.8",
+          "Interaction": {
+            "Ident": "StiBandInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "ReportGroupTitle",
+              "Guid": "0b630e53d0e96c44e11fb8ff807be031",
+              "ClientRectangle": "0,0,27.7,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{DS.GroupTitle}"
+              },
+              "VertAlignment": "Center",
+              "Font": ";11;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:54,95,145",
+              "TextBrush": "solid:White",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            }
+          },
+          "NewPageBefore": true,
+          "PrintOnAllPages": true,
+          "Condition": {
+            "Value": "{DS.DateGroupKey}"
+          }
+        },
+        "3": {
+          "Ident": "StiGroupHeaderBand",
+          "Name": "WorkSectionGroupHeader",
+          "Guid": "27d09ffc72d534ea11608bc8dfdaa980",
+          "ClientRectangle": "0,4.4,27.7,1.35",
+          "Interaction": {
+            "Ident": "StiBandInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "SectionTitle",
+              "Guid": "bcef77bf18d14a4224cd6b0921dadcab",
+              "ClientRectangle": "0,0,27.7,0.55",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{DS.SectionName}"
+              },
+              "VertAlignment": "Center",
+              "Font": ";10;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:217,226,240",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "ItemHeader",
+              "Guid": "7053ee8d9ff64c49d15c3226a8d69755",
+              "ClientRectangle": "0,0.55,11.8,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Наименование"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "DetailCountHeader",
+              "Guid": "77ccbad9ac9053f4701381412ff310c3",
+              "ClientRectangle": "11.8,0.55,2.3,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Количество, шт."
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "3": {
+              "Ident": "StiText",
+              "Name": "AreaHeader",
+              "Guid": "fb6993dc93647fab23ade4235aefc9d9",
+              "ClientRectangle": "14.1,0.55,2.6,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Площадь, м²"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "4": {
+              "Ident": "StiText",
+              "Name": "CoefHeader",
+              "Guid": "f76ba738841a9609884009f65b6b49cf",
+              "ClientRectangle": "16.7,0.55,1.6,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Тариф"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "5": {
+              "Ident": "StiText",
+              "Name": "KTUHeader",
+              "Guid": "bf8467558a9e4d76b0495130f2cd208c",
+              "ClientRectangle": "18.3,0.55,1.5,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "КТУ"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "6": {
+              "Ident": "StiText",
+              "Name": "PayHeader",
+              "Guid": "18986e85f7269192a90ddb7b7d4868c0",
+              "ClientRectangle": "19.8,0.55,7.9,0.8",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Предв. ЗП, руб."
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:238,242,247",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            }
+          },
+          "PrintOnAllPages": true,
+          "Condition": {
+            "Value": "{DS.SectionKey}"
+          }
+        },
+        "4": {
+          "Ident": "StiDataBand",
+          "Name": "WorkDataBand",
+          "Guid": "5e1d1c8506a3b8d65bf54822cbec8997",
+          "ClientRectangle": "0,6.55,27.7,0.68",
+          "Interaction": {
+            "Ident": "StiBandInteraction"
+          },
+          "CanBreak": true,
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "ItemValue",
+              "Guid": "f10921943da8a558ad868ad88dbe2c69",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "0,0,11.8,0.68",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{DS.ItemName}"
+              },
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "DetailCountValue",
+              "Guid": "83cb877a61331ba06b767a8492f4d7be",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "11.8,0,2.3,0.68",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{DS.DetailCount}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "AreaValue",
+              "Guid": "3d752b73bd68f1c4a1400e71ad10db7d",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "14.1,0,2.6,0.68",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", DS.Area)}"
+              },
+              "HorAlignment": "Right",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "3": {
+              "Ident": "StiText",
+              "Name": "CoefValue",
+              "Guid": "5003c60e941a4a56f0d998f94ee29782",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "16.7,0,1.6,0.68",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{IIF(DS.RowType == 1, Format(\"{0:N2}\", DS.dCoefUZM), \"\")}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "4": {
+              "Ident": "StiText",
+              "Name": "KTUValue",
+              "Guid": "70f180c49849e85505d4a6521d5bafe7",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "18.3,0,1.5,0.68",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{IIF(DS.RowType != 1, Format(\"{0:N2}\", DS.KTU), \"\")}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "5": {
+              "Ident": "StiText",
+              "Name": "PayValue",
+              "Guid": "a8bc274e42f38a78838529c62205debe",
+              "CanGrow": true,
+              "GrowToHeight": true,
+              "ClientRectangle": "19.8,0,7.9,0.68",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "HideZeros": true,
+              "Text": {
+                "Value": "{Format(\"{0:N2}\", DS.PayAmount)}"
+              },
+              "HorAlignment": "Right",
+              "VertAlignment": "Center",
+              "Font": ";;Bold;",
+              "Border": "All;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            }
+          },
+          "DataSourceName": "DS",
+          "Sort": {
+            "0": "ASC",
+            "1": "SortDate",
+            "2": "ASC",
+            "3": "WorkUnitName",
+            "4": "ASC",
+            "5": "RowType",
+            "6": "ASC",
+            "7": "ItemName"
+          }
+        },
+        "5": {
+          "Ident": "StiGroupFooterBand",
+          "Name": "ReportGroupFooter",
+          "Guid": "0a74a839096a16c47f91c26370ad3e8a",
+          "ClientRectangle": "0,8.03,27.7,0.25",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:"
+        }
+      },
+      "PaperSize": "A4",
+      "Orientation": "Landscape",
+      "PageWidth": 29.7,
+      "PageHeight": 21.0,
+      "Watermark": {
+        "TextBrush": "solid:50,0,0,0"
+      },
+      "Margins": {
+        "Left": 1.0,
+        "Right": 1.0,
+        "Top": 1.0,
+        "Bottom": 1.0
+      }
+    },
+    "1": {
+      "Ident": "StiForm",
+      "Name": "Form1",
+      "Guid": "fba97be79647477bab63d4e49275ff00",
+      "Brush": "solid:",
+      "Components": {
+        "0": {
+          "Ident": "StiLabelControl",
+          "Name": "DateBegLabel",
+          "Guid": "c53d7dc158fd1f75ece82457b3a691af",
+          "ClientRectangle": "16,16,104,20",
+          "Size": {
+            "Width": 104,
+            "Height": 20
+          },
+          "Location": {
+            "X": "16",
+            "Y": "16"
+          },
+          "Text": "Дата начала",
+          "TextAlign": "MiddleLeft"
+        },
+        "1": {
+          "Ident": "StiDateTimePickerControl",
+          "Name": "DateBegPicker",
+          "Guid": "fcf82f998e1c752d3313259bbe68b9e9",
+          "ClientRectangle": "128,16,192,20",
+          "Size": {
+            "Width": 192,
+            "Height": 20
+          },
+          "Location": {
+            "X": "128",
+            "Y": "16"
+          },
+          "BackColor": "Window",
+          "Format": "Short",
+          "MaxDate": "/Date(253339218000000+0300)/",
+          "MinDate": "/Date(1262296800000+0200)/",
+          "Value": "/Date(1788210000000+0300)/"
+        },
+        "2": {
+          "Ident": "StiLabelControl",
+          "Name": "DateEndLabel",
+          "Guid": "b188f0664485610d9bacd4fc6b6db5a9",
+          "ClientRectangle": "16,48,104,20",
+          "Size": {
+            "Width": 104,
+            "Height": 20
+          },
+          "Location": {
+            "X": "16",
+            "Y": "48"
+          },
+          "Text": "Дата окончания",
+          "TextAlign": "MiddleLeft"
+        },
+        "3": {
+          "Ident": "StiDateTimePickerControl",
+          "Name": "DateEndPicker",
+          "Guid": "c0070775007bff0dc05984b82aa5fb88",
+          "ClientRectangle": "128,48,192,20",
+          "Size": {
+            "Width": 192,
+            "Height": 20
+          },
+          "Location": {
+            "X": "128",
+            "Y": "48"
+          },
+          "BackColor": "Window",
+          "Format": "Short",
+          "MaxDate": "/Date(253339218000000+0300)/",
+          "MinDate": "/Date(1262296800000+0200)/",
+          "Value": "/Date(1788210000000+0300)/"
+        },
+        "4": {
+          "Ident": "StiButtonControl",
+          "Name": "BuildReportButton",
+          "Guid": "e2ae68c6f1e360397ea1da0c1d90102a",
+          "ClientRectangle": "16,92,144,32",
+          "ClickEvent": {
+            "Script": "DateTime dateBeg = DateBegPicker.Value.Date;\nDateTime dateEnd = DateEndPicker.Value.Date;\n\nif (dateBeg > dateEnd)\n{\n  DateTime dateTemp = dateBeg;\n  dateBeg = dateEnd;\n  dateEnd = dateTemp;\n}\n\nsDateBeg = \"'\" + dateBeg.ToString(\"dd.MM.yyyy\") + \"'\";\nsDateEnd = \"'\" + dateEnd.ToString(\"dd.MM.yyyy\") + \"'\";\n\nDS.ConnectOnStart = true;\nDS.Disconnect();\nDS.Connect();"
+          },
+          "Size": {
+            "Width": 144,
+            "Height": 32
+          },
+          "Location": {
+            "X": "16",
+            "Y": "92"
+          },
+          "Default": true,
+          "DialogResult": "OK",
+          "Text": "Сформировать"
+        },
+        "5": {
+          "Ident": "StiButtonControl",
+          "Name": "CancelReportButton",
+          "Guid": "e6e86996568455a2941314c5215ddd8f",
+          "ClientRectangle": "176,92,144,32",
+          "Size": {
+            "Width": 144,
+            "Height": 32
+          },
+          "Location": {
+            "X": "176",
+            "Y": "92"
+          },
+          "DialogResult": "Cancel",
+          "Cancel": true,
+          "Text": "Отмена"
+        }
+      },
+      "LoadFormEvent": {
+        "Script": "DateBegPicker.Value = DateTime.Today;\r\nDateEndPicker.Value = DateTime.Today;"
+      },
+      "Size": {
+        "Width": 344,
+        "Height": 180
+      },
+      "Location": {
+        "X": "0",
+        "Y": "0"
+      },
+      "Text": "Выбор периода"
+    }
+  }
+}

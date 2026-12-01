@@ -1,10 +1,10 @@
 {
   "ReportVersion": "2024.1.2.0",
-  "ReportGuid": "870317f9ee4642068092f00d96a8a6bf",
+  "ReportGuid": "01ab4ad6a0ea4e00ae623944608265e2",
   "ReportName": "Report",
   "ReportAlias": "Report",
   "ReportCreated": "/Date(1344523888000+0300)/",
-  "ReportChanged": "/Date(1787230587945+0300)/",
+  "ReportChanged": "/Date(1787661514600+0300)/",
   "EngineVersion": "EngineV2",
   "Script": "using System;\r\nusing System.Drawing;\r\nusing System.Windows.Forms;\r\nusing System.Data;\r\nusing Stimulsoft.Controls;\r\nusing Stimulsoft.Base.Drawing;\r\nusing Stimulsoft.Report;\r\nusing Stimulsoft.Report.Dialogs;\r\nusing Stimulsoft.Report.Components;\r\n\r\nnamespace Reports\r\n{\r\n    public class Report : Stimulsoft.Report.StiReport\r\n    {\r\n        public Report()        {\r\n            this.InitializeComponent();\r\n        }\r\n\r\n        #region StiReport Designer generated code - do not modify\r\n\t\t#endregion StiReport Designer generated code - do not modify\r\n    }\r\n}\r\n",
   "ReferencedAssemblies": {
@@ -191,7 +191,7 @@
         "NameInSource": "PrimeSoft",
         "ConnectOnStart": false,
         "CommandTimeout": 300,
-        "SqlCommand": "set dateformat dmy\r\nselect\r\n  Project.ID as idProject,\r\n  Task.DateComplite,\r\n  Task.AccountNum,\r\n  Task.Num,\r\n  Task.NumCalcFact,\r\n  Task.idDepotSubDivision,\r\n  DepotSubDivision.Name as DepotName,\r\n  Task.idUsers,\r\n  Project.GPName,\r\n  Product.ID                as idProduct,\r\n  Product.Name              as ProductName,\r\n  ISNULL(Project.bShpros,0) as bShpros,\r\n  ISNULL(Project.nCount,0)  as nCount,\r\n  Sum(Project.Area)\t\t    as Area,\r\n  COUNT(distinct ProjectItem.ID)      as nCountItem,\r\n  Client.ID\t\t\t\t    as idClient,\r\n  Client.Name               as ClientName,\r\n  Users.ManagerName         as UsersName,\r\n\r\n  CASE\r\n    WHEN EXISTS (\r\nSELECT 1\r\n\tFROM ProjectItem pi2\r\n      WHERE pi2.idProject = ProjectItem.idProject\r\n        AND pi2.nType = 8\r\n        AND pi2.nGlass = ProjectItem.nGlass\r\n\t\tAND pi2.nTypeOper = 2\r\n    ) THEN 1\r\n    ELSE 0\r\n  END AS isHard\r\n\r\nfrom ProjectItem\r\n  inner join Project on Project.ID = ProjectItem.idProject\r\n  inner join Task    on Task.ID    = Project.idTask\r\n  inner join Client  on Client.ID  = Task.idClient\r\n  inner join BarCode on Project.ID = BarCode.idProject\r\n  inner join Product on Product.ID = ProjectItem.idProd\r\n  left  join Users   on Users.ID   = Client.idUsers_PrimaryManager\r\n  left join DepotSubDivision on DepotSubDivision.ID = Task.idDepotSubDivision\r\nwhere Task.DateComplite >= {sDateBeg} and Task.DateComplite <= {sDateEnd} {sDepotSubDivision} {sClient} {sManager} and ProjectItem.nType = 5 \r\nand CASE\r\n    WHEN EXISTS (\r\nSELECT 1\r\n\tFROM ProjectItem pi2\r\n      WHERE pi2.idProject = ProjectItem.idProject\r\n        AND pi2.nType = 8\r\n        AND pi2.nGlass = ProjectItem.nGlass\r\n\t\tAND pi2.nTypeOper = 2\r\n    ) THEN 1\r\n    ELSE 0\r\n  END = 1\r\ngroup by\r\n  Project.ID,\r\n  Task.DateComplite,\r\n  Task.AccountNum,\r\n  Task.Num,\r\n  Task.NumCalcFact,\r\n  Task.idDepotSubDivision,\r\n  DepotSubDivision.Name,\r\n  Task.idUsers,\r\n  Project.GPName,\r\n  Product.ID,\r\n  Product.Name,\r\n  ProjectItem.ID,\r\n  ProjectItem.idProject,\r\n  ProjectItem.nGlass,\r\n  ISNULL(Project.bShpros,0),\r\n  ISNULL(Project.nCount,0),\r\n  Client.ID,\r\n  Client.Name,\r\n  Users.ManagerName"
+        "SqlCommand": "set dateformat dmy\r\nselect\r\n  Project.ID as idProject,\r\n  Task.DateComplite,\r\n  Task.AccountNum,\r\n  Task.Num,\r\n  Task.NumCalcFact,\r\n  Task.idDepotSubDivision,\r\n  DepotSubDivision.Name as DepotName,\r\n  Task.idUsers,\r\n  Project.GPName,\r\n  Product.ID                as idProduct,\r\n  Product.Name              as ProductName,\r\n  ISNULL(Project.bShpros,0) as bShpros,\r\n  ISNULL(Project.nCount,0)  as nCount,\r\n  Sum(Project.Area)\t\t    as Area,\r\n  COUNT(distinct ProjectItem.ID)      as nCountItem,\r\n  Client.ID\t\t\t\t    as idClient,\r\n  Client.Name               as ClientName,\r\n  Users.ManagerName         as UsersName,\r\n\r\n  CASE\r\n    WHEN EXISTS (\r\nSELECT 1\r\n\tFROM ProjectItem pi2\r\n      WHERE pi2.idProject = ProjectItem.idProject\r\n        AND pi2.nType = 8\r\n        AND pi2.nGlass = ProjectItem.nGlass\r\n\t\tAND pi2.nTypeOper = 2\r\n    ) THEN 1\r\n    ELSE 0\r\n  END AS isHard\r\n\r\nfrom ProjectItem\r\n  inner join Project on Project.ID = ProjectItem.idProject\r\n  inner join Task    on Task.ID    = Project.idTask\r\n  inner join Client  on Client.ID  = Task.idClient\r\n  inner join BarCode on Project.ID = BarCode.idProject\r\n  inner join Product on Product.ID = ProjectItem.idProd\r\n  left  join Users   on Users.ID   = Client.idUsers_PrimaryManager\r\n  left join DepotSubDivision on DepotSubDivision.ID = Task.idDepotSubDivision\r\nwhere Task.DateComplite >= {sDateBeg} and Task.DateComplite <= {sDateEnd} {sDepotSubDivision} {sClient} {sManager} and ProjectItem.nType = 5 \r\nand exists (select 1 from Users CurrentUser where LTrim(RTrim(Lower(CurrentUser.Name))) = LTrim(RTrim(Lower(System_User))) and (IsNull(CurrentUser.bShowAnotherTask, 1) = 1 or Client.idUsers_PrimaryManager = CurrentUser.ID)) \r\nand CASE\r\n    WHEN EXISTS (\r\nSELECT 1\r\n\tFROM ProjectItem pi2\r\n      WHERE pi2.idProject = ProjectItem.idProject\r\n        AND pi2.nType = 8\r\n        AND pi2.nGlass = ProjectItem.nGlass\r\n\t\tAND pi2.nTypeOper = 2\r\n    ) THEN 1\r\n    ELSE 0\r\n  END = 1\r\ngroup by\r\n  Project.ID,\r\n  Task.DateComplite,\r\n  Task.AccountNum,\r\n  Task.Num,\r\n  Task.NumCalcFact,\r\n  Task.idDepotSubDivision,\r\n  DepotSubDivision.Name,\r\n  Task.idUsers,\r\n  Project.GPName,\r\n  Product.ID,\r\n  Product.Name,\r\n  ProjectItem.ID,\r\n  ProjectItem.idProject,\r\n  ProjectItem.nGlass,\r\n  ISNULL(Project.bShpros,0),\r\n  ISNULL(Project.nCount,0),\r\n  Client.ID,\r\n  Client.Name,\r\n  Users.ManagerName"
       },
       "1": {
         "Ident": "StiOleDbSource",
@@ -246,7 +246,7 @@
           }
         },
         "NameInSource": "PrimeSoft",
-        "SqlCommand": "set dateformat dmy\r\nselect\r\n\tProduct.ID                as idProduct,\r\n\tProduct.Name              as ProductName\r\nfrom ProjectItem\r\ninner join Project on Project.ID = ProjectItem.idProject\r\n  inner join Task    on Task.ID    = Project.idTask\r\n  inner join Client  on Client.ID  = Task.idClient\r\n  inner join BarCode on Project.ID = BarCode.idProject\r\n  inner join Product on Product.ID = ProjectItem.idProd\r\n  left  join Users   on Users.ID   = Task.idUsers\r\n  left join DepotSubDivision on DepotSubDivision.ID = Task.idDepotSubDivision\r\nwhere Task.DateComplite >= {sDateBeg} and Task.DateComplite <= {sDateEnd} {sDepotSubDivision} {sClient} {sManager} and ProjectItem.nType = 5 \r\nand CASE\r\n    WHEN EXISTS (\r\nSELECT 1\r\n\tFROM ProjectItem pi2\r\n      WHERE pi2.idProject = ProjectItem.idProject\r\n        AND pi2.nType = 8\r\n        AND pi2.nGlass = ProjectItem.nGlass\r\n\t\tAND pi2.nTypeOper = 2\r\n    ) THEN 1\r\n    ELSE 0\r\n  END = 1\r\ngroup by\r\n  Product.ID,\r\n  Product.Name"
+        "SqlCommand": "set dateformat dmy\r\n\r\nselect distinct\r\n  Product.ID   as idProduct,\r\n  Product.Name as ProductName\r\nfrom ProjectItem PI_Operation\r\n  inner join Project on Project.ID = PI_Operation.idProject\r\n  inner join Task on Task.ID = Project.idTask\r\n  inner join Client on Client.ID = Task.idClient\r\n  inner join ProjectItem PI_Glass on PI_Glass.idProject = PI_Operation.idProject\r\n                                 and PI_Glass.nGlass = PI_Operation.nGlass\r\n                                 and PI_Glass.nType = 5\r\n  inner join Product on Product.ID = PI_Glass.idProd\r\nwhere Task.DateComplite >= {sDateBeg}\r\n  and Task.DateComplite < dateadd(day, 1, cast({sDateEnd} as datetime))\r\n  {sDepotSubDivision} {sClient} {sManager}\r\n  and PI_Operation.nType = 8\r\n  and PI_Operation.nTypeOper = 2\r\n"
       },
       "3": {
         "Ident": "StiOleDbSource",
@@ -316,7 +316,7 @@
         "Ident": "StiOleDbDatabase",
         "Name": "PrimeSoft",
         "Alias": "PrimeSoft",
-        "ConnectionStringEncrypted": "4FTL7ctde6RgQeHcThSxbtlY2UxPb3PI4hNZ8Gpc4SfDcNkoT0uTTctPxcTqcK2z38SLwk1Nq5lqRO1MZ3ThE43Q4S1VSvP17Aic7HfssZfccN8JRmijCexM/dzkfORj71bRSEZ+E4HLCOiQ5YRiM8JaYctFA/KZc3u5bGTY4//VxM2hSGy6gWxvnPRiXOBn5FTZyEh8u6R/WujY6VzjKpA6uc9iWdmZYgg5pf5J4eff0rPr1VHbkOkInNxiiHcT4xbf68VqMfHiac0c6RxhEt9aU4NhXTGJ42H1KOpMsbvERsspTVvTgWtJdUTp2CV63mzZiWFRo81FWG2E5RglZ8XyzQLdBTFVaWmhXOpsoi/ZVLVLxVA="
+        "ConnectionStringEncrypted": "4FTRYMVUk4jLXLXJaknkbtka2ctGDqPRaXhZbOWcIkbDVMEoSG2j8GtP7fDhcOCzwtp3C8YDe81iEWVUykniM9/EgS3nUUukbGz9zE1ssZfDUmkJzWjqhWtL/czjCCVj3CDRoedLE7xoSdGQYkRir9laswtGA/OZcxUlwGfYImPVatWhxk3r+Wl/0eTqBKBG2GxpSMZcC81vWv3wZHBiJ5DyuaFiBXMZy0OceGEldyrxbNGM1RjD9eIbycxh2LG7xTj3g09Lo81pSSX0aBjka41q9wlnTNnt8xPVyWQ9tGPCcPevyUxRgeEa5fRjgKI/gHi7z0tP0pnMW83c5IQnZ9xgUwJda6nI4VGh9E7YtRPRWt3tTQXZmUVN/ezp"
       }
     }
   },
@@ -395,7 +395,7 @@
                   "Ident": "StiCrossRowTotal",
                   "Name": "CrossTab1_RowTotal1",
                   "Guid": "b0519157117245dd8098381ccc396336",
-                  "ClientRectangle": "0,2.8,8.9,0",
+                  "ClientRectangle": "0,2.9,7.2,0.8",
                   "Restrictions": "AllowMove, AllowResize, AllowSelect, AllowChange",
                   "Interaction": {
                     "Ident": "StiInteraction"
@@ -635,8 +635,7 @@
                   "DisplayValue": {
                     "Value": "{Project.DateComplite.ToString(\"dd.MM.yyyy\")}"
                   },
-                  "TotalGuid": "b0519157117245dd8098381ccc396336",
-                  "ShowTotal": false
+                  "TotalGuid": "b0519157117245dd8098381ccc396336"
                 },
                 "14": {
                   "Ident": "StiCrossRow",
