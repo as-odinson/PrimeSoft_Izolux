@@ -11,7 +11,10 @@ return
     select distinct T.idClient as ClientID, T.TypeOrder as Type
     from Task T
     where T.DateComplite < dateadd(day, 1, cast(@EndDate as date))
-      and T.nState & 2 = 2
+      and dbo.f_GetState_ForPayment(T.nState, 2) = 1
+      and ltrim(isnull(T.AccountNum, '')) not like N'ПС%'
+      and ltrim(isnull(T.AccountNum, '')) not like N'ВС%'
+      and isnull(T.Commentary, '') not like N'%Переделка брака%'
 
     union
 
@@ -29,7 +32,10 @@ return
         sum(cast(round(isnull(T.Paid, 0), 2) as decimal(19, 2))) as TotalPaidAmount
     from Task T
     where T.DateComplite < dateadd(day, 1, cast(@EndDate as date))
-      and T.nState & 2 = 2
+      and dbo.f_GetState_ForPayment(T.nState, 2) = 1
+      and ltrim(isnull(T.AccountNum, '')) not like N'ПС%'
+      and ltrim(isnull(T.AccountNum, '')) not like N'ВС%'
+      and isnull(T.Commentary, '') not like N'%Переделка брака%'
     group by T.idClient, T.TypeOrder
   ),
   PaymentSums as (

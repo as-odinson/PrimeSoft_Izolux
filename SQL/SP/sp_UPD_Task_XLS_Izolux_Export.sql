@@ -472,7 +472,7 @@ begin
     IsNull(C.idDefaultAdress, 3)                as idDefaultAdress,  
     T.SumNDS,   
     T.SumNoNDS,  
-    T.Price  
+    T.SumNDS + T.SumNoNDS as Price  
   from   
     BarCode B   
     inner join Project P             on P.ID     = B.idProject  
@@ -672,7 +672,7 @@ begin
     NDS.Name,  
     T.SumNDS,   
     T.SumNoNDS,  
-    T.Price  
+    T.SumNDS + T.SumNoNDS 
       
   create table #ProjectPrice             -- Позиции накладной по заказу  
   (  
@@ -949,7 +949,7 @@ NDS_Ship            decimal(18, 2)   -- Су      мма НДС по позиции
            case when T.CamCount > 0 then '' else '' end  +  
            T.GPName +  
            case when T.bShpros <> 0 then ' ' + T.RasInfoText + ' ' + ltrim(str(T.RasLength)) + 'мм' else '' end  
-    end + ', ' + ltrim(str(T.nCount)) + ' шт.' as GPNameStr,  
+    end as GPNameStr,  
   
     case when #ProjectPrice.NDS_Ship = 0 then 'Без НДС' else ltrim(cast(#ProjectPrice.NDS_Ship as varchar(20))) end as NDS_Str,  
   

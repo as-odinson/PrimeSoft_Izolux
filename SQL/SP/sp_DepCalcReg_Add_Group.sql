@@ -72,6 +72,8 @@ begin
      left join Task T on T.ID = DT.idTask
      where  
      DT.idDepDocType = 2 and
+     IsNull(DT.is1, 0) = 1 and
+     IsNull(DT.is2, 0) = 0 and
      DT.ID in (@idDepTransList)
   end
 

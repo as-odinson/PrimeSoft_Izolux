@@ -92,7 +92,7 @@ begin
     @ID                      = DepTrans.ID,  -- контроль    
     @idTask                  = idTask,  
     @idClient                = Task.idClient,     
-    @bHasNumCalcFact         = case when isNull(lTrim(rTrim(Task.NumCalcFact)), '') = '' then 0 else 1 end,  
+    @bHasNumCalcFact         = case when trim(isNull(Task.NumCalcFact, '')) not in ('', '-') then 1 else 0 end,  
     @Commentary              = Task.Commentary,  
     @TaskDate                = dbo.f_TruncDate(Task.Date),  
     @TaskDateManuf           = dbo.f_TruncDate(Task.DateGiveManufact),  
@@ -439,8 +439,8 @@ begin
       where   
         idAssemblyLine = @idAssemblyLine  
   
-      -- ѕроверим по складу сей чудный документ и возрадуемс€        
-      exec sp_DepCheckTrans  @idDepTrans_Mater, 0, 0                 
+      -- ѕроверить и провести документ с материалами
+      exec sp_DepCheckTrans @idDepTrans_Mater, 1, 0
       
       -- ≈сли двойной склад - то создадим зеркальный расход  
       if isNull(@bDoubleMater,0) <> 0   
@@ -466,6 +466,49 @@ begin
   close c_Profile  
   deallocate c_Profile  
 
+  -- –анее созданный белый документ мог ожидать по€влени€ нужной даты или счЄт-фактуры.
+  -- ѕосле выполнени€ услови€ проводим его, не создава€ повторный документ.
+  declare @idDepTrans_Existing int
+
+  declare ExistingMaterDocs cursor local fast_forward for
+  select ExistingTrans.ID
+  from DepTrans ExistingTrans
+  where
+    ExistingTrans.idParent = @idDepTrans and
+    ExistingTrans.idDepDocType = 2 and
+    isNull(ExistingTrans.bWrite, 0) <> 2 and
+    (
+      (
+        isNull(ExistingTrans.is1, 0) = 1 and
+        @bHasNumCalcFact = 1 and
+        @TaskDateComplite is not null
+      ) or
+      (
+        isNull(ExistingTrans.is2, 0) = 1 and
+        @TaskDateCompliteGP is not null
+      )
+    ) and
+    exists
+    (
+      select 1
+      from DepTransMater DTM
+      where DTM.idDepTrans = ExistingTrans.ID and
+            isNull(DTM.bWrite, 0) = 0
+    )
+  order by ExistingTrans.DocDate, ExistingTrans.ID
+
+  open ExistingMaterDocs
+  fetch next from ExistingMaterDocs into @idDepTrans_Existing
+
+  while @@fetch_status = 0
+  begin
+    exec sp_DepCheckTrans @idDepTrans_Existing, 1, 0
+    fetch next from ExistingMaterDocs into @idDepTrans_Existing
+  end
+
+  close ExistingMaterDocs
+  deallocate ExistingMaterDocs
+
   -- «аказ полностью списан, только если дл€ каждой подход€щей строки профил€
   -- уже создан свой дочерний складской документ.
   if not exists
@@ -474,6 +517,11 @@ begin
     from DepNameMaterGroup MaterProfile
     where
       MaterProfile.nProfile = 22 and
+      (
+        MaterProfile.nDateType not in (2, 6) or
+        (MaterProfile.nDateType = 2 and @bHasNumCalcFact = 1 and @TaskDateComplite is not null) or
+        (MaterProfile.nDateType = 6 and @TaskDateCompliteGP is not null)
+      ) and
       (MaterProfile.nTaskType = 0 or
        (MaterProfile.nTaskType = 1 and @TypeOrder = 0) or
        (MaterProfile.nTaskType = 2 and @TypeOrder = 1)) and

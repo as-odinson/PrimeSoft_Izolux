@@ -24,7 +24,7 @@ select
   IsNull(T.ForAccountNum, ''   ) as ForAccountNum,
   T.DateComplite                 as DateComplete,
 
-  T.Price                        as TaskPrice,
+  T.SumNDS + T.SumNoNDS          as TaskPrice,
   T.SumNDS                       as SumNDSTask,
   T.SumNoNDS                     as SumNoNDSTask,
   T.Komission,

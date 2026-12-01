@@ -1,9 +1,5 @@
-if object_id('v_SawItemSelect_Task', 'V') is not null
-    drop view dbo.v_SawItemSelect_Task
-go 
-      
 -- Версия под новую систему раскроя.    
-create view dbo.v_SawItemSelect_Task    
+alter view dbo.v_SawItemSelect_Task    
 as    
 select    
   0                                as nOrder,    
@@ -51,7 +47,23 @@ select
   IsNull(T.ComplexText,   '') as TaskComplexTextOriginal,    
   IsNull(T.ListGlass,     '') + ' ' + IsNull(T.ComplexText,     '') as TaskComplexText,    
   IsNull(T.ListGlass,     '') + ' ' + IsNull(T.ComplexText,     '') as ProjectComplexText,  
-  case when BSum.CamCount = 0 then '' else 'СП ' end + IsNull(T.ListGlass,     '') + ' ' + IsNull(T.ComplexText,     '') as ComplexTextShow,    
+  case when BSum.CamCount = 0 then '' else 'СП ' end +
+  IsNull(T.ListGlass, '') + ' ' + IsNull(T.ComplexText, '') +
+  case
+    when exists
+    (
+      select 1
+      from Project PArgon
+      where PArgon.idTask = T.ID
+        and
+        (
+          IsNull(PArgon.bIsArgon1, 0) <> 0
+          or IsNull(PArgon.bIsArgon2, 0) <> 0
+        )
+    )
+    then ' Ar'
+    else ''
+  end as ComplexTextShow,    
   IsNull(T.ListGlassRest, '') + ' ' + IsNull(T.ComplexTextRest, '') as TaskComplexTextRest,    
   ''                                                                as ProjectComplexTextRest,    
   IsNull(T.ListGlassRest, '') + ' ' + IsNull(T.ComplexTextRest, '') as ComplexTextRestShow,    

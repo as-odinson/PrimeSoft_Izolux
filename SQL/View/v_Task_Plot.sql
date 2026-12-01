@@ -13,20 +13,7 @@ select
   P.*,    
   Project.Commentary,    
     
-  case  when IsNull(Project.idGlassFrame1, 0) = 0    
-        then           IsNull(G1.Name, '')    
-        else    
-             case when IsNull(Project.idGlassFrame2, 0) = 0    
-                  then IsNull(G1.Name, '') + '-' +    
-                       IsNull(F1.Name, '') + case Project.bIsArgon1 when 1 then 'A' else '' end + '-' +    
-                       IsNull(G2.Name, '')    
-                  else IsNull(G1.Name, '') + '-' +    
-                       IsNull(F1.Name, '') + case Project.bIsArgon1 when 1 then 'A' else '' end + '-' +    
-                       IsNull(G2.Name, '') + '-' +    
-                       IsNull(F2.Name, '') + case Project.bIsArgon2 when 1 then 'A' else '' end + '-' +    
-                       IsNull(G3.Name, '')    
-             end    
-  end as GPName,    
+  Project.GPName,    
   Project.nCount,    
   Project.bNonStandard,    
   Project.Width,    

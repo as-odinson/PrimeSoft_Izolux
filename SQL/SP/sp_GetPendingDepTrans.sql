@@ -13,14 +13,25 @@ with cte as
     @EndDate            as EndDate,    
     DT.DateInvoice,    
     DT.DocDate,    
-    DT.NumInvoice,    
+    T.NumCalcFact       as NumInvoice,
     DT.DepNum,    
     DT.idParent,    
+    DT.is1,
+    DT.is2,
     DT.ID,    
     DT.idDepDocType,    
-    IsNull(DT.iDep, 1) as iDep,    
+    case
+      when IsNull(T.TypeOrder, 0) = 0 or
+           IsNull(DT.is1,      0) = 1
+             then 1 -- заказ Б: склад 0
+             else 2 -- заказ Ч: склад 2
+    end                 as iDep,
     T.AccountNum,    
-    T.DateComplite,    
+    T.ID                as idTask,
+    case
+      when IsNull(T.TypeOrder, 0) = 0 then T.DateComplite
+      else T.DateCompliteGP
+    end                 as DateComplite,
     C.Name              as ClientName,    
         
     DepotSubDivision.ID as idDepotSubDivision,    
@@ -49,19 +60,23 @@ with cte as
       DateInvoice,    
       DocDate,    
       NumInvoice,    
-      Num as DepNum,    
+      Num as DepNum,
+      is1,
+      is2,
       idParent,    
       ID,    
       idDepDocType,    
       bWrite,    
       bCheck,
-      nType,
-      case     
-        when IsNull(is1, 0) = 1 then 1    
-        when IsNull(is2, 0) = 1 then 2    
-      end iDep    
+      nType
     from DepTrans    
-    where DepTrans.idTask = T.ID    
+    where
+      DepTrans.idTask = T.ID and
+      (
+        IsNull(DepTrans.idParent, 0) = 0 or
+        (IsNull(T.TypeOrder, 0) = 0 and IsNull(DepTrans.is1, 0) = 1) or
+        (IsNull(T.TypeOrder, 0) > 0 and IsNull(DepTrans.is2, 0) = 1)
+      )
   )  DT    
   where     
     (    
@@ -74,37 +89,26 @@ with cte as
         not exists     
         (    
           select 1    
-          from DepTrans    
-          where idParent = DT.ID    
+          from DepTrans DTC
+          where
+            DTC.idParent = DT.ID and
+            (
+              (IsNull(T.TypeOrder, 0) = 0 and IsNull(DTC.is1, 0) = 1) or
+              (IsNull(T.TypeOrder, 0) > 0 and IsNull(DTC.is2, 0) = 1)
+            )
         )    
       )    
-    ) and    
-    T.DateComplite >= @BegDate and    
-    T.DateComplite <= @EndDate and    
+    ) and
+    IsNull(T.nState, 0) & 8 = 8   and -- берем те заказы у которых статус отгружен
     DepotSubDivision.ID = @idSubDivision    
 )  
 -- Забираем все данные  
-select * from cte  
-union all -- если idParent = 0 тогда списания для склада 2 также нет  
-  select    
-    BegDate,   
-    EndDate,   
-    DateInvoice,   
-    DocDate,  
-    NumInvoice,   
-    DepNum,   
-    idParent,   
-    ID,   
-    idDepDocType,    
-    2 as iDep,       -- склад 2  
-    AccountNum,   
-    DateComplite,   
-    ClientName,   
-    idDepotSubDivision,   
-    bWrite,  
-    strState  
-  from cte  
-  where idParent = 0  
-  order by DateComplite    
+select *
+from cte
+where
+  DateComplite >= @BegDate and
+  DateComplite < DateAdd(day, 1, cast(@EndDate as date))
+order by DateComplite
 end  
+
 

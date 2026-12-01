@@ -9,22 +9,24 @@ begin
 
   declare @DateBeginDay datetime
   declare @DateEndDay   datetime
-  declare @DateEndNext  datetime
 
   /*
-    Нормализуем входные даты.
+    Нормализуем входные даты и используем @DateEnd
+    как границу между складами.
 
     Например:
       @DateBegin = 01.06.2026
       @DateEnd   = 30.06.2026
 
-    Интервал ParentDT:
+    Склад 2:
       >= 01.06.2026 00:00
-      <  01.07.2026 00:00
+      <  30.06.2026 00:00
+
+    Склад 0:
+      >= 30.06.2026 00:00
   */
   set @DateBeginDay = dateadd(day, datediff(day, 0, @DateBegin), 0)
   set @DateEndDay   = dateadd(day, datediff(day, 0, @DateEnd),   0)
-  set @DateEndNext  = dateadd(day, 1, @DateEndDay)
 
   if @DateBeginDay > @DateEndDay
   begin
@@ -38,15 +40,13 @@ begin
   as
   (
     /*
-      Берём родительские бухгалтерские документы,
-      которые входят в выбранный интервал.
+      Родительские бухгалтерские документы не ограничиваем
+      по их собственной дате. Интервал применяется ниже
+      к DateCompliteGP заказа для склада 2.
     */
     select
       ParentDT.ID
     from DepTrans ParentDT
-    where
-          ParentDT.DocDate >= @DateBeginDay
-      and ParentDT.DocDate <  @DateEndNext
   ),
 
   DT0
@@ -55,8 +55,7 @@ begin
     /*
       Склад 0.
 
-      Берём только документы, которые находятся
-      ПОСЛЕ даты разделения.
+      Берём документы начиная с даты разделения.
 
       Сразу группируем по:
         - родительскому документу;
@@ -84,7 +83,7 @@ begin
                            and DL0.is1 = 1 
     inner join Task T0 on T0.ID = D0.idTask
     where
-      T0.DateComplite > @DateEndNext and
+      T0.DateComplite >= @DateEndDay and
       D0.is1 = 1
 
     group by
@@ -99,10 +98,9 @@ begin
     /*
       Склад 2.
 
-      Берём только документы, которые находятся
-      ДО даты разделения.
-
-      Вся дата @DateEnd включительно.
+      Берём документы в интервале:
+        от @DateBegin включительно;
+        до @DateEnd не включительно.
     */
     select
       D2.idParent,
@@ -121,7 +119,8 @@ begin
                            and DL2.is2 = 1
     inner join Task T2 on T2.ID = D2.idTask
     where
-      T2.DateCompliteGP <= @DateEndDay and
+      T2.DateCompliteGP >= @DateBeginDay and
+      T2.DateCompliteGP <  @DateEndDay and
       D2.is2 = 1
 
     group by

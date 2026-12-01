@@ -117,10 +117,10 @@ P.nCount, 0) = 0 then 1 else P.nCount end, P.nCount,        C.ID, T.NumCalcFact,
       TR.Num like ('%' + @TTNNum + '%')  
   else  
   -- Ищем заказ?  
-  if (IsNull(@AccountNum, '') != '' or  IsNull(@InvoiceNum,  '') != '') and   
-     IsNull(@ClientName, '')   = '' or   
-     IsNull(@sBarCodeNum, '') != '' or   
-     IsNull(@ID_Import, 0) != 0  
+  if IsNull(@AccountNum, '') != '' or
+     IsNull(@InvoiceNum, '') != '' or
+     IsNull(@sBarCodeNum, '') != '' or
+     IsNull(@ID_Import, 0) != 0
     insert into #Temp(idTask,        iAccountNum,       AccountNum,  InvoiceNum,  Date, DateComplete,     nCount,   Price,   idUsers, ClientName, idBarCode,     idBarCode_Reject,     idPyramidCompleted,   idTransport,         SumWithNDSProject,           
                                               nCountProject, idClient, NumCalcFact,   ID_Import)  
     select            T.ID, IsNull(T.iAccountNum, 0), T.AccountNum, T.Num, T.Date, T.DateComplite, T.PosCount, T.Price, T.idUsers, C.Name,        B.ID, IsNull(B.idBarCode_Reject, 0), B.idPyramidCompleted, B.idTransport,       P.SumWithNDS / case when IsNull(P.nCount, 0) = 0 then 1 else P.nCount end, P.nCount,        C.ID, T.NumCalcFact, T.ID_Import  
@@ -130,12 +130,16 @@ P.nCount, 0) = 0 then 1 else P.nCount end, P.nCount,        C.ID, T.NumCalcFact,
       left join Client  C on C.ID = T.idClient  
       left join BarCode B on P.ID = B.idProject  -- [ab] Вот так найдём заказ даже без штрих-кодов.  
     where  
-      ((@StrictAN = 0 and T.AccountNum like ('%' + @AccountNum  + '%') and IsNull(T.Num, '') like ('%' + @InvoiceNum + '%')) or   
-       (@StrictAN = 1 and T.AccountNum =           @AccountNum)                                                              or  
-       (IsNull(@ID_Import, 0) = 0 or   
-        IsNull(@ID_Import, 0) = IsNull(T.ID_Import, 0)  -- Нашли заказ по ID_Import?  
-       )  
-      ) and  
+      (IsNull(@AccountNum, '') = '' or
+       (@StrictAN = 1 and T.AccountNum = @AccountNum) or
+       (@StrictAN = 0 and T.AccountNum like ('%' + @AccountNum + '%'))) and
+      (IsNull(@InvoiceNum, '') = '' or
+       (@StrictAN = 1 and IsNull(T.Num, '') in (@InvoiceNum, replace(@InvoiceNum, 'C', 'С'))) or
+       (@StrictAN = 0 and
+        (IsNull(T.Num, '') like ('%' + @InvoiceNum + '%') or
+         IsNull(T.Num, '') like ('%' + replace(@InvoiceNum, 'C', 'С') + '%')))) and
+      (IsNull(@ClientName, '') = '' or C.Name like ('%' + @ClientName + '%')) and
+      (IsNull(@ID_Import, 0) = 0 or T.ID_Import = @ID_Import) and
       IsNull(B.BarCode, '') like ('%' + @sBarCodeNum + '%') and  
       (P.Num = @iPositionNum or @iPositionNum is null)      and   
       (P.NumClient = @iWindowNum or @iWindowNum is null)  
@@ -287,7 +291,7 @@ P.nCount, 0) = 0 then 1 else P.nCount end, P.nCount,        C.ID, T.NumCalcFact,
   --select * from #TaskTree  
   
   -- Посчитаем количество выданных в производство по разным заданиям в производство:  
-  if IsNull(@ClientName, '') != '' or IsNull(@AccountNum, '') != '' or IsNull(@NumCalcFact, '') != ''  
+  if IsNull(@ClientName, '') != '' or IsNull(@AccountNum, '') != '' or IsNull(@InvoiceNum, '') != '' or IsNull(@NumCalcFact, '') != ''
     insert into #TaskTree (TableLevel, nOrder, Name,          idTask,        iAccountNum,     AccountNum,    ClientName, idManufTask,      idSawTaskMain,    Date,   DateComplete, nCount,   Price,                                                            
    UserName, idClient, nType,   NumCalcFact,   ID_Import)  
     select                 2,          2,      'Зад.В Пр-во', T.ID, IsNull(T.iAccountNum, 0), MT.ManufName,  '',         IsNull(MT.ID, 0), 0,             MT.Date, T.DateComplite, count(*), sum((P.SumWithNDS / case P.nCount when 0 then 1 else P.nCount end)
@@ -354,7 +358,7 @@ P.nCount, 0) = 0 then 1 else P.nCount end, P.nCount,        C.ID, T.NumCalcFact,
   end  
   
   -- Раскрои:  
-  if IsNull(@ClientName, '') != '' or IsNull(@AccountNum, '') != '' or IsNull(@NumCalcFact, '') != ''  
+  if IsNull(@ClientName, '') != '' or IsNull(@AccountNum, '') != '' or IsNull(@InvoiceNum, '') != '' or IsNull(@NumCalcFact, '') != ''
   begin  
     -- [OK]  
     -- Поиск по клиенту и Номеру задания.  
@@ -565,7 +569,7 @@ P.nCount, 0) = 0 then 1 else P.nCount end, P.nCount,        C.ID, T.NumCalcFact,
   end  
   
   -- Брак:  
-  if IsNull(@ClientName, '') != '' or IsNull(@AccountNum, '') != '' or IsNull(@TTNNum, '') != '' or IsNull(@NumCalcFact, '') != ''  
+  if IsNull(@ClientName, '') != '' or IsNull(@AccountNum, '') != '' or IsNull(@InvoiceNum, '') != '' or IsNull(@TTNNum, '') != '' or IsNull(@NumCalcFact, '') != ''
     insert into #TaskTree (TableLevel, nOrder, Name,                 idTask,        iAccountNum,     AccountNum, ClientName, idManufTask, idSawTaskMain, Date, DateComplete, nCount, idClient, nType, NumCalcFact, ID_Import)  
     select                 2 + RejectLevel, 3, 'Пер.Брака Нар.Зак.', idTask, IsNull(iAccountNum, 0), AccountNum, '',         0,           0,             Date, DateComplete, nCount, idClient, 1,     NumCalcFact, ID_Import  
     from  
@@ -574,7 +578,7 @@ P.nCount, 0) = 0 then 1 else P.nCount end, P.nCount,        C.ID, T.NumCalcFact,
       idTask, iAccountNum, RejectLevel, AccountNum, Date, DateComplete, nCount, idClient, NumCalcFact, ID_Import  
   
   -- Брак Задание в производство:  
-  if IsNull(@ClientName, '') != '' or IsNull(@AccountNum, '') != '' or IsNull(@TTNNum, '') != '' or IsNull(@NumCalcFact, '') != ''  
+  if IsNull(@ClientName, '') != '' or IsNull(@AccountNum, '') != '' or IsNull(@InvoiceNum, '') != '' or IsNull(@TTNNum, '') != '' or IsNull(@NumCalcFact, '') != ''
     insert into #TaskTree (TableLevel,                    nOrder, Name,                    idTask,              iAccountNum,                         AccountNum,   ClientName, idManufTask,      idSawTaskMain, Date,    DateComplete,     nCount,   UserName, 
            idClient, nType,              NumCalcFact,              ID_Import)  
     select                 3 + #Temp_Reject.RejectLevel , 3,      'Пер.Брака Зад.В Пр-во', #Temp_Reject.idTask, IsNull(#Temp_Reject.iAccountNum, 0), MT.ManufName, '',         IsNull(MT.ID, 0), 0,             MT.Date, DateComplete,  MT.nCountGP, U.Name, #Temp_Reject.idClient, 2,     #Temp_Reject.NumCalcFact, #Temp_Reject.ID_Import  
@@ -586,7 +590,7 @@ P.nCount, 0) = 0 then 1 else P.nCount end, P.nCount,        C.ID, T.NumCalcFact,
       #Temp_Reject.idTask, #Temp_Reject.iAccountNum, #Temp_Reject.RejectLevel, MT.ManufName, IsNull(MT.ID, 0), MT.Date, DateComplete, MT.nCountGP, U.Name, #Temp_Reject.idClient, #Temp_Reject.NumCalcFact, #Temp_Reject.ID_Import  
   
   -- Брак Задание в производство раскрой:  
-  if IsNull(@ClientName, '') != '' or IsNull(@AccountNum, '') != '' or IsNull(@TTNNum, '') != '' or IsNull(@NumCalcFact, '') != ''  
+  if IsNull(@ClientName, '') != '' or IsNull(@AccountNum, '') != '' or IsNull(@InvoiceNum, '') != '' or IsNull(@TTNNum, '') != '' or IsNull(@NumCalcFact, '') != ''
     insert into #TaskTree (TableLevel,                                                                  nOrder, Name,                           idTask,              iAccountNum,                         AccountNum, ClientName, idManufTask,      idSawTaskMain, Date,     nCount, UserName,            idClient, nType,              NumCalcFact,              ID_Import)  
     select                 case when IsNull(MT.ID, 0) = 0 then 3 else 4 end + #Temp_Reject.RejectLevel, 3,      'Пер.Брака Зад.В Пр-во Раскр.', #Temp_Reject.idTask, IsNull(#Temp_Reject.iAccountNum, 0), STM.Name,   '',         IsNull(MT.ID, 0), STM.ID,    
     STM.Data, NULL,   U.Name, #Temp_Reject.idClient, 3,     #Temp_Reject.NumCalcFact, #Temp_Reject.ID_Import  
